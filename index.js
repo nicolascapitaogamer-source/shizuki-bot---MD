@@ -3758,7 +3758,7 @@ const nicksAtivos = new Map();
 // ===== SISTEMA DE IA =====
 async function chamarGroq(mensagem) {
   try {
-    const apiKey = fs.existsSync('./key.txt') ? fs.readFileSync('./key.txt', 'utf8').trim() : '';
+    const apiKey = (carregarConfig().groqKey || '').trim();
     if (!apiKey) return 'Chave da IA não configurada.';
     
     const url = 'https://api.groq.com/openai/v1/chat/completions';
