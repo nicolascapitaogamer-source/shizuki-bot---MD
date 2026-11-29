@@ -4910,10 +4910,7 @@ if (JSON.stringify(msgAny).includes('tatus')) console.log('[AS-DBG] sender:', se
 
       // ═══ CHECAGEM DE INTERVALO POR GRUPO ═══
       if (isGroup && command !== 'intervalo') {
-        const _gmFix = await globalThis.__getGroupMetadata(from).catch(() => null);
-        const _ehAdmFix = _gmFix ? !!getAdminFlag(_gmFix.participants, sender) : false;
-        const _ehDonoFix = (() => { const cfgF = carregarConfig(); const sL = sender.split('@')[0].split(':')[0].replace(/[^0-9]/g, ''); const dL = String(cfgF.numeroDono).replace(/[^0-9]/g, ''); return sL === dL || (cfgF.lideres || []).some(l => l && String(l).split('@')[0] === sender.split('@')[0]); })();
-        const checkInt = (_ehAdmFix || _ehDonoFix) ? { bloqueado: false } : checarIntervaloGrupo(from);
+        const checkInt = checarIntervaloGrupo(from);
         if (checkInt.bloqueado) {
           const agora = Date.now();
           if (!globalThis.ultimoAvisoIntervalo || agora - globalThis.ultimoAvisoIntervalo[from] > 5000) {
