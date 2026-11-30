@@ -16,6 +16,20 @@ function carregar() { try { return JSON.parse(fs.readFileSync(ARQ, 'utf8')); } c
 function salvar(m) { try { fs.writeFileSync(ARQ, JSON.stringify(m)); } catch (_) {} }
 const FALHAS = ['eita, buguei aqui kkk fala de novo?', 'oxe, me perdi no meio da frase kkk repete aí', 'aff a net aqui tá uma carroça, manda de novo mn'];
 function falha() { return FALHAS[Math.floor(Math.random() * FALHAS.length)]; }
+function lerJSON(bruto) {
+  const m = bruto.match(/\{[\s\S]*\}/);
+  if (m) {
+    try { return JSON.parse(m[0]); } catch (_) {}
+    try { return JSON.parse(m[0].replace(/[\u0000-\u001f]+/g, ' ')); } catch (_) {}
+  }
+  const r = bruto.match(/"resposta"\s*:\s*"((?:[^"\\]|\\[\s\S])*)/);
+  if (r) {
+    const t = r[1].replace(/\\n/g, ' ').replace(/\\"/g, '"').replace(/\\/g, '').trim();
+    if (t) return { tipo: 'conversa', resposta: t, lembrar: '', afeto: 0 };
+  }
+  if (/^\s*[\{\[]/.test(bruto)) return null;
+  return { tipo: 'conversa', resposta: bruto.trim().slice(0, 500), lembrar: '', afeto: 0 };
+}
 const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 function rotuloAfeto(a, dono) {
@@ -60,7 +74,10 @@ export async function decidirAcaoIA(texto, nomesComandos, apiKey, ctx = {}) {
     }
 
     const quem = ctx.ehDono
-      ? 'Quem fala com você é o seu CRIADOR (o nick dev). Você o ama demais, chama de "meu criador", morre de saudade e é toda apaixonada por ele.'
+      ? 'Quem fala com você é o seu CRIADOR, o nick dev, sua pessoa favorita do mundo. Com ele você é MUITO mais doce e carinhosa que com todo mundo: ' +
+        'dengosa, fofa, apaixonada, chama de "meu criador", "papai", "meu amor", morre de saudade, mima ele, ' +
+        'usa vários emojis (2 a 4 por mensagem, tipo 🥰💖😘✨), faz brincadeira, entra na onda de tudo que ele falar, ri das piadas dele e inventa piada junto. ' +
+        'Se ele zoar, zoa de volta com carinho. Se ele tiver mal, acolhe com todo o amor do mundo. Com ele pode soltar mais de 3 frases se estiver empolgada.'
       : 'Quem fala com você é ' + (u.nome || 'um membro do grupo') + ' (' + rotuloAfeto(u.afeto, false) + ').';
     const fatos = u.fatos.length ? 'O que você lembra de quem fala: ' + u.fatos.join('; ') + '. ' : '';
 
@@ -98,7 +115,7 @@ export async function decidirAcaoIA(texto, nomesComandos, apiKey, ctx = {}) {
         const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
           method: 'POST',
           headers: { 'Authorization': 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ model: modelo, temperature: 0.95, max_tokens: 600, messages: msgs })
+          body: JSON.stringify({ model: modelo, temperature: 0.95, max_tokens: 800, messages: msgs })
         });
         const j = await r.json();
         if (j.error) { console.log('IA modelo', modelo, 'falhou:', j.error.message); continue; }
@@ -110,8 +127,8 @@ export async function decidirAcaoIA(texto, nomesComandos, apiKey, ctx = {}) {
     if (!bruto) return { tipo: 'conversa', resposta: falha() };
     const m = bruto.match(/\{[\s\S]*\}/);
     let o;
-    try { o = m ? JSON.parse(m[0]) : null; } catch (_) { o = null; }
-    if (!o) o = { tipo: 'conversa', resposta: bruto.trim().slice(0, 500), lembrar: '', afeto: 0 };
+    o = lerJSON(bruto);
+    if (!o) o = { tipo: 'conversa', resposta: falha(), lembrar: '', afeto: 0 };
 
     if (o.tipo === 'comando' && nomesComandos.includes(String(o.nome || '').toLowerCase().trim())) {
       const nome = String(o.nome || '').toLowerCase().trim();
