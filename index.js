@@ -4158,27 +4158,28 @@ ui.conectado({ numero: (sock.user?.id || '').split(':')[0].split('@')[0], dono: 
       let agendamentos = carregarJSON(FILE_SCHEDULES);
       let alterado = false;
 
+      const diaAtualStr = agora.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
       for (const key of Object.keys(agendamentos)) {
         const item = agendamentos[key];
-        if (item.horario === horaAtualStr) {
+        if (item.horario === horaAtualStr && item.ultimoDisparo !== diaAtualStr) {
           try {
             if (item.tipo === 'open') {
               await sock.groupSettingUpdate(item.groupId, 'not_announcement');
               await sock.sendMessage(item.groupId, {
-                text: `Grupo aberto com sucesso pelo adm @${item.adm.split('@')[0]} às ${item.horario}`,
+                text: `╭━━━〔 🔓 𝐆𝐑𝐔𝐏𝐎 𝐀𝐁𝐄𝐑𝐓𝐎 🔓 〕━━━╮\n┃\n┃ ⏰ Horário: *${item.horario}*\n┃ 👮 Agendado por: @${item.adm.split('@')[0]}\n┃\n╰━━━━━━━━━━━━━━━━━━━╯\n\n🌸 Shizuki Bot - MD 🌸`,
                 mentions: [item.adm]
               });
             } else if (item.tipo === 'close') {
               await sock.groupSettingUpdate(item.groupId, 'announcement');
               await sock.sendMessage(item.groupId, {
-                text: `Grupo foi fechado com sucesso pelo adm @${item.adm.split('@')[0]} às ${item.horario}`,
+                text: `╭━━━〔 🔒 𝐆𝐑𝐔𝐏𝐎 𝐅𝐄𝐂𝐇𝐀𝐃𝐎 🔒 〕━━━╮\n┃\n┃ ⏰ Horário: *${item.horario}*\n┃ 👮 Agendado por: @${item.adm.split('@')[0]}\n┃\n╰━━━━━━━━━━━━━━━━━━━╯\n\n🌸 Shizuki Bot - MD 🌸`,
                 mentions: [item.adm]
               });
             }
           } catch (e) {
             console.error('Erro ao executar agendamento de grupo:', e);
           }
-          delete agendamentos[key];
+          item.ultimoDisparo = diaAtualStr;
           alterado = true;
         }
       }
