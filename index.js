@@ -3422,75 +3422,32 @@ async function tratarComprarbot(sock, msg, from, sender, text) {
     // Liberado para todos os grupos (sem exigir aluguel)
 
     const texto =
-      '｡･:*:･ﾟ★,｡･:*:･ﾟ☆ ｡･:*:･ﾟ★,｡･:*:･ﾟ☆\n' +
-      '    💜 𝐒𝐇𝐈𝐙𝐔𝐊𝐈 𝐁𝐎𝐓 - 𝐌𝐃 💜\n' +
-      '｡･:*:･ﾟ★,｡･:*:･ﾟ☆ ｡･:*:･ﾟ★,｡･:*:･ﾟ☆\n\n' +
-      '🌸 Oii! Eu sou a Shizuki~ 💜\n' +
-      '   A bot mais fofa e completa da web! (◕‿◕)\n\n' +
-      '━━━━━━━━━━━━━━━━━━\n\n' +
-      '✨ 𝐎 𝐐𝐔𝐄 𝐄𝐔 𝐅𝐀𝐂̧𝐎:\n\n' +
-      '🛡️ *Moderação Completa* 🌸\n' +
-      '   Protejo seu grupo com todo carinho!\n\n' +
-      '🏛️ *Sistema de Presidente* 👑\n' +
-      '   ┣ Eleições com votação\n' +
-      '   ┣ Candidatos com propostas\n' +
-      '   ┣ Presidente controla tudo\n' +
-      '   ┗ Mandato de 7 dias\n\n' +
-      '🏴 *Facções* 🏴\n' +
-      '   ┣ Criar, convidar e guerrear\n' +
-      '   ┣ Caixa comum e ranking\n' +
-      '   ┣ Facção dominante (5 vitórias)\n' +
-      '   ┗ IDs únicos por facção\n\n' +
-      '⚔️ *Arena VIP* ⚔️\n' +
-      '   ┣ Duelos com aposta\n' +
-      '   ┣ HP, ataque, defesa\n' +
-      '   ┣ Magias (bola de fogo, raio, cura)\n' +
-      '   ┗ Sistema completo de RPG\n\n' +
-      '🏰 *Shizuki City* 🏰\n' +
-      '   ┣ Trabalhos, casa, família\n' +
-      '   ┣ Banco, investimentos, empresas\n' +
-      '   ┣ Pescar, minerar, roubar\n' +
-      '   ┗ Sistema de relacionamento\n\n' +
-      '🐾 *Sistema Pokémon* 🐾\n' +
-      '   ┣ Capturar pokémons selvagens\n' +
-      '   ┣ Batalhas 1v1 com stats\n' +
-      '   ┣ Pokébolas e itens\n' +
-      '   ┗ Spawn automático\n\n' +
-      '🎮 *Jogos e Diversão* 🎮\n' +
-      '   ┣ 🎲 Forca, memória e quiz\n' +
-      '   ┣ 🎯 Jogo da velha e PPT\n' +
-      '   ┣ 🎰 Cassino e roleta\n' +
-      '   ┗ 🎁 E muito mais~ 💕\n\n' +
-      '━━━━━━━━━━━━━━━━━━\n\n' +
-      '💎 𝐌𝐄𝐔𝐒 𝐃𝐈𝐅𝐄𝐑𝐄𝐍𝐂𝐈𝐀𝐈𝐒:\n\n' +
-      '✅ Única com Sistema de Presidente 💜\n' +
-      '✅ Única com Facções + Guerra 🏴\n' +
-      '✅ Única com Arena VIP de magias ⚔️\n' +
-      '✅ Shizuki City (RPG completo) 🏰\n' +
-      '✅ Sistema Pokémon funcional 🐾\n' +
-      '✅ Mais de 100 comandinhos~ 🌸\n\n' +
-      '━━━━━━━━━━━━━━━━━━\n\n' +
-      '💰 𝐏𝐋𝐀𝐍𝐎𝐒:\n\n' +
-      '📅 *Semanal:* R$ 5,00\n' +
-      '   ┗ Pra você me testar~ 🌸\n\n' +
-      '📆 *Mensal:* R$ 12,20\n' +
-      '   ┗ Melhor custo-benefício! 💜\n\n' +
-      '🗓️ *Bimestral:* R$ 15,80\n' +
-      '   ┗ Economia fofa~ ✨\n\n' +
-      '📅 *Anual:* R$ 20,00\n' +
-      '   ┗ Melhor preço! 💕\n\n' +
-      '💎 *VIP:* R$ 6,00\n' +
-      '   ┗ Comandos exclusivos~ 👑\n\n' +
-      '━━━━━━━━━━━━━━━━━━\n\n' +
-      '🎁 𝐁𝐎̂𝐍𝐔𝐒 𝐏𝐀𝐑𝐀 𝐀𝐍𝐔𝐀𝐋:\n\n' +
-      '✨ Suporte prioritário\n' +
-      '✨ Comandos exclusivos\n' +
-      '✨ Sem taxa de adesão\n\n' +
-      '━━━━━━━━━━━━━━━━━━\n\n' +
-      '📱 *Fale com meu dono:*\n' +
-      'wa.me/' + __NUM_DONO + '\n\n' +
-      '💜 *' + CONF.nomeBot + '*\n' +
-      '_A bot mais fofa da web~ (◕‿◕)_';
+      '🪷 Está procurando um bot completo para deixar seu grupo mais divertido, organizado e cheio de funcionalidades?\n\n' +
+      '✨ Conheça a ' + CONF.nomeBot + '! Um bot desenvolvido para oferecer praticidade, diversão e várias ferramentas em um só lugar.\n\n' +
+      '╭─〔 ⛩️ FUNCIONALIDADES 〕\n' +
+      '┃\n' +
+      '┃ 🌸 Menu de administração\n' +
+      '┃ 🎴 Brincadeiras e entretenimento\n' +
+      '┃ 🐾 Menu Pokémon\n' +
+      '┃ 💎 Comandos VIP\n' +
+      '┃ 📥 Downloads de conteúdos\n' +
+      '┃ 🤖 Inteligência Artificial\n' +
+      '┃ 🛠️ Comandos exclusivos para o dono\n' +
+      '┃ ⚡ Diversas outras funcionalidades!\n' +
+      '┃\n' +
+      '╰━━━━━━━━━━━━━━━━━━━━━━\n\n' +
+      '`🌷 CONTATO!`\n\n' +
+      'wa.me/' + __NUM_DONO + '\n\n\n' +
+      '🌸 Não fique de fora! Adicione a ' + CONF.nomeBot + ' ao seu grupo e descubra tudo o que ela pode fazer!\n\n' +
+      '╰┈➤ 🪷 SHIZUKI BOT - MD\n' +
+      'Tecnologia, diversão e praticidade em um só bot.\n' +
+      '୨ৎ 𝗣𝗟𝗔𝗡𝗢𝗦 𝗘 𝗩𝗔𝗟𝗢𝗥𝗘𝗦\n' +
+      '・𝗦𝗲𝗺𝗮𝗻𝗮𝗹 — 𝗥 𝟰,𝟱𝟬・\n' +
+      '・𝗠𝗲𝗻𝘀𝗮𝗹 — 𝗥 𝟳, 𝟱𝟬\n' +
+      '・𝗕𝗶𝗺𝗲𝘀𝘁𝗿𝗮𝗹 — 𝗥 𝟭𝟬, 𝟬𝟬\n' +
+      '・𝗧𝗿𝗶𝗺𝗲𝘀𝘁𝗿𝗮𝗹 — 𝗥 𝟭𝟮, 𝟱𝟬\n' +
+      '・𝗔𝗻𝘂𝗮𝗹 — 𝗥 𝟮𝟬, 𝟬𝟬\n' +
+      '・𝗩𝗶𝗽 𝗱𝗼 𝗕𝗼𝘁 — 𝟱, 𝟬𝟬';
 
     await sock.sendMessage(from, { text: texto }, { quoted: msg });
     return true;
