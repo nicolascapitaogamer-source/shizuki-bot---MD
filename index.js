@@ -4876,7 +4876,17 @@ if (JSON.stringify(msgAny).includes('tatus')) console.log('[AS-DBG] sender:', se
             const _bloq = new Set(['menudono', 'menuvip', 'ia']);
             try { fs.readdirSync('./comandos/dono').forEach(f => _bloq.add(f.replace(/\.js$/, '').toLowerCase())); } catch (_) {}
             const _nomes = Object.keys(globalThis.__comandos || {}).filter(n => !_bloq.has(n));
-            const _dec = await decidirAcaoIA(text, _nomes, (carregarConfig().groqKey || '').trim());
+            let _ehDonoIA = false, _idIA = 'anon';
+            try {
+              const _cf = carregarConfig();
+              const _lim = v => String(v || '').split('@')[0].split(':')[0].replace(/[^0-9]/g, '');
+              const _sl = _lim(msg.key.participant || msg.key.remoteJid);
+              const _dn = _lim(_cf.numeroDono);
+              const _pn = _lim(msg.key.senderPn || msg.key.participantPn || msg.senderPn || msg.key.participantAlt);
+              _ehDonoIA = (_sl !== '' && _sl === _dn) || (_pn !== '' && _pn === _dn);
+              _idIA = _ehDonoIA ? 'dono' : (_pn || _sl || 'anon');
+            } catch (_) {}
+            const _dec = await decidirAcaoIA(text, _nomes, (carregarConfig().groqKey || '').trim(), { id: _idIA, nome: msg.pushName || '', ehDono: _ehDonoIA });
             if (_dec && _dec.tipo === 'conversa') {
               await sock.sendMessage(from, { text: _dec.resposta }, { quoted: msg });
             } else if (_dec && _dec.tipo === 'comando') {
