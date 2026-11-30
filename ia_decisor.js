@@ -14,6 +14,8 @@ const HUMORES = [
 
 function carregar() { try { return JSON.parse(fs.readFileSync(ARQ, 'utf8')); } catch (_) { return {}; } }
 function salvar(m) { try { fs.writeFileSync(ARQ, JSON.stringify(m)); } catch (_) {} }
+const FALHAS = ['eita, buguei aqui kkk fala de novo?', 'oxe, me perdi no meio da frase kkk repete aí', 'aff a net aqui tá uma carroça, manda de novo mn'];
+function falha() { return FALHAS[Math.floor(Math.random() * FALHAS.length)]; }
 const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 function rotuloAfeto(a, dono) {
@@ -90,31 +92,34 @@ export async function decidirAcaoIA(texto, nomesComandos, apiKey, ctx = {}) {
     for (const h of u.hist.slice(-10)) msgs.push(h);
     msgs.push({ role: 'user', content: texto });
 
-    let j = null;
-    for (const modelo of ['llama-3.3-70b-versatile', 'openai/gpt-oss-20b']) {
-      const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: { 'Authorization': 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model: modelo, temperature: 0.95, max_tokens: 600, messages: msgs })
-      });
-      j = await r.json();
-      if (!j.error) break;
-      console.log('IA modelo', modelo, 'falhou:', j.error.message);
+    let bruto = '';
+    for (const modelo of ['llama-3.3-70b-versatile', 'openai/gpt-oss-20b', 'llama-3.1-8b-instant']) {
+      try {
+        const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+          method: 'POST',
+          headers: { 'Authorization': 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ model: modelo, temperature: 0.95, max_tokens: 600, messages: msgs })
+        });
+        const j = await r.json();
+        if (j.error) { console.log('IA modelo', modelo, 'falhou:', j.error.message); continue; }
+        const t = String((j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || '').trim();
+        if (t) { bruto = t; break; }
+        console.log('IA modelo', modelo, 'resposta vazia');
+      } catch (e) { console.log('IA modelo', modelo, 'erro:', e.message); }
     }
-    if (!j || j.error) return null;
-    const bruto = String(j.choices[0].message.content || '');
+    if (!bruto) return { tipo: 'conversa', resposta: falha() };
     const m = bruto.match(/\{[\s\S]*\}/);
     let o;
     try { o = m ? JSON.parse(m[0]) : null; } catch (_) { o = null; }
     if (!o) o = { tipo: 'conversa', resposta: bruto.trim().slice(0, 500), lembrar: '', afeto: 0 };
 
-    if (o.tipo === 'comando') {
+    if (o.tipo === 'comando' && nomesComandos.includes(String(o.nome || '').toLowerCase().trim())) {
       const nome = String(o.nome || '').toLowerCase().trim();
       salvar(mem);
       return nomesComandos.includes(nome) ? { tipo: 'comando', nome } : null;
     }
-    if (o.tipo === 'conversa' && o.resposta) {
-      const resp = String(o.resposta);
+    if (true) {
+      const resp = String(o.resposta || o.texto || o.response || falha());
       u.hist.push({ role: 'user', content: texto }, { role: 'assistant', content: resp });
       u.hist = u.hist.slice(-20);
       const f = String(o.lembrar || '').trim().slice(0, 120);
@@ -128,6 +133,6 @@ export async function decidirAcaoIA(texto, nomesComandos, apiKey, ctx = {}) {
     return null;
   } catch (e) {
     console.error('Erro decidirAcaoIA:', e.message);
-    return null;
+    return { tipo: 'conversa', resposta: falha() };
   }
 }
