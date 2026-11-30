@@ -4886,7 +4886,15 @@ if (JSON.stringify(msgAny).includes('tatus')) console.log('[AS-DBG] sender:', se
               _ehDonoIA = (_sl !== '' && _sl === _dn) || (_pn !== '' && _pn === _dn);
               _idIA = _ehDonoIA ? 'dono' : (_pn || _sl || 'anon');
             } catch (_) {}
-            const _dec = await decidirAcaoIA(text, _nomes, (carregarConfig().groqKey || '').trim(), { id: _idIA, nome: msg.pushName || '', ehDono: _ehDonoIA });
+            let _mencIA = [];
+            try {
+              const _lim2 = v => String(v || '').split('@')[0].split(':')[0].replace(/[^0-9]/g, '');
+              const _dn2 = _lim2(carregarConfig().numeroDono);
+              const _cm = (typeof normalizeMessageContent === 'function' ? normalizeMessageContent(msg.message) : msg.message) || {};
+              const _ci = (_cm.extendedTextMessage || {}).contextInfo || {};
+              _mencIA = (_ci.mentionedJid || []).map(j => { const n = _lim2(j); return n === _dn2 ? 'dono' : n; }).filter(Boolean);
+            } catch (_) {}
+            const _dec = await decidirAcaoIA(text, _nomes, (carregarConfig().groqKey || '').trim(), { id: _idIA, nome: msg.pushName || '', ehDono: _ehDonoIA, mencionados: _mencIA });
             if (_dec && _dec.tipo === 'conversa') {
               await sock.sendMessage(from, { text: _dec.resposta }, { quoted: msg });
             } else if (_dec && _dec.tipo === 'comando') {
