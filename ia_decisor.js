@@ -84,6 +84,27 @@ function rotuloAfeto(a, dono) {
 
 export async function decidirAcaoIA(texto, nomesComandos, apiKey, ctx = {}) {
   try {
+    {
+      const pal = norm(texto).replace(/\bshizuki\b/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
+      while (pal.length && /^(por|favor|pfv|pf)$/.test(pal[0])) pal.shift();
+      const verbo = /^(abr[a-z]*|mostr[a-z]*|mand[a-z]*|exib[a-z]*|execut[a-z]*|us[a-z]*|faz[a-z]*|chama|chame|quero|queria|gostaria|pode|poderia|me|ver|libera[a-z]*)$/;
+      const _temVerbo = pal.length >= 2 && verbo.test(pal[0]);
+      if (nomesComandos.length && (_temVerbo || (pal.length >= 1 && pal.length <= 4))) {
+        const stop = new Set(['o', 'a', 'os', 'as', 'de', 'do', 'da', 'dos', 'das', 'pra', 'para', 'um', 'uma', 'por', 'favor', 'pfv', 'me', 'la', 'ai', 'ae', 'aqui', 'e', 'ver']);
+        const cand = pal.slice(_temVerbo ? 1 : 0).filter(w => !stop.has(w));
+        const mapa = new Map();
+        for (const n of nomesComandos) mapa.set(norm(n), n);
+        let achou = null;
+        for (let tam = 3; tam >= 1 && !achou; tam--) {
+          for (let i = 0; i + tam <= cand.length && !achou; i++) {
+            const k = cand.slice(i, i + tam).join('');
+            if (mapa.has(k) && (_temVerbo || (i === 0 && k.length >= 3))) achou = mapa.get(k);
+          }
+        }
+        if (achou) return { tipo: 'comando', nome: achou };
+      }
+    }
+    if (ctx.conversar === false) return null;
     if (!apiKey) return null;
     const id = String(ctx.id || 'anon');
     const mem = carregar();

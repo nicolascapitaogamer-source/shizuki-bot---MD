@@ -4872,7 +4872,7 @@ if (JSON.stringify(msgAny).includes('tatus')) console.log('[AS-DBG] sender:', se
         let _cmdIA = null;
         try {
           if (isGroup && !msg.key.fromMe && /(^|[^a-z0-9])shizuki([^a-z0-9]|$)/i.test(text)
-              && (carregarJSON('./ia_chat.json') || {})[from] !== false) {
+              && (() => { const _c = (carregarJSON('./ia_chat.json') || {})[from]; return _c !== false && !(_c && _c.conversar === false && _c.executar === false); })()) {
             const _bloq = new Set(['menudono', 'menuvip', 'ia']);
             try { fs.readdirSync('./comandos/dono').forEach(f => _bloq.add(f.replace(/\.js$/, '').toLowerCase())); } catch (_) {}
             const _nomes = Object.keys(globalThis.__comandos || {}).filter(n => !_bloq.has(n));
@@ -4894,7 +4894,13 @@ if (JSON.stringify(msgAny).includes('tatus')) console.log('[AS-DBG] sender:', se
               const _ci = (_cm.extendedTextMessage || {}).contextInfo || {};
               _mencIA = (_ci.mentionedJid || []).map(j => { const n = _lim2(j); return n === _dn2 ? 'dono' : n; }).filter(Boolean);
             } catch (_) {}
-            const _dec = await decidirAcaoIA(text, _nomes, (carregarConfig().groqKey || '').trim(), { id: _idIA, nome: msg.pushName || '', ehDono: _ehDonoIA, mencionados: _mencIA });
+            const _cfgIA = (carregarJSON('./ia_chat.json') || {})[from];
+            const _convOn = _cfgIA === false ? false : !(_cfgIA && _cfgIA.conversar === false);
+            const _execOn = _cfgIA === false ? false : !(_cfgIA && _cfgIA.executar === false);
+            const _bloq2 = new Set(['menudono', 'ia']);
+            if (!_ehDonoIA) { try { fs.readdirSync('./comandos/dono').forEach(f => _bloq2.add(String(f).replace('.js', '').toLowerCase())); } catch (_) {} }
+            const _nomesIA = _execOn ? Object.keys(globalThis.__comandos || {}).filter(n => !_bloq2.has(n)) : [];
+            const _dec = await decidirAcaoIA(text, _nomesIA, (carregarConfig().groqKey || '').trim(), { id: _idIA, nome: msg.pushName || '', ehDono: _ehDonoIA, mencionados: _mencIA, conversar: _convOn, executar: _execOn });
             if (_dec && _dec.tipo === 'conversa') {
               await sock.sendMessage(from, { text: _dec.resposta }, { quoted: msg });
             } else if (_dec && _dec.tipo === 'comando') {
