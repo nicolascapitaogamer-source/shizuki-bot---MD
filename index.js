@@ -31,6 +31,7 @@ import os from 'os';
 import { execFile } from 'child_process';
 import webp from 'node-webpmux';
 import apiBronxys from './api_bronxys.js';
+import { decidirAcaoIA } from './ia_decisor.js';
 
 const PREFIXO = getPrefixo();
 const NUMERO_CRIADOR = '5519988953961';
@@ -4861,10 +4862,32 @@ if (JSON.stringify(msgAny).includes('tatus')) console.log('[AS-DBG] sender:', se
           }
         } catch (e) { console.log('Erro antipv:', e.message); }
       }
-      const _pfxUsado = getPrefixo(from); if (!text.startsWith(_pfxUsado)) continue;
-
-      const args = text.slice(_pfxUsado.length).trim().split(/ +/);
-      const command = args.shift().toLowerCase();
+      const _pfxUsado = getPrefixo(from);
+      let args, command;
+      if (text.startsWith(_pfxUsado)) {
+        args = text.slice(_pfxUsado.length).trim().split(/ +/);
+        command = args.shift().toLowerCase();
+      } else {
+        // === GATILHO IA POR NOME "SHIZUKI" ===
+        let _cmdIA = null;
+        try {
+          if (isGroup && !msg.key.fromMe && /(^|[^a-z0-9])shizuki([^a-z0-9]|$)/i.test(text)
+              && (carregarJSON('./ia_chat.json') || {})[from] !== false) {
+            const _bloq = new Set(['menudono', 'menuvip', 'ia']);
+            try { fs.readdirSync('./comandos/dono').forEach(f => _bloq.add(f.replace(/\.js$/, '').toLowerCase())); } catch (_) {}
+            const _nomes = Object.keys(globalThis.__comandos || {}).filter(n => !_bloq.has(n));
+            const _dec = await decidirAcaoIA(text, _nomes, (carregarConfig().groqKey || '').trim());
+            if (_dec && _dec.tipo === 'conversa') {
+              await sock.sendMessage(from, { text: _dec.resposta }, { quoted: msg });
+            } else if (_dec && _dec.tipo === 'comando') {
+              _cmdIA = _dec.nome;
+            }
+          }
+        } catch (e) { console.log('Erro gatilho IA:', e.message); }
+        if (!_cmdIA) continue;
+        args = [];
+        command = _cmdIA;
+      }
 
       // ═══ CHECAGEM DE INTERVALO POR GRUPO ═══
       if (isGroup && command !== 'intervalo') {
