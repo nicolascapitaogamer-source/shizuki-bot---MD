@@ -30,6 +30,48 @@ function lerJSON(bruto) {
   if (/^\s*[\{\[]/.test(bruto)) return null;
   return { tipo: 'conversa', resposta: bruto.trim().slice(0, 500), lembrar: '', afeto: 0 };
 }
+let _fila = Promise.resolve();
+function pedirGroq(msgs, apiKey) {
+  const trabalho = _fila.then(() => _pedirGroq(msgs, apiKey)).catch(() => '');
+  _fila = trabalho.then(() => {}, () => {});
+  return trabalho;
+}
+async function _pedirGroq(msgs, apiKey) {
+  let semRaciocinio = false;
+  for (let t = 1; t <= 3; t++) {
+    try {
+      const corpo = { model: 'openai/gpt-oss-20b', temperature: 0.95, max_tokens: 400, messages: msgs };
+      if (!semRaciocinio) corpo.reasoning_effort = 'low';
+      const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'Authorization': 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
+        body: JSON.stringify(corpo)
+      });
+      const j = await r.json();
+      if (j.error) {
+        const em = String(j.error.message || '');
+        console.log('IA tentativa', t, 'falhou:', em);
+        if (/rate limit/i.test(em)) {
+          const m = em.match(/try again in ([0-9.]+)\s*(ms|s)/i);
+          let espera = 3000;
+          if (m) espera = Math.round(parseFloat(m[1]) * (m[2].toLowerCase() === 'ms' ? 1 : 1000)) + 500;
+          espera = Math.min(Math.max(espera, 1000), 12000);
+          await new Promise(res => setTimeout(res, espera));
+          continue;
+        }
+        if (!semRaciocinio) { semRaciocinio = true; continue; }
+        return '';
+      }
+      const tx = String((j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || '').trim();
+      if (tx) return tx;
+      console.log('IA tentativa', t, 'resposta vazia');
+    } catch (e) {
+      console.log('IA tentativa', t, 'erro:', e.message);
+      await new Promise(res => setTimeout(res, 1500));
+    }
+  }
+  return '';
+}
 const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 function rotuloAfeto(a, dono) {
@@ -79,8 +121,10 @@ export async function decidirAcaoIA(texto, nomesComandos, apiKey, ctx = {}) {
         'usa vários emojis (2 a 4 por mensagem, tipo 🥰💖😘✨), faz brincadeira, entra na onda de tudo que ele falar, ri das piadas dele e inventa piada junto. ' +
         'Se ele zoar, zoa de volta com carinho. Se ele tiver mal, acolhe com todo o amor do mundo. Com ele pode soltar mais de 3 frases se estiver empolgada.'
       : 'Quem fala com você é ' + (u.nome || 'um membro do grupo') + ' (' + rotuloAfeto(u.afeto, false) + ').';
-    const fatos = u.fatos.length ? 'O que você lembra de quem fala: ' + u.fatos.join('; ') + '. ' : '';
+    const fatos = u.fatos.length ? 'O que você lembra de quem fala: ' + u.fatos.slice(-6).join('; ') + '. ' : '';
 
+    const _tw = new Set(norm(texto).replace(/[^a-z0-9]+/g, ' ').trim().split(' '));
+    const pareceComando = nomesComandos.some(n => n.length >= 3 && _tw.has(norm(n)));
     const sistema =
       'Você é a Shizuki, 19 anos, brasileira, vive no WhatsApp com os amigos do grupo. Fale IGUAL gente de verdade no zap: ' +
       'minúscula, gíria, abreviação (vc, pq, tlgd, sdds, mn, kkkk, aff, oxe, bah), alongando letra às vezes (aaaa, nooossa). ' +
@@ -100,30 +144,16 @@ export async function decidirAcaoIA(texto, nomesComandos, apiKey, ctx = {}) {
       'pessoa: "to malzao" -> {"tipo":"conversa","resposta":"ih mn.. vem cá. o que aconteceu? me conta, to aqui contigo","lembrar":"","afeto":1} ' +
       'pessoa xingando seu criador: {"tipo":"conversa","resposta":"oxe?? fala assim do meu criador não, viu. vc nem sabe o que tá falando kkk respeita ele! que mal ele te fez?","lembrar":"","afeto":-2} ' +
       'FORMATO: responda SOMENTE JSON puro, sem markdown. ' +
-      'Se for claramente um pedido para executar uma função do bot: {"tipo":"comando","nome":"X"} com X sendo EXATAMENTE um destes: ' + nomesComandos.join(', ') + '. ' +
+      'Se for claramente um pedido para executar uma função do bot: {"tipo":"comando","nome":"X"} com X sendo EXATAMENTE um destes: ' + (pareceComando ? nomesComandos.join(', ') : '(nenhum, responda sempre conversa)') + '. ' +
       'Senão: {"tipo":"conversa","resposta":"...","lembrar":"...","afeto":0} onde "lembrar" é um fato novo e curto sobre QUEM FALA (nome, gosto, problema) ou "", ' +
       'e "afeto" é inteiro de -2 a 2: quanto sua simpatia por quem fala muda agora (carinhoso +1/+2, grosso ou ofendeu quem você ama -1/-2, normal 0). ' +
       'Na dúvida entre comando e conversa, escolha conversa.';
 
     const msgs = [{ role: 'system', content: sistema }];
-    for (const h of u.hist.slice(-10)) msgs.push(h);
+    for (const h of u.hist.slice(-4)) msgs.push({ role: h.role, content: String(h.content).slice(0, 220) });
     msgs.push({ role: 'user', content: texto });
 
-    let bruto = '';
-    for (const modelo of ['llama-3.3-70b-versatile', 'openai/gpt-oss-20b', 'llama-3.1-8b-instant']) {
-      try {
-        const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-          method: 'POST',
-          headers: { 'Authorization': 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ model: modelo, temperature: 0.95, max_tokens: 800, messages: msgs })
-        });
-        const j = await r.json();
-        if (j.error) { console.log('IA modelo', modelo, 'falhou:', j.error.message); continue; }
-        const t = String((j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || '').trim();
-        if (t) { bruto = t; break; }
-        console.log('IA modelo', modelo, 'resposta vazia');
-      } catch (e) { console.log('IA modelo', modelo, 'erro:', e.message); }
-    }
+    let bruto = await pedirGroq(msgs, apiKey);
     if (!bruto) return { tipo: 'conversa', resposta: falha() };
     const m = bruto.match(/\{[\s\S]*\}/);
     let o;
