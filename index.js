@@ -312,6 +312,10 @@ function criarSticker(buffer, isVideo, pack, author) {
   });
 }
 function acharFonte() {
+  try {
+    const local = './fontes/fonte.ttf';
+    if (fs.existsSync(local)) return local;
+  } catch (e) {}
   const pastas = ['/system/fonts', '/data/data/com.termux/files/usr/share/fonts'];
   const todas = [];
   for (const p of pastas) {
