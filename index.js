@@ -3932,9 +3932,17 @@ globalThis.__bannerOk || (globalThis.__bannerOk = true, ui.banner({ dono: __NUM_
   };
 
   if (!sock.authState.creds.registered) {
-      const phoneNumber = await question('📱 Digite o seu número com DDD: ');
-    const code = await sock.requestPairingCode(phoneNumber.trim());
-ui.codigoPareamento(code); ui.info('Aguardando conexão...');
+      let phoneNumber = String(await question('📱 Digite o seu número com DDD: ')).replace(/[^0-9]/g, '');
+      if (phoneNumber.length >= 10 && phoneNumber.length <= 11) phoneNumber = '55' + phoneNumber;
+      let code = null;
+      for (let t = 1; t <= 4 && !code; t++) {
+        try {
+          await new Promise(r => setTimeout(r, 3000 * t));
+          code = await sock.requestPairingCode(phoneNumber);
+        } catch (e) { console.log('Pareamento tentativa', t, 'falhou:', e.message); }
+      }
+      if (code) { ui.codigoPareamento(code); ui.info('Aguardando conexão...'); }
+      else { console.log('Não consegui gerar o código. Pare o servidor, espere 10 minutos e tente de novo.'); }
   }
 
   sock.ev.on('creds.update', saveCreds);
