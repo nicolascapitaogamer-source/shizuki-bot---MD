@@ -40,6 +40,7 @@ export default {
               '┃ 🍃◗ ' + prefixoAtual + 'nick\n' +
               '┃ 🍃◗ ' + prefixoAtual + 'ia\n' +
               '┃ 🍃◗ ' + prefixoAtual + 'totalcmd\n' +
+              '┃ 🍃◗ ' + prefixoAtual + 'ajuda\n' +
               '┃\n' +
               '╰━━━━━━━━━━━━━━━━━━⬣\n' +
               '╰─────────────────────╯';
