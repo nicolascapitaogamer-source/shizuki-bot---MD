@@ -1594,10 +1594,13 @@ async function tratarProvaTexto(sock, msg, from, sender, text) {
 
     if (/^[abcd]$/i.test(t)) {
       const idx = letras.indexOf(t.toUpperCase());
+      if (idx >= p.alternativas.length) return false;
       const escolhida = p.alternativas[idx];
       acertou = p.r.some(r => normTxt(r) === normTxt(escolhida));
-    } else {
+    } else if (p.alternativas.some(a => normTxt(a) === tNorm)) {
       acertou = p.r.some(r => normTxt(r) === tNorm);
+    } else {
+      return false;
     }
 
     if (acertou) { prova.acertos++; }
@@ -3866,6 +3869,11 @@ globalThis.__bannerOk || (globalThis.__bannerOk = true, ui.banner({ dono: __NUM_
   const { state, saveCreds } = await useMultiFileAuthState('auth_info');
   const { version } = await fetchLatestBaileysVersion();
 
+  if (!state.creds.registered && !globalThis.__numPar) {
+    let _n = String(await question('📱 Digite o seu número com DDD: ')).replace(/[^0-9]/g, '');
+    if (_n.length >= 10 && _n.length <= 11) _n = '55' + _n;
+    globalThis.__numPar = _n;
+  }
   const sock = makeWASocket({
     version,
     logger: pino({ level: 'silent' }),
@@ -3932,17 +3940,16 @@ globalThis.__bannerOk || (globalThis.__bannerOk = true, ui.banner({ dono: __NUM_
   };
 
   if (!sock.authState.creds.registered) {
-      let phoneNumber = String(await question('📱 Digite o seu número com DDD: ')).replace(/[^0-9]/g, '');
-      if (phoneNumber.length >= 10 && phoneNumber.length <= 11) phoneNumber = '55' + phoneNumber;
-      let code = null;
-      for (let t = 1; t <= 4 && !code; t++) {
-        try {
-          await new Promise(r => setTimeout(r, 3000 * t));
-          code = await sock.requestPairingCode(phoneNumber);
-        } catch (e) { console.log('Pareamento tentativa', t, 'falhou:', e.message); }
-      }
-      if (code) { ui.codigoPareamento(code); ui.info('Aguardando conexão...'); }
-      else { console.log('Não consegui gerar o código. Pare o servidor, espere 10 minutos e tente de novo.'); }
+    let _pedido = false;
+    const _pedirCodigo = async () => {
+      if (_pedido) return;
+      _pedido = true;
+      try {
+        const code = await sock.requestPairingCode(globalThis.__numPar);
+        ui.codigoPareamento(code); ui.info('Aguardando conexão...');
+      } catch (e) { _pedido = false; console.log('Pareamento falhou:', e.message); }
+    };
+    sock.ev.on('connection.update', (u) => { if (u.qr) { console.log('QR recebido, pedindo codigo'); _pedirCodigo(); } });
   }
 
   sock.ev.on('creds.update', saveCreds);
@@ -4053,6 +4060,7 @@ globalThis.__bannerOk || (globalThis.__bannerOk = true, ui.banner({ dono: __NUM_
     const { connection, lastDisconnect } = update;
 
     if (connection === 'close') {
+      console.log('DESCONECTOU codigo:', lastDisconnect?.error?.output?.statusCode, '|', lastDisconnect?.error?.message);
       const shouldReconnect = (lastDisconnect?.error instanceof Boom)
         ? lastDisconnect.error.output?.statusCode !== DisconnectReason.loggedOut
         : true;
