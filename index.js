@@ -10,6 +10,7 @@ const __NUM_DONO = globalThis.__NUM_DONO;
 import { abrirMenuPokemon, tratarMenuPokemon } from './sistemas/menu_pokemon.js';
 import { processarComandoEscola } from './escola_pokemon/escola_comandos.js';
 import { processarRespostaProva } from './escola_pokemon/escola_prova.js';
+import { processarRespostaMissao, processarAcaoPorMarcacao } from './escola_pokemon/escola_combate.js';
 import { enviarMenuPrincipal } from './menus/menu_principal.js';
 import { GIFS_BASE64 } from './gifs_base64.js';
 import { carregarComandos } from './carregador.js';
@@ -4797,6 +4798,12 @@ try { await sock.groupParticipantsUpdate(fromAntibot, [senderAntibot], "remove")
       if (isGroup && await processarRespostaProva(sock, msg, from, sender, text)) continue;
       const stanzaId = msg.message?.extendedTextMessage?.contextInfo?.stanzaId;
       if (isGroup && await tratarMenuPokemon(sock, msg, from, sender, text, stanzaId)) continue;
+      if (isGroup && stanzaId) {
+        try {
+          if (await processarRespostaMissao(sock, msg, from, sender, text, stanzaId)) continue;
+          if (await processarAcaoPorMarcacao(sock, msg, from, sender, text, stanzaId)) continue;
+        } catch (eEsc) { console.log('[escola marcacao]', eEsc.message); }
+      }
 
       if (isGroup && await tratarJogosTexto(sock, msg, from, sender, text)) continue;
       if (isGroup && await processarComandoEscola(sock, msg, from, sender, text.split(' ')[0].toLowerCase().replace(/^[!/.-]/, ''), text.split(' ').slice(1))) continue;
