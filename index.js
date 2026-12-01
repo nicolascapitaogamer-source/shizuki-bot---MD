@@ -4419,7 +4419,8 @@ try { await sock.groupParticipantsUpdate(fromAntibot, [senderAntibot], "remove")
       // ═══ RETORNO DO AFK ═══
       const dbAfkRet = carregarJSON(FILE_AFK);
       if (dbAfkRet[sender]) {
-        const tempoOff = Date.now() - dbAfkRet[sender].desde;
+        const motivoAfkRet = dbAfkRet[sender].motivo || 'Não informado';
+        const tempoOff = Date.now() - (dbAfkRet[sender].desde || dbAfkRet[sender].tempo || Date.now());
         const tempoFormatado = formatarTempoAfk(tempoOff);
         delete dbAfkRet[sender];
         salvarJSON(FILE_AFK, dbAfkRet);
@@ -4430,7 +4431,7 @@ try { await sock.groupParticipantsUpdate(fromAntibot, [senderAntibot], "remove")
                 '┃    Estava com saudades...\n' +
                 '┃\n' +
                 '┃ ⏳ Você ficou *' + tempoFormatado + '* off!\n' +
-                '┃ 📝 Motivo: _' + dbAfkRet[sender]?.motivo || 'Não definido' + '_\n' +
+                '┃ 📝 Motivo: _' + motivoAfkRet + '_\n' +
                 '┃\n' +
                 '╰━━━━━━━━━━━━━━━━━━━━━━╯\n\n' +
                 '🌸 ' + CONF.nomeBot + ' 🌸',
