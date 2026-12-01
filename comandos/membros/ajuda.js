@@ -94,13 +94,13 @@ async function executar(ctx) {
       '╭━━〔 📖 *AJUDA SHIZUKI* 〕━━╮\n' +
       '┃ Total: *' + total + '* comandos\n' +
       '┃\n' +
-      chaves.map(p => '┃ ' + rotulo(p)[0] + ' ' + rotulo(p)[1] + ': ' + porPasta[p].length).join('\n') + '\n' +
+      chaves.map(p => '┃ ' + rotulo(p)[0] + ' ' + pf + 'ajuda ' + p + ' (' + porPasta[p].length + ')').join('\n') + '\n' +
       '┃\n' +
-      '┃ Só uma categoria? Use\n' +
-      '┃ ' + pf + 'ajuda <categoria>\n' +
+      '┃ 👆 Escolha uma categoria\n' +
+      '┃ e mande o comando dela\n' +
       '╰━━━━━━━━━━━━━━━━━━╯', true);
   }
-  for (const p of alvos) {
+  for (const p of (q ? alvos : [])) {
     for (const parte of montar(p, porPasta[p], pf)) {
       await esperar(900);
       await enviar(parte, false);
