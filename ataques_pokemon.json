@@ -3320,5 +3320,2359 @@
    "comando": "psicoboost",
    "dano": "especial"
   }
+ ],
+ "387": [
+  {
+   "nome": "Chicote de Vinha",
+   "comando": "chicote",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Folha Navalha",
+   "comando": "folhanavalha",
+   "dano": "medio"
+  },
+  {
+   "nome": "Gigadreno",
+   "comando": "gigadreno",
+   "dano": "medio"
+  },
+  {
+   "nome": "Raio Solar",
+   "comando": "raiosolar",
+   "dano": "especial"
+  }
+ ],
+ "388": [
+  {
+   "nome": "Chicote de Vinha",
+   "comando": "chicote",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Folha Navalha",
+   "comando": "folhanavalha",
+   "dano": "medio"
+  },
+  {
+   "nome": "Gigadreno",
+   "comando": "gigadreno",
+   "dano": "medio"
+  },
+  {
+   "nome": "Raio Solar",
+   "comando": "raiosolar",
+   "dano": "especial"
+  }
+ ],
+ "389": [
+  {
+   "nome": "Chicote de Vinha",
+   "comando": "chicote",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Folha Navalha",
+   "comando": "folhanavalha",
+   "dano": "medio"
+  },
+  {
+   "nome": "Fissura",
+   "comando": "fissura",
+   "dano": "medio"
+  },
+  {
+   "nome": "Raio Solar",
+   "comando": "raiosolar",
+   "dano": "especial"
+  }
+ ],
+ "390": [
+  {
+   "nome": "Brasa",
+   "comando": "brasa",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Lança-Chamas",
+   "comando": "lancachamas",
+   "dano": "medio"
+  },
+  {
+   "nome": "Roda de Fogo",
+   "comando": "rodafogo",
+   "dano": "medio"
+  },
+  {
+   "nome": "Explosão de Fogo",
+   "comando": "explosaofogo",
+   "dano": "especial"
+  }
+ ],
+ "391": [
+  {
+   "nome": "Brasa",
+   "comando": "brasa",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Lança-Chamas",
+   "comando": "lancachamas",
+   "dano": "medio"
+  },
+  {
+   "nome": "Voadora",
+   "comando": "voadora",
+   "dano": "medio"
+  },
+  {
+   "nome": "Explosão de Fogo",
+   "comando": "explosaofogo",
+   "dano": "especial"
+  }
+ ],
+ "392": [
+  {
+   "nome": "Brasa",
+   "comando": "brasa",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Lança-Chamas",
+   "comando": "lancachamas",
+   "dano": "medio"
+  },
+  {
+   "nome": "Voadora",
+   "comando": "voadora",
+   "dano": "medio"
+  },
+  {
+   "nome": "Explosão de Fogo",
+   "comando": "explosaofogo",
+   "dano": "especial"
+  }
+ ],
+ "393": [
+  {
+   "nome": "Jato d'Água",
+   "comando": "jatodagua",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Bolhas",
+   "comando": "bolhas",
+   "dano": "medio"
+  },
+  {
+   "nome": "Surf",
+   "comando": "surf",
+   "dano": "medio"
+  },
+  {
+   "nome": "Hidro Bomba",
+   "comando": "hidrobomba",
+   "dano": "especial"
+  }
+ ],
+ "394": [
+  {
+   "nome": "Jato d'Água",
+   "comando": "jatodagua",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Bolhas",
+   "comando": "bolhas",
+   "dano": "medio"
+  },
+  {
+   "nome": "Surf",
+   "comando": "surf",
+   "dano": "medio"
+  },
+  {
+   "nome": "Hidro Bomba",
+   "comando": "hidrobomba",
+   "dano": "especial"
+  }
+ ],
+ "395": [
+  {
+   "nome": "Jato d'Água",
+   "comando": "jatodagua",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Bolhas",
+   "comando": "bolhas",
+   "dano": "medio"
+  },
+  {
+   "nome": "Pedra Afiada",
+   "comando": "pedraafiada",
+   "dano": "medio"
+  },
+  {
+   "nome": "Hidro Bomba",
+   "comando": "hidrobomba",
+   "dano": "especial"
+  }
+ ],
+ "396": [
+  {
+   "nome": "Investida",
+   "comando": "investida",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Pancada",
+   "comando": "pancada",
+   "dano": "medio"
+  },
+  {
+   "nome": "Ataque Aéreo",
+   "comando": "aereo",
+   "dano": "medio"
+  },
+  {
+   "nome": "Hiper Raio",
+   "comando": "hiperraio",
+   "dano": "especial"
+  }
+ ],
+ "397": [
+  {
+   "nome": "Investida",
+   "comando": "investida",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Pancada",
+   "comando": "pancada",
+   "dano": "medio"
+  },
+  {
+   "nome": "Ataque Aéreo",
+   "comando": "aereo",
+   "dano": "medio"
+  },
+  {
+   "nome": "Hiper Raio",
+   "comando": "hiperraio",
+   "dano": "especial"
+  }
+ ],
+ "398": [
+  {
+   "nome": "Investida",
+   "comando": "investida",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Pancada",
+   "comando": "pancada",
+   "dano": "medio"
+  },
+  {
+   "nome": "Ataque Aéreo",
+   "comando": "aereo",
+   "dano": "medio"
+  },
+  {
+   "nome": "Hiper Raio",
+   "comando": "hiperraio",
+   "dano": "especial"
+  }
+ ],
+ "399": [
+  {
+   "nome": "Investida",
+   "comando": "investida",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Pancada",
+   "comando": "pancada",
+   "dano": "medio"
+  },
+  {
+   "nome": "Corte",
+   "comando": "corte",
+   "dano": "medio"
+  },
+  {
+   "nome": "Hiper Raio",
+   "comando": "hiperraio",
+   "dano": "especial"
+  }
+ ],
+ "400": [
+  {
+   "nome": "Investida",
+   "comando": "investida",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Pancada",
+   "comando": "pancada",
+   "dano": "medio"
+  },
+  {
+   "nome": "Surf",
+   "comando": "surf",
+   "dano": "medio"
+  },
+  {
+   "nome": "Hiper Raio",
+   "comando": "hiperraio",
+   "dano": "especial"
+  }
+ ],
+ "401": [
+  {
+   "nome": "Picada",
+   "comando": "picada",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Tesoura X",
+   "comando": "tesourax",
+   "dano": "medio"
+  },
+  {
+   "nome": "Zumbido",
+   "comando": "zumbido",
+   "dano": "medio"
+  },
+  {
+   "nome": "Megachifre",
+   "comando": "megachifre",
+   "dano": "especial"
+  }
+ ],
+ "402": [
+  {
+   "nome": "Picada",
+   "comando": "picada",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Tesoura X",
+   "comando": "tesourax",
+   "dano": "medio"
+  },
+  {
+   "nome": "Zumbido",
+   "comando": "zumbido",
+   "dano": "medio"
+  },
+  {
+   "nome": "Megachifre",
+   "comando": "megachifre",
+   "dano": "especial"
+  }
+ ],
+ "403": [
+  {
+   "nome": "Choque do Trovão",
+   "comando": "choque",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Onda de Choque",
+   "comando": "ondachoque",
+   "dano": "medio"
+  },
+  {
+   "nome": "Trovão",
+   "comando": "trovao",
+   "dano": "medio"
+  },
+  {
+   "nome": "Relâmpago",
+   "comando": "relampago",
+   "dano": "especial"
+  }
+ ],
+ "404": [
+  {
+   "nome": "Choque do Trovão",
+   "comando": "choque",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Onda de Choque",
+   "comando": "ondachoque",
+   "dano": "medio"
+  },
+  {
+   "nome": "Trovão",
+   "comando": "trovao",
+   "dano": "medio"
+  },
+  {
+   "nome": "Relâmpago",
+   "comando": "relampago",
+   "dano": "especial"
+  }
+ ],
+ "405": [
+  {
+   "nome": "Choque do Trovão",
+   "comando": "choque",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Onda de Choque",
+   "comando": "ondachoque",
+   "dano": "medio"
+  },
+  {
+   "nome": "Trovão",
+   "comando": "trovao",
+   "dano": "medio"
+  },
+  {
+   "nome": "Relâmpago",
+   "comando": "relampago",
+   "dano": "especial"
+  }
+ ],
+ "406": [
+  {
+   "nome": "Chicote de Vinha",
+   "comando": "chicote",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Folha Navalha",
+   "comando": "folhanavalha",
+   "dano": "medio"
+  },
+  {
+   "nome": "Bomba de Lodo",
+   "comando": "lodo",
+   "dano": "medio"
+  },
+  {
+   "nome": "Raio Solar",
+   "comando": "raiosolar",
+   "dano": "especial"
+  }
+ ],
+ "407": [
+  {
+   "nome": "Chicote de Vinha",
+   "comando": "chicote",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Folha Navalha",
+   "comando": "folhanavalha",
+   "dano": "medio"
+  },
+  {
+   "nome": "Bomba de Lodo",
+   "comando": "lodo",
+   "dano": "medio"
+  },
+  {
+   "nome": "Raio Solar",
+   "comando": "raiosolar",
+   "dano": "especial"
+  }
+ ],
+ "408": [
+  {
+   "nome": "Pedrada",
+   "comando": "pedrada",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Rolo de Pedra",
+   "comando": "rolopedra",
+   "dano": "medio"
+  },
+  {
+   "nome": "Pedra Afiada",
+   "comando": "pedraafiada",
+   "dano": "medio"
+  },
+  {
+   "nome": "Avalanche",
+   "comando": "avalanche",
+   "dano": "especial"
+  }
+ ],
+ "409": [
+  {
+   "nome": "Pedrada",
+   "comando": "pedrada",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Rolo de Pedra",
+   "comando": "rolopedra",
+   "dano": "medio"
+  },
+  {
+   "nome": "Pedra Afiada",
+   "comando": "pedraafiada",
+   "dano": "medio"
+  },
+  {
+   "nome": "Avalanche",
+   "comando": "avalanche",
+   "dano": "especial"
+  }
+ ],
+ "410": [
+  {
+   "nome": "Pedrada",
+   "comando": "pedrada",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Rolo de Pedra",
+   "comando": "rolopedra",
+   "dano": "medio"
+  },
+  {
+   "nome": "Pedra Afiada",
+   "comando": "pedraafiada",
+   "dano": "medio"
+  },
+  {
+   "nome": "Avalanche",
+   "comando": "avalanche",
+   "dano": "especial"
+  }
+ ],
+ "411": [
+  {
+   "nome": "Pedrada",
+   "comando": "pedrada",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Rolo de Pedra",
+   "comando": "rolopedra",
+   "dano": "medio"
+  },
+  {
+   "nome": "Pedra Afiada",
+   "comando": "pedraafiada",
+   "dano": "medio"
+  },
+  {
+   "nome": "Avalanche",
+   "comando": "avalanche",
+   "dano": "especial"
+  }
+ ],
+ "412": [
+  {
+   "nome": "Picada",
+   "comando": "picada",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Tesoura X",
+   "comando": "tesourax",
+   "dano": "medio"
+  },
+  {
+   "nome": "Zumbido",
+   "comando": "zumbido",
+   "dano": "medio"
+  },
+  {
+   "nome": "Megachifre",
+   "comando": "megachifre",
+   "dano": "especial"
+  }
+ ],
+ "413": [
+  {
+   "nome": "Picada",
+   "comando": "picada",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Tesoura X",
+   "comando": "tesourax",
+   "dano": "medio"
+  },
+  {
+   "nome": "Gigadreno",
+   "comando": "gigadreno",
+   "dano": "medio"
+  },
+  {
+   "nome": "Megachifre",
+   "comando": "megachifre",
+   "dano": "especial"
+  }
+ ],
+ "414": [
+  {
+   "nome": "Picada",
+   "comando": "picada",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Tesoura X",
+   "comando": "tesourax",
+   "dano": "medio"
+  },
+  {
+   "nome": "Ataque Aéreo",
+   "comando": "aereo",
+   "dano": "medio"
+  },
+  {
+   "nome": "Megachifre",
+   "comando": "megachifre",
+   "dano": "especial"
+  }
+ ],
+ "415": [
+  {
+   "nome": "Picada",
+   "comando": "picada",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Tesoura X",
+   "comando": "tesourax",
+   "dano": "medio"
+  },
+  {
+   "nome": "Ataque Aéreo",
+   "comando": "aereo",
+   "dano": "medio"
+  },
+  {
+   "nome": "Megachifre",
+   "comando": "megachifre",
+   "dano": "especial"
+  }
+ ],
+ "416": [
+  {
+   "nome": "Picada",
+   "comando": "picada",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Tesoura X",
+   "comando": "tesourax",
+   "dano": "medio"
+  },
+  {
+   "nome": "Ataque Aéreo",
+   "comando": "aereo",
+   "dano": "medio"
+  },
+  {
+   "nome": "Megachifre",
+   "comando": "megachifre",
+   "dano": "especial"
+  }
+ ],
+ "417": [
+  {
+   "nome": "Choque do Trovão",
+   "comando": "choque",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Onda de Choque",
+   "comando": "ondachoque",
+   "dano": "medio"
+  },
+  {
+   "nome": "Trovão",
+   "comando": "trovao",
+   "dano": "medio"
+  },
+  {
+   "nome": "Relâmpago",
+   "comando": "relampago",
+   "dano": "especial"
+  }
+ ],
+ "418": [
+  {
+   "nome": "Jato d'Água",
+   "comando": "jatodagua",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Bolhas",
+   "comando": "bolhas",
+   "dano": "medio"
+  },
+  {
+   "nome": "Surf",
+   "comando": "surf",
+   "dano": "medio"
+  },
+  {
+   "nome": "Hidro Bomba",
+   "comando": "hidrobomba",
+   "dano": "especial"
+  }
+ ],
+ "419": [
+  {
+   "nome": "Jato d'Água",
+   "comando": "jatodagua",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Bolhas",
+   "comando": "bolhas",
+   "dano": "medio"
+  },
+  {
+   "nome": "Surf",
+   "comando": "surf",
+   "dano": "medio"
+  },
+  {
+   "nome": "Hidro Bomba",
+   "comando": "hidrobomba",
+   "dano": "especial"
+  }
+ ],
+ "420": [
+  {
+   "nome": "Chicote de Vinha",
+   "comando": "chicote",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Folha Navalha",
+   "comando": "folhanavalha",
+   "dano": "medio"
+  },
+  {
+   "nome": "Gigadreno",
+   "comando": "gigadreno",
+   "dano": "medio"
+  },
+  {
+   "nome": "Raio Solar",
+   "comando": "raiosolar",
+   "dano": "especial"
+  }
+ ],
+ "421": [
+  {
+   "nome": "Chicote de Vinha",
+   "comando": "chicote",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Folha Navalha",
+   "comando": "folhanavalha",
+   "dano": "medio"
+  },
+  {
+   "nome": "Gigadreno",
+   "comando": "gigadreno",
+   "dano": "medio"
+  },
+  {
+   "nome": "Raio Solar",
+   "comando": "raiosolar",
+   "dano": "especial"
+  }
+ ],
+ "422": [
+  {
+   "nome": "Jato d'Água",
+   "comando": "jatodagua",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Bolhas",
+   "comando": "bolhas",
+   "dano": "medio"
+  },
+  {
+   "nome": "Surf",
+   "comando": "surf",
+   "dano": "medio"
+  },
+  {
+   "nome": "Hidro Bomba",
+   "comando": "hidrobomba",
+   "dano": "especial"
+  }
+ ],
+ "423": [
+  {
+   "nome": "Jato d'Água",
+   "comando": "jatodagua",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Bolhas",
+   "comando": "bolhas",
+   "dano": "medio"
+  },
+  {
+   "nome": "Fissura",
+   "comando": "fissura",
+   "dano": "medio"
+  },
+  {
+   "nome": "Hidro Bomba",
+   "comando": "hidrobomba",
+   "dano": "especial"
+  }
+ ],
+ "424": [
+  {
+   "nome": "Investida",
+   "comando": "investida",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Pancada",
+   "comando": "pancada",
+   "dano": "medio"
+  },
+  {
+   "nome": "Corte",
+   "comando": "corte",
+   "dano": "medio"
+  },
+  {
+   "nome": "Hiper Raio",
+   "comando": "hiperraio",
+   "dano": "especial"
+  }
+ ],
+ "425": [
+  {
+   "nome": "Lambida",
+   "comando": "lambida",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Bola Sombria",
+   "comando": "bolasombria",
+   "dano": "medio"
+  },
+  {
+   "nome": "Ataque Aéreo",
+   "comando": "aereo",
+   "dano": "medio"
+  },
+  {
+   "nome": "Sombra Noturna",
+   "comando": "sombranoturna",
+   "dano": "especial"
+  }
+ ],
+ "426": [
+  {
+   "nome": "Lambida",
+   "comando": "lambida",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Bola Sombria",
+   "comando": "bolasombria",
+   "dano": "medio"
+  },
+  {
+   "nome": "Ataque Aéreo",
+   "comando": "aereo",
+   "dano": "medio"
+  },
+  {
+   "nome": "Sombra Noturna",
+   "comando": "sombranoturna",
+   "dano": "especial"
+  }
+ ],
+ "427": [
+  {
+   "nome": "Investida",
+   "comando": "investida",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Pancada",
+   "comando": "pancada",
+   "dano": "medio"
+  },
+  {
+   "nome": "Corte",
+   "comando": "corte",
+   "dano": "medio"
+  },
+  {
+   "nome": "Hiper Raio",
+   "comando": "hiperraio",
+   "dano": "especial"
+  }
+ ],
+ "428": [
+  {
+   "nome": "Investida",
+   "comando": "investida",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Pancada",
+   "comando": "pancada",
+   "dano": "medio"
+  },
+  {
+   "nome": "Corte",
+   "comando": "corte",
+   "dano": "medio"
+  },
+  {
+   "nome": "Hiper Raio",
+   "comando": "hiperraio",
+   "dano": "especial"
+  }
+ ],
+ "429": [
+  {
+   "nome": "Lambida",
+   "comando": "lambida",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Bola Sombria",
+   "comando": "bolasombria",
+   "dano": "medio"
+  },
+  {
+   "nome": "Pesadelo",
+   "comando": "pesadelo",
+   "dano": "medio"
+  },
+  {
+   "nome": "Sombra Noturna",
+   "comando": "sombranoturna",
+   "dano": "especial"
+  }
+ ],
+ "430": [
+  {
+   "nome": "Lambida",
+   "comando": "lambida",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Bola Sombria",
+   "comando": "bolasombria",
+   "dano": "medio"
+  },
+  {
+   "nome": "Ataque Aéreo",
+   "comando": "aereo",
+   "dano": "medio"
+  },
+  {
+   "nome": "Sombra Noturna",
+   "comando": "sombranoturna",
+   "dano": "especial"
+  }
+ ],
+ "431": [
+  {
+   "nome": "Investida",
+   "comando": "investida",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Pancada",
+   "comando": "pancada",
+   "dano": "medio"
+  },
+  {
+   "nome": "Corte",
+   "comando": "corte",
+   "dano": "medio"
+  },
+  {
+   "nome": "Hiper Raio",
+   "comando": "hiperraio",
+   "dano": "especial"
+  }
+ ],
+ "432": [
+  {
+   "nome": "Investida",
+   "comando": "investida",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Pancada",
+   "comando": "pancada",
+   "dano": "medio"
+  },
+  {
+   "nome": "Corte",
+   "comando": "corte",
+   "dano": "medio"
+  },
+  {
+   "nome": "Hiper Raio",
+   "comando": "hiperraio",
+   "dano": "especial"
+  }
+ ],
+ "433": [
+  {
+   "nome": "Confusão",
+   "comando": "confusao",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Psíquico",
+   "comando": "psiquico",
+   "dano": "medio"
+  },
+  {
+   "nome": "Raio Psíquico",
+   "comando": "raiopsiquico",
+   "dano": "medio"
+  },
+  {
+   "nome": "Psicoboost",
+   "comando": "psicoboost",
+   "dano": "especial"
+  }
+ ],
+ "434": [
+  {
+   "nome": "Ácido",
+   "comando": "acido",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Ferrão Venenoso",
+   "comando": "ferrao",
+   "dano": "medio"
+  },
+  {
+   "nome": "Pesadelo",
+   "comando": "pesadelo",
+   "dano": "medio"
+  },
+  {
+   "nome": "Toxina Mortal",
+   "comando": "toxina",
+   "dano": "especial"
+  }
+ ],
+ "435": [
+  {
+   "nome": "Ácido",
+   "comando": "acido",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Ferrão Venenoso",
+   "comando": "ferrao",
+   "dano": "medio"
+  },
+  {
+   "nome": "Pesadelo",
+   "comando": "pesadelo",
+   "dano": "medio"
+  },
+  {
+   "nome": "Toxina Mortal",
+   "comando": "toxina",
+   "dano": "especial"
+  }
+ ],
+ "436": [
+  {
+   "nome": "Pedrada",
+   "comando": "pedrada",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Rolo de Pedra",
+   "comando": "rolopedra",
+   "dano": "medio"
+  },
+  {
+   "nome": "Raio Psíquico",
+   "comando": "raiopsiquico",
+   "dano": "medio"
+  },
+  {
+   "nome": "Avalanche",
+   "comando": "avalanche",
+   "dano": "especial"
+  }
+ ],
+ "437": [
+  {
+   "nome": "Pedrada",
+   "comando": "pedrada",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Rolo de Pedra",
+   "comando": "rolopedra",
+   "dano": "medio"
+  },
+  {
+   "nome": "Raio Psíquico",
+   "comando": "raiopsiquico",
+   "dano": "medio"
+  },
+  {
+   "nome": "Avalanche",
+   "comando": "avalanche",
+   "dano": "especial"
+  }
+ ],
+ "438": [
+  {
+   "nome": "Pedrada",
+   "comando": "pedrada",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Rolo de Pedra",
+   "comando": "rolopedra",
+   "dano": "medio"
+  },
+  {
+   "nome": "Pedra Afiada",
+   "comando": "pedraafiada",
+   "dano": "medio"
+  },
+  {
+   "nome": "Avalanche",
+   "comando": "avalanche",
+   "dano": "especial"
+  }
+ ],
+ "439": [
+  {
+   "nome": "Confusão",
+   "comando": "confusao",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Psíquico",
+   "comando": "psiquico",
+   "dano": "medio"
+  },
+  {
+   "nome": "Raio Psíquico",
+   "comando": "raiopsiquico",
+   "dano": "medio"
+  },
+  {
+   "nome": "Psicoboost",
+   "comando": "psicoboost",
+   "dano": "especial"
+  }
+ ],
+ "440": [
+  {
+   "nome": "Investida",
+   "comando": "investida",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Pancada",
+   "comando": "pancada",
+   "dano": "medio"
+  },
+  {
+   "nome": "Corte",
+   "comando": "corte",
+   "dano": "medio"
+  },
+  {
+   "nome": "Hiper Raio",
+   "comando": "hiperraio",
+   "dano": "especial"
+  }
+ ],
+ "441": [
+  {
+   "nome": "Investida",
+   "comando": "investida",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Pancada",
+   "comando": "pancada",
+   "dano": "medio"
+  },
+  {
+   "nome": "Ataque Aéreo",
+   "comando": "aereo",
+   "dano": "medio"
+  },
+  {
+   "nome": "Hiper Raio",
+   "comando": "hiperraio",
+   "dano": "especial"
+  }
+ ],
+ "442": [
+  {
+   "nome": "Lambida",
+   "comando": "lambida",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Bola Sombria",
+   "comando": "bolasombria",
+   "dano": "medio"
+  },
+  {
+   "nome": "Pesadelo",
+   "comando": "pesadelo",
+   "dano": "medio"
+  },
+  {
+   "nome": "Sombra Noturna",
+   "comando": "sombranoturna",
+   "dano": "especial"
+  }
+ ],
+ "443": [
+  {
+   "nome": "Garra de Dragão",
+   "comando": "garradragao",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Fúria de Dragão",
+   "comando": "furiadragao",
+   "dano": "medio"
+  },
+  {
+   "nome": "Fissura",
+   "comando": "fissura",
+   "dano": "medio"
+  },
+  {
+   "nome": "Cometa Draco",
+   "comando": "cometadraco",
+   "dano": "especial"
+  }
+ ],
+ "444": [
+  {
+   "nome": "Garra de Dragão",
+   "comando": "garradragao",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Fúria de Dragão",
+   "comando": "furiadragao",
+   "dano": "medio"
+  },
+  {
+   "nome": "Fissura",
+   "comando": "fissura",
+   "dano": "medio"
+  },
+  {
+   "nome": "Cometa Draco",
+   "comando": "cometadraco",
+   "dano": "especial"
+  }
+ ],
+ "445": [
+  {
+   "nome": "Garra de Dragão",
+   "comando": "garradragao",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Fúria de Dragão",
+   "comando": "furiadragao",
+   "dano": "medio"
+  },
+  {
+   "nome": "Fissura",
+   "comando": "fissura",
+   "dano": "medio"
+  },
+  {
+   "nome": "Cometa Draco",
+   "comando": "cometadraco",
+   "dano": "especial"
+  }
+ ],
+ "446": [
+  {
+   "nome": "Investida",
+   "comando": "investida",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Pancada",
+   "comando": "pancada",
+   "dano": "medio"
+  },
+  {
+   "nome": "Corte",
+   "comando": "corte",
+   "dano": "medio"
+  },
+  {
+   "nome": "Hiper Raio",
+   "comando": "hiperraio",
+   "dano": "especial"
+  }
+ ],
+ "447": [
+  {
+   "nome": "Soco",
+   "comando": "soco",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Chute Baixo",
+   "comando": "chutebaixo",
+   "dano": "medio"
+  },
+  {
+   "nome": "Voadora",
+   "comando": "voadora",
+   "dano": "medio"
+  },
+  {
+   "nome": "Golpe Sísmico",
+   "comando": "golpesismico",
+   "dano": "especial"
+  }
+ ],
+ "448": [
+  {
+   "nome": "Soco",
+   "comando": "soco",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Chute Baixo",
+   "comando": "chutebaixo",
+   "dano": "medio"
+  },
+  {
+   "nome": "Pedra Afiada",
+   "comando": "pedraafiada",
+   "dano": "medio"
+  },
+  {
+   "nome": "Golpe Sísmico",
+   "comando": "golpesismico",
+   "dano": "especial"
+  }
+ ],
+ "449": [
+  {
+   "nome": "Tapa de Lama",
+   "comando": "tapalama",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Cavar",
+   "comando": "cavar",
+   "dano": "medio"
+  },
+  {
+   "nome": "Fissura",
+   "comando": "fissura",
+   "dano": "medio"
+  },
+  {
+   "nome": "Terremoto",
+   "comando": "terremoto",
+   "dano": "especial"
+  }
+ ],
+ "450": [
+  {
+   "nome": "Tapa de Lama",
+   "comando": "tapalama",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Cavar",
+   "comando": "cavar",
+   "dano": "medio"
+  },
+  {
+   "nome": "Fissura",
+   "comando": "fissura",
+   "dano": "medio"
+  },
+  {
+   "nome": "Terremoto",
+   "comando": "terremoto",
+   "dano": "especial"
+  }
+ ],
+ "451": [
+  {
+   "nome": "Ácido",
+   "comando": "acido",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Ferrão Venenoso",
+   "comando": "ferrao",
+   "dano": "medio"
+  },
+  {
+   "nome": "Zumbido",
+   "comando": "zumbido",
+   "dano": "medio"
+  },
+  {
+   "nome": "Toxina Mortal",
+   "comando": "toxina",
+   "dano": "especial"
+  }
+ ],
+ "452": [
+  {
+   "nome": "Ácido",
+   "comando": "acido",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Ferrão Venenoso",
+   "comando": "ferrao",
+   "dano": "medio"
+  },
+  {
+   "nome": "Voadora",
+   "comando": "voadora",
+   "dano": "medio"
+  },
+  {
+   "nome": "Toxina Mortal",
+   "comando": "toxina",
+   "dano": "especial"
+  }
+ ],
+ "453": [
+  {
+   "nome": "Ácido",
+   "comando": "acido",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Ferrão Venenoso",
+   "comando": "ferrao",
+   "dano": "medio"
+  },
+  {
+   "nome": "Voadora",
+   "comando": "voadora",
+   "dano": "medio"
+  },
+  {
+   "nome": "Toxina Mortal",
+   "comando": "toxina",
+   "dano": "especial"
+  }
+ ],
+ "454": [
+  {
+   "nome": "Ácido",
+   "comando": "acido",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Ferrão Venenoso",
+   "comando": "ferrao",
+   "dano": "medio"
+  },
+  {
+   "nome": "Voadora",
+   "comando": "voadora",
+   "dano": "medio"
+  },
+  {
+   "nome": "Toxina Mortal",
+   "comando": "toxina",
+   "dano": "especial"
+  }
+ ],
+ "455": [
+  {
+   "nome": "Chicote de Vinha",
+   "comando": "chicote",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Folha Navalha",
+   "comando": "folhanavalha",
+   "dano": "medio"
+  },
+  {
+   "nome": "Gigadreno",
+   "comando": "gigadreno",
+   "dano": "medio"
+  },
+  {
+   "nome": "Raio Solar",
+   "comando": "raiosolar",
+   "dano": "especial"
+  }
+ ],
+ "456": [
+  {
+   "nome": "Jato d'Água",
+   "comando": "jatodagua",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Bolhas",
+   "comando": "bolhas",
+   "dano": "medio"
+  },
+  {
+   "nome": "Surf",
+   "comando": "surf",
+   "dano": "medio"
+  },
+  {
+   "nome": "Hidro Bomba",
+   "comando": "hidrobomba",
+   "dano": "especial"
+  }
+ ],
+ "457": [
+  {
+   "nome": "Jato d'Água",
+   "comando": "jatodagua",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Bolhas",
+   "comando": "bolhas",
+   "dano": "medio"
+  },
+  {
+   "nome": "Surf",
+   "comando": "surf",
+   "dano": "medio"
+  },
+  {
+   "nome": "Hidro Bomba",
+   "comando": "hidrobomba",
+   "dano": "especial"
+  }
+ ],
+ "458": [
+  {
+   "nome": "Jato d'Água",
+   "comando": "jatodagua",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Bolhas",
+   "comando": "bolhas",
+   "dano": "medio"
+  },
+  {
+   "nome": "Ataque Aéreo",
+   "comando": "aereo",
+   "dano": "medio"
+  },
+  {
+   "nome": "Hidro Bomba",
+   "comando": "hidrobomba",
+   "dano": "especial"
+  }
+ ],
+ "459": [
+  {
+   "nome": "Chicote de Vinha",
+   "comando": "chicote",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Folha Navalha",
+   "comando": "folhanavalha",
+   "dano": "medio"
+  },
+  {
+   "nome": "Vento Cortante",
+   "comando": "ventocortante",
+   "dano": "medio"
+  },
+  {
+   "nome": "Raio Solar",
+   "comando": "raiosolar",
+   "dano": "especial"
+  }
+ ],
+ "460": [
+  {
+   "nome": "Chicote de Vinha",
+   "comando": "chicote",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Folha Navalha",
+   "comando": "folhanavalha",
+   "dano": "medio"
+  },
+  {
+   "nome": "Vento Cortante",
+   "comando": "ventocortante",
+   "dano": "medio"
+  },
+  {
+   "nome": "Raio Solar",
+   "comando": "raiosolar",
+   "dano": "especial"
+  }
+ ],
+ "461": [
+  {
+   "nome": "Lambida",
+   "comando": "lambida",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Bola Sombria",
+   "comando": "bolasombria",
+   "dano": "medio"
+  },
+  {
+   "nome": "Vento Cortante",
+   "comando": "ventocortante",
+   "dano": "medio"
+  },
+  {
+   "nome": "Sombra Noturna",
+   "comando": "sombranoturna",
+   "dano": "especial"
+  }
+ ],
+ "462": [
+  {
+   "nome": "Choque do Trovão",
+   "comando": "choque",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Onda de Choque",
+   "comando": "ondachoque",
+   "dano": "medio"
+  },
+  {
+   "nome": "Pedra Afiada",
+   "comando": "pedraafiada",
+   "dano": "medio"
+  },
+  {
+   "nome": "Relâmpago",
+   "comando": "relampago",
+   "dano": "especial"
+  }
+ ],
+ "463": [
+  {
+   "nome": "Investida",
+   "comando": "investida",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Pancada",
+   "comando": "pancada",
+   "dano": "medio"
+  },
+  {
+   "nome": "Corte",
+   "comando": "corte",
+   "dano": "medio"
+  },
+  {
+   "nome": "Hiper Raio",
+   "comando": "hiperraio",
+   "dano": "especial"
+  }
+ ],
+ "464": [
+  {
+   "nome": "Tapa de Lama",
+   "comando": "tapalama",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Cavar",
+   "comando": "cavar",
+   "dano": "medio"
+  },
+  {
+   "nome": "Pedra Afiada",
+   "comando": "pedraafiada",
+   "dano": "medio"
+  },
+  {
+   "nome": "Terremoto",
+   "comando": "terremoto",
+   "dano": "especial"
+  }
+ ],
+ "465": [
+  {
+   "nome": "Chicote de Vinha",
+   "comando": "chicote",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Folha Navalha",
+   "comando": "folhanavalha",
+   "dano": "medio"
+  },
+  {
+   "nome": "Gigadreno",
+   "comando": "gigadreno",
+   "dano": "medio"
+  },
+  {
+   "nome": "Raio Solar",
+   "comando": "raiosolar",
+   "dano": "especial"
+  }
+ ],
+ "466": [
+  {
+   "nome": "Choque do Trovão",
+   "comando": "choque",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Onda de Choque",
+   "comando": "ondachoque",
+   "dano": "medio"
+  },
+  {
+   "nome": "Trovão",
+   "comando": "trovao",
+   "dano": "medio"
+  },
+  {
+   "nome": "Relâmpago",
+   "comando": "relampago",
+   "dano": "especial"
+  }
+ ],
+ "467": [
+  {
+   "nome": "Brasa",
+   "comando": "brasa",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Lança-Chamas",
+   "comando": "lancachamas",
+   "dano": "medio"
+  },
+  {
+   "nome": "Roda de Fogo",
+   "comando": "rodafogo",
+   "dano": "medio"
+  },
+  {
+   "nome": "Explosão de Fogo",
+   "comando": "explosaofogo",
+   "dano": "especial"
+  }
+ ],
+ "468": [
+  {
+   "nome": "Investida",
+   "comando": "investida",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Pancada",
+   "comando": "pancada",
+   "dano": "medio"
+  },
+  {
+   "nome": "Ataque Aéreo",
+   "comando": "aereo",
+   "dano": "medio"
+  },
+  {
+   "nome": "Hiper Raio",
+   "comando": "hiperraio",
+   "dano": "especial"
+  }
+ ],
+ "469": [
+  {
+   "nome": "Picada",
+   "comando": "picada",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Tesoura X",
+   "comando": "tesourax",
+   "dano": "medio"
+  },
+  {
+   "nome": "Ataque Aéreo",
+   "comando": "aereo",
+   "dano": "medio"
+  },
+  {
+   "nome": "Megachifre",
+   "comando": "megachifre",
+   "dano": "especial"
+  }
+ ],
+ "470": [
+  {
+   "nome": "Chicote de Vinha",
+   "comando": "chicote",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Folha Navalha",
+   "comando": "folhanavalha",
+   "dano": "medio"
+  },
+  {
+   "nome": "Gigadreno",
+   "comando": "gigadreno",
+   "dano": "medio"
+  },
+  {
+   "nome": "Raio Solar",
+   "comando": "raiosolar",
+   "dano": "especial"
+  }
+ ],
+ "471": [
+  {
+   "nome": "Sopro Gélido",
+   "comando": "sopro",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Raio de Gelo",
+   "comando": "raiogelo",
+   "dano": "medio"
+  },
+  {
+   "nome": "Vento Cortante",
+   "comando": "ventocortante",
+   "dano": "medio"
+  },
+  {
+   "nome": "Nevasca",
+   "comando": "nevasca",
+   "dano": "especial"
+  }
+ ],
+ "472": [
+  {
+   "nome": "Tapa de Lama",
+   "comando": "tapalama",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Cavar",
+   "comando": "cavar",
+   "dano": "medio"
+  },
+  {
+   "nome": "Ataque Aéreo",
+   "comando": "aereo",
+   "dano": "medio"
+  },
+  {
+   "nome": "Terremoto",
+   "comando": "terremoto",
+   "dano": "especial"
+  }
+ ],
+ "473": [
+  {
+   "nome": "Sopro Gélido",
+   "comando": "sopro",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Raio de Gelo",
+   "comando": "raiogelo",
+   "dano": "medio"
+  },
+  {
+   "nome": "Fissura",
+   "comando": "fissura",
+   "dano": "medio"
+  },
+  {
+   "nome": "Nevasca",
+   "comando": "nevasca",
+   "dano": "especial"
+  }
+ ],
+ "474": [
+  {
+   "nome": "Investida",
+   "comando": "investida",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Pancada",
+   "comando": "pancada",
+   "dano": "medio"
+  },
+  {
+   "nome": "Corte",
+   "comando": "corte",
+   "dano": "medio"
+  },
+  {
+   "nome": "Hiper Raio",
+   "comando": "hiperraio",
+   "dano": "especial"
+  }
+ ],
+ "475": [
+  {
+   "nome": "Confusão",
+   "comando": "confusao",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Psíquico",
+   "comando": "psiquico",
+   "dano": "medio"
+  },
+  {
+   "nome": "Voadora",
+   "comando": "voadora",
+   "dano": "medio"
+  },
+  {
+   "nome": "Psicoboost",
+   "comando": "psicoboost",
+   "dano": "especial"
+  }
+ ],
+ "476": [
+  {
+   "nome": "Pedrada",
+   "comando": "pedrada",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Rolo de Pedra",
+   "comando": "rolopedra",
+   "dano": "medio"
+  },
+  {
+   "nome": "Pedra Afiada",
+   "comando": "pedraafiada",
+   "dano": "medio"
+  },
+  {
+   "nome": "Avalanche",
+   "comando": "avalanche",
+   "dano": "especial"
+  }
+ ],
+ "477": [
+  {
+   "nome": "Lambida",
+   "comando": "lambida",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Bola Sombria",
+   "comando": "bolasombria",
+   "dano": "medio"
+  },
+  {
+   "nome": "Pesadelo",
+   "comando": "pesadelo",
+   "dano": "medio"
+  },
+  {
+   "nome": "Sombra Noturna",
+   "comando": "sombranoturna",
+   "dano": "especial"
+  }
+ ],
+ "478": [
+  {
+   "nome": "Sopro Gélido",
+   "comando": "sopro",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Raio de Gelo",
+   "comando": "raiogelo",
+   "dano": "medio"
+  },
+  {
+   "nome": "Pesadelo",
+   "comando": "pesadelo",
+   "dano": "medio"
+  },
+  {
+   "nome": "Nevasca",
+   "comando": "nevasca",
+   "dano": "especial"
+  }
+ ],
+ "479": [
+  {
+   "nome": "Choque do Trovão",
+   "comando": "choque",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Onda de Choque",
+   "comando": "ondachoque",
+   "dano": "medio"
+  },
+  {
+   "nome": "Pesadelo",
+   "comando": "pesadelo",
+   "dano": "medio"
+  },
+  {
+   "nome": "Relâmpago",
+   "comando": "relampago",
+   "dano": "especial"
+  }
+ ],
+ "480": [
+  {
+   "nome": "Confusão",
+   "comando": "confusao",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Psíquico",
+   "comando": "psiquico",
+   "dano": "medio"
+  },
+  {
+   "nome": "Raio Psíquico",
+   "comando": "raiopsiquico",
+   "dano": "medio"
+  },
+  {
+   "nome": "Psicoboost",
+   "comando": "psicoboost",
+   "dano": "especial"
+  }
+ ],
+ "481": [
+  {
+   "nome": "Confusão",
+   "comando": "confusao",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Psíquico",
+   "comando": "psiquico",
+   "dano": "medio"
+  },
+  {
+   "nome": "Raio Psíquico",
+   "comando": "raiopsiquico",
+   "dano": "medio"
+  },
+  {
+   "nome": "Psicoboost",
+   "comando": "psicoboost",
+   "dano": "especial"
+  }
+ ],
+ "482": [
+  {
+   "nome": "Confusão",
+   "comando": "confusao",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Psíquico",
+   "comando": "psiquico",
+   "dano": "medio"
+  },
+  {
+   "nome": "Raio Psíquico",
+   "comando": "raiopsiquico",
+   "dano": "medio"
+  },
+  {
+   "nome": "Psicoboost",
+   "comando": "psicoboost",
+   "dano": "especial"
+  }
+ ],
+ "483": [
+  {
+   "nome": "Pedrada",
+   "comando": "pedrada",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Rolo de Pedra",
+   "comando": "rolopedra",
+   "dano": "medio"
+  },
+  {
+   "nome": "Dragonada",
+   "comando": "dragonada",
+   "dano": "medio"
+  },
+  {
+   "nome": "Avalanche",
+   "comando": "avalanche",
+   "dano": "especial"
+  }
+ ],
+ "484": [
+  {
+   "nome": "Jato d'Água",
+   "comando": "jatodagua",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Bolhas",
+   "comando": "bolhas",
+   "dano": "medio"
+  },
+  {
+   "nome": "Dragonada",
+   "comando": "dragonada",
+   "dano": "medio"
+  },
+  {
+   "nome": "Hidro Bomba",
+   "comando": "hidrobomba",
+   "dano": "especial"
+  }
+ ],
+ "485": [
+  {
+   "nome": "Brasa",
+   "comando": "brasa",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Lança-Chamas",
+   "comando": "lancachamas",
+   "dano": "medio"
+  },
+  {
+   "nome": "Pedra Afiada",
+   "comando": "pedraafiada",
+   "dano": "medio"
+  },
+  {
+   "nome": "Explosão de Fogo",
+   "comando": "explosaofogo",
+   "dano": "especial"
+  }
+ ],
+ "486": [
+  {
+   "nome": "Investida",
+   "comando": "investida",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Pancada",
+   "comando": "pancada",
+   "dano": "medio"
+  },
+  {
+   "nome": "Corte",
+   "comando": "corte",
+   "dano": "medio"
+  },
+  {
+   "nome": "Hiper Raio",
+   "comando": "hiperraio",
+   "dano": "especial"
+  }
+ ],
+ "487": [
+  {
+   "nome": "Lambida",
+   "comando": "lambida",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Bola Sombria",
+   "comando": "bolasombria",
+   "dano": "medio"
+  },
+  {
+   "nome": "Dragonada",
+   "comando": "dragonada",
+   "dano": "medio"
+  },
+  {
+   "nome": "Sombra Noturna",
+   "comando": "sombranoturna",
+   "dano": "especial"
+  }
+ ],
+ "488": [
+  {
+   "nome": "Confusão",
+   "comando": "confusao",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Psíquico",
+   "comando": "psiquico",
+   "dano": "medio"
+  },
+  {
+   "nome": "Raio Psíquico",
+   "comando": "raiopsiquico",
+   "dano": "medio"
+  },
+  {
+   "nome": "Psicoboost",
+   "comando": "psicoboost",
+   "dano": "especial"
+  }
+ ],
+ "489": [
+  {
+   "nome": "Jato d'Água",
+   "comando": "jatodagua",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Bolhas",
+   "comando": "bolhas",
+   "dano": "medio"
+  },
+  {
+   "nome": "Surf",
+   "comando": "surf",
+   "dano": "medio"
+  },
+  {
+   "nome": "Hidro Bomba",
+   "comando": "hidrobomba",
+   "dano": "especial"
+  }
+ ],
+ "490": [
+  {
+   "nome": "Jato d'Água",
+   "comando": "jatodagua",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Bolhas",
+   "comando": "bolhas",
+   "dano": "medio"
+  },
+  {
+   "nome": "Surf",
+   "comando": "surf",
+   "dano": "medio"
+  },
+  {
+   "nome": "Hidro Bomba",
+   "comando": "hidrobomba",
+   "dano": "especial"
+  }
+ ],
+ "491": [
+  {
+   "nome": "Lambida",
+   "comando": "lambida",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Bola Sombria",
+   "comando": "bolasombria",
+   "dano": "medio"
+  },
+  {
+   "nome": "Pesadelo",
+   "comando": "pesadelo",
+   "dano": "medio"
+  },
+  {
+   "nome": "Sombra Noturna",
+   "comando": "sombranoturna",
+   "dano": "especial"
+  }
+ ],
+ "492": [
+  {
+   "nome": "Chicote de Vinha",
+   "comando": "chicote",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Folha Navalha",
+   "comando": "folhanavalha",
+   "dano": "medio"
+  },
+  {
+   "nome": "Gigadreno",
+   "comando": "gigadreno",
+   "dano": "medio"
+  },
+  {
+   "nome": "Raio Solar",
+   "comando": "raiosolar",
+   "dano": "especial"
+  }
+ ],
+ "493": [
+  {
+   "nome": "Investida",
+   "comando": "investida",
+   "dano": "fraco"
+  },
+  {
+   "nome": "Pancada",
+   "comando": "pancada",
+   "dano": "medio"
+  },
+  {
+   "nome": "Corte",
+   "comando": "corte",
+   "dano": "medio"
+  },
+  {
+   "nome": "Hiper Raio",
+   "comando": "hiperraio",
+   "dano": "especial"
+  }
  ]
 }

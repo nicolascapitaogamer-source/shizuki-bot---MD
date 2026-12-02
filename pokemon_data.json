@@ -1,27 +1,27 @@
 {
   "raridades": {
     "comum": {
-      "chance": 45,
+      "chance": 38,
       "cor": "⚪"
     },
     "incomum": {
-      "chance": 24,
+      "chance": 29,
       "cor": "🟢"
     },
     "raro": {
-      "chance": 12,
+      "chance": 21,
       "cor": "🔵"
     },
     "epico": {
-      "chance": 8,
+      "chance": 6.5,
       "cor": "🟣"
     },
     "lendario": {
-      "chance": 5,
+      "chance": 4,
       "cor": "🟡"
     },
     "mitico": {
-      "chance": 6,
+      "chance": 1.5,
       "cor": "🔴"
     }
   },
@@ -790,6 +790,541 @@
     {
       "id": 151,
       "nome": "Mew",
+      "raridade": "mitico"
+    },
+    {
+      "id": 387,
+      "nome": "Turtwig",
+      "raridade": "comum"
+    },
+    {
+      "id": 388,
+      "nome": "Grotle",
+      "raridade": "incomum"
+    },
+    {
+      "id": 389,
+      "nome": "Torterra",
+      "raridade": "epico"
+    },
+    {
+      "id": 390,
+      "nome": "Chimchar",
+      "raridade": "comum"
+    },
+    {
+      "id": 391,
+      "nome": "Monferno",
+      "raridade": "incomum"
+    },
+    {
+      "id": 392,
+      "nome": "Infernape",
+      "raridade": "epico"
+    },
+    {
+      "id": 393,
+      "nome": "Piplup",
+      "raridade": "comum"
+    },
+    {
+      "id": 394,
+      "nome": "Prinplup",
+      "raridade": "incomum"
+    },
+    {
+      "id": 395,
+      "nome": "Empoleon",
+      "raridade": "epico"
+    },
+    {
+      "id": 396,
+      "nome": "Starly",
+      "raridade": "comum"
+    },
+    {
+      "id": 397,
+      "nome": "Staravia",
+      "raridade": "incomum"
+    },
+    {
+      "id": 398,
+      "nome": "Staraptor",
+      "raridade": "epico"
+    },
+    {
+      "id": 399,
+      "nome": "Bidoof",
+      "raridade": "comum"
+    },
+    {
+      "id": 400,
+      "nome": "Bibarel",
+      "raridade": "raro"
+    },
+    {
+      "id": 401,
+      "nome": "Kricketot",
+      "raridade": "comum"
+    },
+    {
+      "id": 402,
+      "nome": "Kricketune",
+      "raridade": "raro"
+    },
+    {
+      "id": 403,
+      "nome": "Shinx",
+      "raridade": "comum"
+    },
+    {
+      "id": 404,
+      "nome": "Luxio",
+      "raridade": "incomum"
+    },
+    {
+      "id": 405,
+      "nome": "Luxray",
+      "raridade": "epico"
+    },
+    {
+      "id": 406,
+      "nome": "Budew",
+      "raridade": "comum"
+    },
+    {
+      "id": 407,
+      "nome": "Roserade",
+      "raridade": "epico"
+    },
+    {
+      "id": 408,
+      "nome": "Cranidos",
+      "raridade": "incomum"
+    },
+    {
+      "id": 409,
+      "nome": "Rampardos",
+      "raridade": "raro"
+    },
+    {
+      "id": 410,
+      "nome": "Shieldon",
+      "raridade": "incomum"
+    },
+    {
+      "id": 411,
+      "nome": "Bastiodon",
+      "raridade": "raro"
+    },
+    {
+      "id": 412,
+      "nome": "Burmy",
+      "raridade": "comum"
+    },
+    {
+      "id": 413,
+      "nome": "Wormadam",
+      "raridade": "incomum"
+    },
+    {
+      "id": 414,
+      "nome": "Mothim",
+      "raridade": "incomum"
+    },
+    {
+      "id": 415,
+      "nome": "Combee",
+      "raridade": "comum"
+    },
+    {
+      "id": 416,
+      "nome": "Vespiquen",
+      "raridade": "raro"
+    },
+    {
+      "id": 417,
+      "nome": "Pachirisu",
+      "raridade": "comum"
+    },
+    {
+      "id": 418,
+      "nome": "Buizel",
+      "raridade": "incomum"
+    },
+    {
+      "id": 419,
+      "nome": "Floatzel",
+      "raridade": "raro"
+    },
+    {
+      "id": 420,
+      "nome": "Cherubi",
+      "raridade": "incomum"
+    },
+    {
+      "id": 421,
+      "nome": "Cherrim",
+      "raridade": "raro"
+    },
+    {
+      "id": 422,
+      "nome": "Shellos",
+      "raridade": "incomum"
+    },
+    {
+      "id": 423,
+      "nome": "Gastrodon",
+      "raridade": "raro"
+    },
+    {
+      "id": 424,
+      "nome": "Ambipom",
+      "raridade": "incomum"
+    },
+    {
+      "id": 425,
+      "nome": "Drifloon",
+      "raridade": "incomum"
+    },
+    {
+      "id": 426,
+      "nome": "Drifblim",
+      "raridade": "raro"
+    },
+    {
+      "id": 427,
+      "nome": "Buneary",
+      "raridade": "comum"
+    },
+    {
+      "id": 428,
+      "nome": "Lopunny",
+      "raridade": "raro"
+    },
+    {
+      "id": 429,
+      "nome": "Mismagius",
+      "raridade": "raro"
+    },
+    {
+      "id": 430,
+      "nome": "Honchkrow",
+      "raridade": "raro"
+    },
+    {
+      "id": 431,
+      "nome": "Glameow",
+      "raridade": "comum"
+    },
+    {
+      "id": 432,
+      "nome": "Purugly",
+      "raridade": "raro"
+    },
+    {
+      "id": 433,
+      "nome": "Chingling",
+      "raridade": "comum"
+    },
+    {
+      "id": 434,
+      "nome": "Stunky",
+      "raridade": "incomum"
+    },
+    {
+      "id": 435,
+      "nome": "Skuntank",
+      "raridade": "raro"
+    },
+    {
+      "id": 436,
+      "nome": "Bronzor",
+      "raridade": "incomum"
+    },
+    {
+      "id": 437,
+      "nome": "Bronzong",
+      "raridade": "raro"
+    },
+    {
+      "id": 438,
+      "nome": "Bonsly",
+      "raridade": "comum"
+    },
+    {
+      "id": 439,
+      "nome": "MimeJr",
+      "raridade": "comum"
+    },
+    {
+      "id": 440,
+      "nome": "Happiny",
+      "raridade": "comum"
+    },
+    {
+      "id": 441,
+      "nome": "Chatot",
+      "raridade": "comum"
+    },
+    {
+      "id": 442,
+      "nome": "Spiritomb",
+      "raridade": "raro"
+    },
+    {
+      "id": 443,
+      "nome": "Gible",
+      "raridade": "comum"
+    },
+    {
+      "id": 444,
+      "nome": "Gabite",
+      "raridade": "incomum"
+    },
+    {
+      "id": 445,
+      "nome": "Garchomp",
+      "raridade": "epico"
+    },
+    {
+      "id": 446,
+      "nome": "Munchlax",
+      "raridade": "comum"
+    },
+    {
+      "id": 447,
+      "nome": "Riolu",
+      "raridade": "incomum"
+    },
+    {
+      "id": 448,
+      "nome": "Lucario",
+      "raridade": "epico"
+    },
+    {
+      "id": 449,
+      "nome": "Hippopotas",
+      "raridade": "incomum"
+    },
+    {
+      "id": 450,
+      "nome": "Hippowdon",
+      "raridade": "raro"
+    },
+    {
+      "id": 451,
+      "nome": "Skorupi",
+      "raridade": "incomum"
+    },
+    {
+      "id": 452,
+      "nome": "Drapion",
+      "raridade": "raro"
+    },
+    {
+      "id": 453,
+      "nome": "Croagunk",
+      "raridade": "incomum"
+    },
+    {
+      "id": 454,
+      "nome": "Toxicroak",
+      "raridade": "raro"
+    },
+    {
+      "id": 455,
+      "nome": "Carnivine",
+      "raridade": "incomum"
+    },
+    {
+      "id": 456,
+      "nome": "Finneon",
+      "raridade": "incomum"
+    },
+    {
+      "id": 457,
+      "nome": "Lumineon",
+      "raridade": "raro"
+    },
+    {
+      "id": 458,
+      "nome": "Mantyke",
+      "raridade": "comum"
+    },
+    {
+      "id": 459,
+      "nome": "Snover",
+      "raridade": "incomum"
+    },
+    {
+      "id": 460,
+      "nome": "Abomasnow",
+      "raridade": "raro"
+    },
+    {
+      "id": 461,
+      "nome": "Weavile",
+      "raridade": "epico"
+    },
+    {
+      "id": 462,
+      "nome": "Magnezone",
+      "raridade": "epico"
+    },
+    {
+      "id": 463,
+      "nome": "Lickilicky",
+      "raridade": "raro"
+    },
+    {
+      "id": 464,
+      "nome": "Rhyperior",
+      "raridade": "epico"
+    },
+    {
+      "id": 465,
+      "nome": "Tangrowth",
+      "raridade": "raro"
+    },
+    {
+      "id": 466,
+      "nome": "Electivire",
+      "raridade": "epico"
+    },
+    {
+      "id": 467,
+      "nome": "Magmortar",
+      "raridade": "epico"
+    },
+    {
+      "id": 468,
+      "nome": "Togekiss",
+      "raridade": "epico"
+    },
+    {
+      "id": 469,
+      "nome": "Yanmega",
+      "raridade": "raro"
+    },
+    {
+      "id": 470,
+      "nome": "Leafeon",
+      "raridade": "raro"
+    },
+    {
+      "id": 471,
+      "nome": "Glaceon",
+      "raridade": "raro"
+    },
+    {
+      "id": 472,
+      "nome": "Gliscor",
+      "raridade": "epico"
+    },
+    {
+      "id": 473,
+      "nome": "Mamoswine",
+      "raridade": "epico"
+    },
+    {
+      "id": 474,
+      "nome": "Porygon-Z",
+      "raridade": "epico"
+    },
+    {
+      "id": 475,
+      "nome": "Gallade",
+      "raridade": "epico"
+    },
+    {
+      "id": 476,
+      "nome": "Probopass",
+      "raridade": "raro"
+    },
+    {
+      "id": 477,
+      "nome": "Dusknoir",
+      "raridade": "epico"
+    },
+    {
+      "id": 478,
+      "nome": "Froslass",
+      "raridade": "epico"
+    },
+    {
+      "id": 479,
+      "nome": "Rotom",
+      "raridade": "epico"
+    },
+    {
+      "id": 480,
+      "nome": "Uxie",
+      "raridade": "lendario"
+    },
+    {
+      "id": 481,
+      "nome": "Mesprit",
+      "raridade": "lendario"
+    },
+    {
+      "id": 482,
+      "nome": "Azelf",
+      "raridade": "lendario"
+    },
+    {
+      "id": 483,
+      "nome": "Dialga",
+      "raridade": "lendario"
+    },
+    {
+      "id": 484,
+      "nome": "Palkia",
+      "raridade": "lendario"
+    },
+    {
+      "id": 485,
+      "nome": "Heatran",
+      "raridade": "lendario"
+    },
+    {
+      "id": 486,
+      "nome": "Regigigas",
+      "raridade": "lendario"
+    },
+    {
+      "id": 487,
+      "nome": "Giratina",
+      "raridade": "lendario"
+    },
+    {
+      "id": 488,
+      "nome": "Cresselia",
+      "raridade": "lendario"
+    },
+    {
+      "id": 489,
+      "nome": "Phione",
+      "raridade": "raro"
+    },
+    {
+      "id": 490,
+      "nome": "Manaphy",
+      "raridade": "mitico"
+    },
+    {
+      "id": 491,
+      "nome": "Darkrai",
+      "raridade": "lendario"
+    },
+    {
+      "id": 492,
+      "nome": "Shaymin",
+      "raridade": "mitico"
+    },
+    {
+      "id": 493,
+      "nome": "Arceus",
       "raridade": "mitico"
     }
   ],
