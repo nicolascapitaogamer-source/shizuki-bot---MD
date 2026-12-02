@@ -3,6 +3,7 @@ import { ataquesPokemon } from './ataques_db.js';
 import { buscarAtaques, buscarEvolucao } from './pokemon_api.js';
 import { getAluno, salvarEscola, carregarEscola, getParceiro } from './escola_core.js';
 import fs from 'fs';
+import { montarFormaFinal, subirRaridade } from './forma_final.js';
 
 const pokePath = './pokemon_users.json';
 
@@ -114,7 +115,7 @@ export async function treinarPokemon(sock, msg, from, sender, args = []) {
         } catch (e) {}
     }
     if (evo && evo.nivelEvolucao && nivelAtual >= evo.nivelEvolucao && evo.proximo) {
-        poke.nome = evo.proximo;
+        poke.nome = evo.proximo; if (poke.raridade) poke.raridade = subirRaridade(poke.raridade);
         poke.hpMax = (poke.hpMax || 100) + (evo.bonus?.hp || 50);
         poke.ataque = (poke.ataque || 50) + (evo.bonus?.ataque || 20);
         poke.defesa = (poke.defesa || 30) + (evo.bonus?.defesa || 15);
@@ -271,7 +272,7 @@ export async function alimentarPokemon(sock, msg, from, sender, args) {
                         novosAtaques: await buscarAtaques(apiEvo.proximo)
                     };
                 } else {
-                    await sock.sendMessage(from, { text: `╭━━━〔 🏆 𝐅𝐎𝐑𝐌𝐀 𝐅𝐈𝐍𝐀𝐋 〕━━━╮\n┃\n┃ 🐾 *Pokémon:* ${nomeAtual}\n┃\n┃ ⭐ *Este Pokémon NÃO tem evolução!*\n┃ 💡 _No anime, ele é a forma final._\n┃\n┃ 🎒 _A Pedra de Evolução não foi consumida._\n┃\n╰━━━━━━━━━━━━━━━━━━━━━━╯` }, { quoted: msg });
+                    await sock.sendMessage(from, { text: montarFormaFinal(nomeAtual, pokeDB) }, { quoted: msg });
                     user.cosmeticos[nomeComida] += 1;
                     dbPoke[sender] = user;
                     fs.writeFileSync(pokePath, JSON.stringify(dbPoke, null, 2));
@@ -285,7 +286,7 @@ export async function alimentarPokemon(sock, msg, from, sender, args) {
         
         // Se for forma final (proximo === null)
         if (!evo.proximo) {
-            await sock.sendMessage(from, { text: `╭━━━〔 🏆 𝐅𝐎𝐑𝐌𝐀 𝐅𝐈𝐍𝐀𝐋 〕━━━╮\n┃\n┃ 🐾 *Pokémon:* ${nomeAtual}\n┃\n┃ ⭐ *Este Pokémon NÃO tem evolução!*\n┃ 💡 _No anime, ele é a forma final._\n┃\n┃ 🎒 _A Pedra de Evolução não foi consumida._\n┃\n╰━━━━━━━━━━━━━━━━━━━━━━╯` }, { quoted: msg });
+            await sock.sendMessage(from, { text: montarFormaFinal(nomeAtual, pokeDB) }, { quoted: msg });
             user.cosmeticos[nomeComida] += 1;
             dbPoke[sender] = user;
             fs.writeFileSync(pokePath, JSON.stringify(dbPoke, null, 2));
@@ -293,7 +294,7 @@ export async function alimentarPokemon(sock, msg, from, sender, args) {
         }
         
         // Evolui!
-        pokeDB.nome = evo.proximo;
+        pokeDB.nome = evo.proximo; if (pokeDB.raridade) pokeDB.raridade = subirRaridade(pokeDB.raridade);
         pokeDB.nivel = (pokeDB.nivel || 1) + (evo.bonus?.nivel || 5);
         pokeDB.hpMax = (pokeDB.hpMax || 100) + (evo.bonus?.hp || 50);
         pokeDB.ataque = (pokeDB.ataque || 50) + (evo.bonus?.ataque || 20);
