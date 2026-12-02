@@ -336,7 +336,8 @@ export async function processarRespostaMissao(sock, msg, from, sender, text, sta
             };
             salvarEscola(db);
             
-            const ataquesPoke = pokemon.ataques || [];
+            let ataquesPoke = pokemon.ataques || [];
+            if (!ataquesPoke.length) { try { const __ap = JSON.parse(fs.readFileSync('./ataques_pokemon.json', 'utf8')); ataquesPoke = __ap[pokemon.id] || []; } catch (e) {} }
             const listaAtaques = ataquesPoke.map(a => `┃ ⚡ *${a.comando}* - ${a.nome}`).join('\n');
             
             const enviadoBatalha = await sock.sendMessage(from, {
