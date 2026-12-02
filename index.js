@@ -4810,7 +4810,7 @@ try { await sock.groupParticipantsUpdate(fromAntibot, [senderAntibot], "remove")
       }
 
       if (isGroup && await tratarJogosTexto(sock, msg, from, sender, text)) continue;
-      if (isGroup && await processarComandoEscola(sock, msg, from, sender, text.split(' ')[0].toLowerCase().replace(/^[!/.-]/, ''), text.split(' ').slice(1))) continue;
+      if (isGroup && !/^medo(\s|$)/i.test(text.trim()) && await processarComandoEscola(sock, msg, from, sender, text.split(' ')[0].toLowerCase().replace(/^[!/.-]/, ''), text.split(' ').slice(1))) continue;
 
       if (text.trim().toLowerCase() === 'prefixo') {
         await sock.sendMessage(from, { text: '🌸 𝐏𝐫𝐞𝐟𝐢𝐱𝐨 🌸\n\nOii, eu sou a Shizuki!\nMeu prefixo atual é *\`' + PREFIXO + '\`*\n\n💡 _Use ele para chamar meus comandos._' }, { quoted: msg });
