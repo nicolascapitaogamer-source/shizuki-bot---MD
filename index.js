@@ -11,6 +11,7 @@ import { abrirMenuPokemon, tratarMenuPokemon } from './sistemas/menu_pokemon.js'
 import { processarComandoEscola } from './escola_pokemon/escola_comandos.js';
 import { processarRespostaProva } from './escola_pokemon/escola_prova.js';
 import { processarRespostaMissao, processarAcaoPorMarcacao } from './escola_pokemon/escola_combate.js';
+import { processarAtaqueBatalha } from './escola_pokemon/batalha_pvp.js';
 import { enviarMenuPrincipal } from './menus/menu_principal.js';
 import { GIFS_BASE64 } from './gifs_base64.js';
 import { carregarComandos } from './carregador.js';
@@ -4829,6 +4830,7 @@ try { await sock.groupParticipantsUpdate(fromAntibot, [senderAntibot], "remove")
       if (isGroup && await tratarMenuPokemon(sock, msg, from, sender, text, stanzaId)) continue;
       if (isGroup && stanzaId) {
         try {
+          if (await processarAtaqueBatalha(sock, msg, from, sender, text, stanzaId, { pokeBatalhaDB, chaveBatalha, calcularDano, pokeUser, salvarPokeUser, salvarPokeBatalha, ganharXp, ajustarFelicidade })) continue;
           if (await processarRespostaMissao(sock, msg, from, sender, text, stanzaId)) continue;
           if (await processarAcaoPorMarcacao(sock, msg, from, sender, text, stanzaId)) continue;
         } catch (eEsc) { console.log('[escola marcacao]', eEsc.message); }
