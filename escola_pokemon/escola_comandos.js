@@ -113,7 +113,7 @@ export async function processarComandoEscola(sock, msg, from, sender, comando, a
             break;
 
         case 'treinar':
-            await treinarPokemon(sock, msg, from, sender);
+            await treinarPokemon(sock, msg, from, sender, args);
             break;
 
         case 'alimentar':

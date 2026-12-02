@@ -46,12 +46,24 @@ async function getPokemon(sender, nome) {
 }
 
 // ============ TREINAR ============
-export async function treinarPokemon(sock, msg, from, sender) {
+export async function treinarPokemon(sock, msg, from, sender, args = []) {
     const aluno = getAluno(sender);
-    const parceiroNome = getParceiro(sender);
+    const __nomeTreino = (args || []).join(' ').trim();
+    if (!__nomeTreino) {
+        let __lista = '';
+        try {
+            const __d = JSON.parse(fs.readFileSync(pokePath, 'utf8'));
+            __lista = ((__d[sender] || {}).time || []).map(p => `┃ 🐾 ${p.nome || p.name} (Nv.${p.nivel || 1})`).join('\n');
+        } catch (e) {}
+        const __ex = __lista ? '' : '\n┃ ⚠️ Você ainda não tem Pokémon!';
+        await sock.sendMessage(from, { text: `╭━━━〔 🏋️ 𝐂𝐎𝐌𝐎 𝐓𝐑𝐄𝐈𝐍𝐀𝐑 〕━━━╮\n┃\n┃ 🐾 *Uso correto:*\n┃ *!treinar <nome do Pokémon>*\n┃\n┃ 💡 *Exemplo:* !treinar Ekans\n┃\n┃ 📋 *Seu time:*\n${__lista}${__ex}\n┃\n╰━━━━━━━━━━━━━━━━━━━━━━━╯` }, { quoted: msg });
+        return;
+    }
+    const __pk = await getPokemon(sender, __nomeTreino);
+    const parceiroNome = __pk ? (__pk.nome || __pk.name) : null;
     
     if (!parceiroNome) {
-        await sock.sendMessage(from, { text: '❌ Você não tem um parceiro pra treinar!' }, { quoted: msg });
+        await sock.sendMessage(from, { text: `❌ Você não tem um Pokémon chamado *${__nomeTreino}*!` }, { quoted: msg });
         return;
     }
 
@@ -65,7 +77,7 @@ export async function treinarPokemon(sock, msg, from, sender) {
         return;
     }
 
-    const poke = getPokemon(sender, parceiroNome);
+    const poke = await getPokemon(sender, parceiroNome);
     if (!poke) {
         await sock.sendMessage(from, { text: '❌ Erro ao carregar seu Pokémon.' }, { quoted: msg });
         return;
@@ -171,7 +183,7 @@ export async function alimentarPokemon(sock, msg, from, sender, args) {
     const nomePokemon = args[0];
     const nomeComida = args[1].toLowerCase();
 
-    const poke = getPokemon(sender, nomePokemon);
+    const poke = await getPokemon(sender, nomePokemon);
     if (!poke) {
         await sock.sendMessage(from, { text: `❌ Você não tem um Pokémon chamado *${nomePokemon}*!` }, { quoted: msg });
         return;
