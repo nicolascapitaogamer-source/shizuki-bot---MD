@@ -41,7 +41,7 @@ export default {
         const f = `tmp_b2_${id}_${i}.jpg`;
         fs.writeFileSync(f, img);
         arqs.push(f);
-        const dur = i === palavras.length - 1 ? 1.8 : 0.7;
+        const dur = i === palavras.length - 1 ? 0.9 : 0.7;
         txt += `file '${f}'\nduration ${dur}\n`;
       }
       txt += `file '${arqs[arqs.length - 1]}'\n`;
