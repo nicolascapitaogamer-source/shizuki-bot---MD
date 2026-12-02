@@ -15,7 +15,7 @@ export default {
 
       if (!textoBrat) {
         await sock.sendMessage(from, {
-          text: '╭━━━〔 🟩 𝐂𝐎𝐌𝐎 𝐔𝐒𝐀𝐑 𝐎 𝐁𝐑𝐀𝐓 〕━━━╮\n┃\n┃ 🐾 *Uso correto:*\n┃ *!brat <texto>*\n┃ *!brat <cor> <texto>*\n┃\n┃ 💡 *Exemplos:*\n┃ !brat oi\n┃ !brat roxo oi gente\n┃ _(ou marque uma mensagem e mande_\n┃ _!brat rosa)_\n┃\n┃ 🎨 *Cores:*\n┃ 🟢 verde\n┃ 🟣 roxo\n┃ 🌸 rosa\n┃ 🔴 vermelho\n┃ 🟠 laranja\n┃\n┃ ⚪ Sem cor: fundo branco\n┃\n╰━━━━━━━━━━━━━━━━━━━━━━━╯'
+          text: '╭━━━〔 🟩 𝐂𝐎𝐌𝐎 𝐔𝐒𝐀𝐑 𝐎 𝐁𝐑𝐀𝐓 〕━━━╮\n┃\n┃ 🐾 *Uso correto:*\n┃ *!brat <texto>*\n┃ *!brat <cor> <texto>*\n┃\n┃ 💡 *Exemplos:*\n┃ !brat oi\n┃ !brat roxo oi gente\n┃ _(ou marque uma mensagem e mande_\n┃ _!brat rosa)_\n┃\n┃ 🎨 *Cores:*\n┃ 🟢 verde\n┃ 🟣 roxo\n┃ 🌸 rosa\n┃ 🔴 vermelho\n┃ 🟠 laranja\n┃\n┃ ⚪ Sem cor: fundo branco\n┃\n┃ 🎞️ *Quer animado?*\n┃ Use *!brat2 <texto>*\n┃ _(uma palavra por vez, em loop)_\n┃\n╰━━━━━━━━━━━━━━━━━━━━━━━╯'
         }, { quoted: msg });
         return;
       }
