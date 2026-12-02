@@ -42,6 +42,7 @@ const subBatalhas = `╭━━━〔 ⚔️ 𝐁𝐀𝐓𝐀𝐋𝐇𝐀𝐒 & �
 ┃ ⚔️ *!batalhapokemon @pessoa [pos]*
 ┃ 🥊 *!ataque1 / !ataque2 / !ataque3*
 ┃ 🏳️ *!desistir* - Fugir da batalha
+┃ 🎁 *!doarpokemon @pessoa <nome>* - Doar
 ┃
 ┃ 🔒 *ADMs:*
 ┃ ✅ *!ativarspawn*
