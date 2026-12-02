@@ -70,11 +70,12 @@ export async function treinarPokemon(sock, msg, from, sender, args = []) {
 
     const agora = Date.now();
     const dbEscola = carregarEscola();
-    const ultimoTreino = dbEscola[sender].ultimoTreino || 0;
+    if (!dbEscola[sender].ultimoTreinoPoke) dbEscola[sender].ultimoTreinoPoke = {};
+    const ultimoTreino = dbEscola[sender].ultimoTreinoPoke[parceiroNome.toLowerCase()] || 0;
 
     if (agora - ultimoTreino < 5 * 60 * 1000) {
         const restante = Math.ceil((5 * 60 * 1000 - (agora - ultimoTreino)) / 60000);
-        await sock.sendMessage(from, { text: `⏳ *Calma, treinador!*\n\nSeu parceiro precisa descansar.\n⏰ *Tempo restante:* ${restante} minuto(s)` }, { quoted: msg });
+        await sock.sendMessage(from, { text: `⏳ *Calma, treinador!*\n\n*${parceiroNome}* precisa descansar.\n⏰ *Tempo restante:* ${restante} minuto(s)` }, { quoted: msg });
         return;
     }
 
@@ -148,7 +149,7 @@ export async function treinarPokemon(sock, msg, from, sender, args = []) {
     } catch (e) { console.log('Erro no treinar:', e); }
     
     dbEscola[sender].medo = Math.max(0, dbEscola[sender].medo - 1);
-    dbEscola[sender].ultimoTreino = agora;
+    (dbEscola[sender].ultimoTreinoPoke = dbEscola[sender].ultimoTreinoPoke || {})[parceiroNome.toLowerCase()] = agora;
     salvarEscola(dbEscola);
 
     if (evoluiu) {
