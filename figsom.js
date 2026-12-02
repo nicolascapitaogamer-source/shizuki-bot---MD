@@ -145,7 +145,13 @@ const enviado = await prepareWAMessageMedia({ audio: fs.readFileSync(dir + '/a.o
       __im.exif = exifDe(__m.pack, __m.author);
       webp = await __im.save(null);
     } catch (eM) { console.log('[figsom] marca falhou:', eM.message); }
-    await enviarFig(sock, from, webp, audioMsg, animada);
+    const __txt = String(m.extendedTextMessage?.text || m.conversation || m.videoMessage?.caption || '').toLowerCase();
+    if (/\b(ios|iphone|separado)\b/.test(__txt)) {
+      await sock.sendMessage(from, { sticker: webp }, { quoted: msg });
+      await sock.relayMessage(from, { audioMessage: audioMsg }, {});
+    } else {
+      await enviarFig(sock, from, webp, audioMsg, animada);
+    }
   } catch (e) {
     console.error('[figsom] erro:', e);
     try {
