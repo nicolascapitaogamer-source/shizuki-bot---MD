@@ -32,6 +32,7 @@ import os from 'os';
 import { execFile } from 'child_process';
 import webp from 'node-webpmux';
 import apiBronxys from './api_bronxys.js';
+import { criarBratEmoji } from './brat_emoji.js';
 import { decidirAcaoIA } from './ia_decisor.js';
 
 const PREFIXO = getPrefixo();
@@ -366,7 +367,12 @@ const BRAT_CORES = {
   laranja: { bg: '0xFF8C00', fg: '0x3B1800' }
 };
 
-function criarBrat(texto, cor) {
+async function criarBrat(texto, cor) {
+  try { return await criarBratEmoji(texto, cor, acharFonte(), BRAT_CORES); }
+  catch (e) { console.log('[brat emoji] falhou, usando modo simples:', e.message); return criarBratAntigo(texto, cor); }
+}
+
+function criarBratAntigo(texto, cor) {
   const __cor = BRAT_CORES[cor] || { bg: 'white', fg: 'black' };
   return new Promise((resolve, reject) => {
     const fonte = acharFonte();
