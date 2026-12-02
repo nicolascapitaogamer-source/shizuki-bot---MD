@@ -358,7 +358,16 @@ function quebrarTexto(texto, tam) {
   return linhas;
 }
 
-function criarBrat(texto) {
+const BRAT_CORES = {
+  verde: { bg: '0x8ACE00', fg: '0x1B3A00' },
+  roxo: { bg: '0x7B2CBF', fg: '0xF3E8FF' },
+  rosa: { bg: '0xFF69B4', fg: '0x5A0030' },
+  vermelho: { bg: '0xD90429', fg: '0xFFE5E5' },
+  laranja: { bg: '0xFF8C00', fg: '0x3B1800' }
+};
+
+function criarBrat(texto, cor) {
+  const __cor = BRAT_CORES[cor] || { bg: 'white', fg: 'black' };
   return new Promise((resolve, reject) => {
     const fonte = acharFonte();
     if (!fonte) return reject(new Error('Nenhuma fonte encontrada'));
@@ -375,8 +384,8 @@ function criarBrat(texto) {
     const arqImg = `./tmp_${id}.jpg`;
     fs.writeFileSync(arqTexto, linhas.join('\n'));
 
-    const filtro = `drawtext=fontfile=${fonte}:textfile=${arqTexto}:expansion=none:fontcolor=black:fontsize=${tam}:x=30:y=20,gblur=sigma=1.5`;
-    const argsFF = ['-y', '-f', 'lavfi', '-i', 'color=c=white:s=512x512', '-vf', filtro, '-frames:v', '1', arqImg];
+    const filtro = `drawtext=fontfile=${fonte}:textfile=${arqTexto}:expansion=none:fontcolor=${__cor.fg}:fontsize=${tam}:x=30:y=20,gblur=sigma=1.5`;
+    const argsFF = ['-y', '-f', 'lavfi', '-i', `color=c=${__cor.bg}:s=512x512`, '-vf', filtro, '-frames:v', '1', arqImg];
 
     execFile('ffmpeg', argsFF, (err) => {
       try { fs.unlinkSync(arqTexto); } catch (e) {}
