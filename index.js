@@ -311,6 +311,15 @@ function criarSticker(buffer, isVideo, pack, author) {
     });
   });
 }
+function textoEvolucao(id) {
+  try {
+    const ev = JSON.parse(fs.readFileSync('./evolucoes_pokemon.json', 'utf8'))[id];
+    if (!ev || !ev.length) return 'Não';
+    const nomes = ev.map(i => (POKE_DATA.pokemons.find(p => p.id === i) || {}).nome).filter(Boolean);
+    return nomes.length ? 'Sim (→ ' + nomes.join(' / ') + ')' : 'Não';
+  } catch (e) { return 'Não'; }
+}
+
 function acharFonte() {
   try {
     const local = './fontes/fonte.ttf';
@@ -2131,7 +2140,8 @@ if (!globalThis.__pokeSpawnTimer) {
               `╭━━━〔 🌿 𝐏𝐎𝐊𝐄́𝐌𝐎𝐍 𝐒𝐄𝐋𝐕𝐀𝐆𝐄𝐌 🌿 〕━━━╮\n┃\n` +
               `┃ 🎉 Um pokémon apareceu!\n┃\n` +
               `┃ ${rarEmoji} *${poke.nome}*\n` +
-              `┃ 📊 Raridade: *${poke.raridade}*\n┃\n` +
+              `┃ 📊 Raridade: *${poke.raridade}*\n` +
+              `┃ 🔄 Evolução: *${textoEvolucao(poke.id)}*\n┃\n` +
               `┃ ⏳ Você tem *3 minutos* pra capturar!\n` +
               `┃ ⚡ Use: *!capturar ${poke.nome}*\n┃\n` +
               `┃ 💡 Quem for mais rápido, leva! 🏃‍♂️💨\n` +

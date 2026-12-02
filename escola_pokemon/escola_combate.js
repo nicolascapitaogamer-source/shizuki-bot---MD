@@ -128,7 +128,8 @@ export async function processarAcaoPorMarcacao(sock, msg, from, sender, text, st
     const pokeAtual = userPoke.time.find(p => p.nome === batalha.pokeNome);
     
     // Pega os ataques EXATOS que estão salvos no JSON do Pokémon
-    const ataquesPoke = pokeAtual.ataques || [];
+    let ataquesPoke = pokeAtual.ataques || [];
+    if (!ataquesPoke.length) { try { const __ap = JSON.parse(fs.readFileSync('./ataques_pokemon.json', 'utf8')); ataquesPoke = __ap[pokeAtual.id] || []; } catch (e) {} }
     const ataqueValido = ataquesPoke.find(a => a.comando === comando);
 
     if (comando === 'fugir') {
