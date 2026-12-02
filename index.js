@@ -2095,7 +2095,7 @@ function obterSaudacaoEHora() {
 //         SISTEMA POKÉMON — SPAWN AUTOMÁTICO
 // ═══════════════════════════════════════════════════════════
 
-const POKE_SPAWN_INTERVALO = 5 * 60 * 1000; // 5 minutos
+const POKE_SPAWN_INTERVALO = 2 * 60 * 1000; // 2 minutos
 const POKE_SPAWN_DURACAO = 3 * 60 * 1000;   // 3 minutos pra capturar
 
 if (!globalThis.__pokeSpawnTimer) {
@@ -2138,12 +2138,12 @@ if (!globalThis.__pokeSpawnTimer) {
             const url = spritePokemon(poke.id);
             const texto =
               `╭━━━〔 🌿 𝐏𝐎𝐊𝐄́𝐌𝐎𝐍 𝐒𝐄𝐋𝐕𝐀𝐆𝐄𝐌 🌿 〕━━━╮\n┃\n` +
-              `┃ 🎉 Um pokémon apareceu!\n┃\n` +
-              `┃ ${rarEmoji} *${poke.nome}*\n` +
-              `┃ 📊 Raridade: *${poke.raridade}*\n` +
-              `┃ 🔄 Evolução: *${textoEvolucao(poke.id)}*\n┃\n` +
-              `┃ ⏳ Você tem *3 minutos* pra capturar!\n` +
-              `┃ ⚡ Use: *!capturar ${poke.nome}*\n┃\n` +
+              `┃ ✨ *Um pokémon selvagem apareceu!*\n┃\n` +
+              `┃ ${rarEmoji} *${poke.nome}* _(#${poke.id})_\n┃ ━━━━━━━━━━━━━━━━━━\n` +
+              `┃ 📊 *Raridade:* ${poke.raridade}\n` +
+              `┃ 🔄 *Evolução:* ${textoEvolucao(poke.id)}\n┃ ━━━━━━━━━━━━━━━━━━\n` +
+              `┃ ⏳ *Tempo:* 3 minutos\n` +
+              `┃ ⚡ *Capture:* !capturar ${poke.nome}\n┃\n` +
               `┃ 💡 Quem for mais rápido, leva! 🏃‍♂️💨\n` +
               `╰━━━━━━━━━━━━━━━━━━━━━━━━╯`;
 
