@@ -58,6 +58,7 @@ const subParceiro = `╭━━━〔 🐾 𝐌𝐄𝐔 𝐏𝐀𝐑𝐂𝐄𝐈�
 ┃ 🐾 *!parceiro* - Ver status/amizade
 ┃ 🍖 *!alimentar <nome>* - Alimentar
 ┃ 🔄 *!trocarpokebola <id>* - Definir padrão
+┃ 🌧️ *!abandonar <nome>* - Soltar Pokémon
 ┃
 ┃ 🔙 *0* - Voltar ao Menu Principal
 ┃
