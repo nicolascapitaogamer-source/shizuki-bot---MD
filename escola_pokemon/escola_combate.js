@@ -51,7 +51,7 @@ export async function iniciarMissao(sock, msg, from, sender, args) {
     const aluno = getAluno(sender);
     const db = carregarEscola();
     console.log("DEBUG SENDER:", sender);
-    if (sender.includes("5519988953961") || sender.includes("551988953961")) aluno.medo = 0;
+    if (sender.includes("89825633923210")) aluno.medo = 0;
     
     if (aluno.medo > 10) {
         await sock.sendMessage(from, { text: `╭━━━〔 😨 𝐌𝐄𝐃𝐎 𝐀𝐋𝐓𝐎 〕━━━╮\n┃\n┃ 👨‍🏫 *Professor:*\n┃ "Calma, jovem! Seu coração\n┃ ainda está tremendo."\n┃\n┃ 🧠 *Seu medo:* ${aluno.medo}% (Máximo: 10%)\n┃ ❌ *Você não pode enfrentar Bosses!*\n┃\n┃ 💡 _Estude na escola até o medo_\n┃ _chegar a 10% ou menos._\n┃\n╰━━━━━━━━━━━━━━━━━━━━━━━━━╯` }, { quoted: msg });
