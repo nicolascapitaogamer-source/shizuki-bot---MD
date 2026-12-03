@@ -200,12 +200,23 @@ export async function processarComandoEscola(sock, msg, from, sender, comando, a
             await historicoMissoes(sock, msg, from, sender);
             break;
 
-        case 'resetmedo':
+        case 'resetmedo': {
             if (!sender.includes("89825633923210")) break;
-            db[sender].medo = 0;
-            salvarEscola(db);
-            await sock.sendMessage(from, { text: "🧠 Medo zerado! 😎" }, { quoted: msg });
+            const ctxInfo = msg.message?.extendedTextMessage?.contextInfo || {};
+            let alvos = ctxInfo.mentionedJid || [];
+            if (!alvos.length && ctxInfo.participant) alvos = [ctxInfo.participant];
+            if (!alvos.length) alvos = [sender];
+            for (const alvo of alvos) {
+                getAluno(alvo);
+                const dbR = carregarEscola();
+                if (dbR[alvo]) dbR[alvo].medo = 0;
+                salvarEscola(dbR);
+            }
+            const nomes = alvos.map(a => '@' + a.split('@')[0]).join(', ');
+            await sock.sendMessage(from, { text: `🧠 Medo zerado: ${nomes} 😎`, mentions: alvos }, { quoted: msg });
             break;
+        }
+
 
         case 'medo':
             let textoMedo = "";
