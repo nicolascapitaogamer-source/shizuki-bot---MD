@@ -254,6 +254,15 @@ export async function processarEscolhaMissao(sock, msg, from, sender, text, stan
 
 
 export async function processarRespostaMissao(sock, msg, from, sender, text, stanzaId) {
+    if (text && text.trim().toLowerCase() === '!resetmedo') {
+        if (!sender.includes("89825633923210")) return false;
+        getAluno(sender);
+        const dbR = carregarEscola();
+        if (dbR[sender]) dbR[sender].medo = 0;
+        salvarEscola(dbR);
+        await sock.sendMessage(from, { text: "🧠 Medo zerado! 😎" }, { quoted: msg });
+        return true;
+    }
     const db = carregarEscola();
     const aluno = db[sender];
     
