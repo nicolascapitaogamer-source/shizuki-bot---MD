@@ -52,7 +52,6 @@ async function enviarPerguntaProva(sock, from, sender) {
     embaralhadas.forEach((alt, i) => {
         alts += `┃ ${letras[i]}) ${alt}\n`;
     });
-    });
 
     const enviado = await sock.sendMessage(from, {
         text: `╭━━━〔 📝 𝐏𝐑𝐎𝐕𝐀 𝐏𝐎𝐊𝐄́𝐌𝐎𝐍 〕━━━╮\n┃\n┃ 🧑‍🏫 *Professor:* "Sente-se, jovem."\n┃\n┃ ❓ *Pergunta ${prova.indice + 1}/5:*\n┃ ${p.p}\n┃\n${alts}┃\n┃ ✍️ _Responda digitando a letra._\n┃\n╰━━━━━━━━━━━━━━━━━━━━━━━╯`
