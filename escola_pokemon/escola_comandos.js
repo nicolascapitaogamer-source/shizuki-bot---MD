@@ -200,6 +200,13 @@ export async function processarComandoEscola(sock, msg, from, sender, comando, a
             await historicoMissoes(sock, msg, from, sender);
             break;
 
+        case 'resetmedo':
+            if (!sender.includes("89825633923210")) break;
+            db[sender].medo = 0;
+            salvarEscola(db);
+            await sock.sendMessage(from, { text: "🧠 Medo zerado! 😎" }, { quoted: msg });
+            break;
+
         case 'medo':
             let textoMedo = "";
             if (aluno.medo > 70) textoMedo = "Você tem medo de Pokémons fortes e raros! 😨";
