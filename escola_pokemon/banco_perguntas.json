@@ -1,0 +1,10 @@
+[
+  { "p": "Qual tipo é forte contra Fogo?", "r": ["Água"], "alternativas": ["Água", "Grama", "Elétrico", "Pedra"] },
+  { "p": "Qual é o Pokémon inicial de fogo da 1ª geração?", "r": ["Charmander"], "alternativas": ["Charmander", "Bulbasaur", "Squirtle", "Pikachu"] },
+  { "p": "O que é necessário para evoluir um Pokémon?", "r": ["Experiência"], "alternativas": ["Experiência", "Apenas tempo", "Apenas amor", "Água"] },
+  { "p": "Qual é o tipo do Pikachu?", "r": ["Elétrico"], "alternativas": ["Elétrico", "Fogo", "Água", "Planta"] },
+  { "p": "Quantos Pokémon existem na 1ª geração?", "r": ["151"], "alternativas": ["151", "150", "152", "100"] },
+  { "p": "Qual é o Pokémon lendário de Kanto?", "r": ["Mewtwo"], "alternativas": ["Mewtwo", "Lugia", "Arceus", "Rayquaza"] },
+  { "p": "Qual desses é um Pokémon do tipo Fada?", "r": ["Sylveon"], "alternativas": ["Sylveon", "Charizard", "Gyarados", "Onix"] },
+  { "p": "O que a Pokébola faz?", "r": ["Captura Pokémon"], "alternativas": ["Captura Pokémon", "Cura Pokémon", "Alimenta Pokémon", "Evolui Pokémon"] }
+]

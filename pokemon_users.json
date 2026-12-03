@@ -1,0 +1,408 @@
+{
+  "89825633923210@lid": {
+    "pokecoins": 999999499,
+    "pokebolas": {
+      "pokebola": 3,
+      "great": 0,
+      "ultra": 0,
+      "master": 84
+    },
+    "cosmeticos": {
+      "berry": 0,
+      "pokefood": 88,
+      "pocao": 0,
+      "pocaomax": 0,
+      "pedra": 60,
+      "revive": 98,
+      "doce": 87,
+      "oran": 1
+    },
+    "time": [
+      {
+        "id": 145,
+        "nome": "Zapdos (Forma Sombria)",
+        "raridade": "lendario",
+        "nivel": 21,
+        "xp": 0,
+        "hp": 410,
+        "hpMax": 460,
+        "ataque": 165,
+        "defesa": 98,
+        "felicidade": 100,
+        "ataques": [
+          {
+            "nome": "Trovão Sombrio",
+            "comando": "trovao",
+            "dano": "fraco"
+          },
+          {
+            "nome": "Tempestade Negra",
+            "comando": "tempestade",
+            "dano": "medio"
+          },
+          {
+            "nome": "Fúria do Trovão",
+            "comando": "furia",
+            "dano": "especial"
+          }
+        ]
+      },
+      {
+        "id": 151,
+        "nome": "Mew",
+        "raridade": "mitico",
+        "nivel": 1,
+        "xp": 0,
+        "hp": 226,
+        "hpMax": 311,
+        "ataque": 101,
+        "defesa": 75,
+        "felicidade": 70,
+        "ultimaRefeicao": 1793646672771,
+        "capturadoEm": 1793646672771,
+        "ataques": [
+          {
+            "nome": "confusao",
+            "comando": "confusao",
+            "dano": "medio"
+          },
+          {
+            "nome": "psiquico",
+            "comando": "psiquico",
+            "dano": "medio"
+          },
+          {
+            "nome": "psicoboost",
+            "comando": "psicoboost",
+            "dano": "medio"
+          }
+        ]
+      }
+    ],
+    "capturas": 4,
+    "vitorias": 0,
+    "derrotas": 0,
+    "reais": 999999999,
+    "energia": 999999999
+  },
+  "56535409524851@lid": {
+    "pokecoins": 10,
+    "pokebolas": {
+      "pokebola": 5,
+      "great": 0,
+      "ultra": 0,
+      "master": 1
+    },
+    "cosmeticos": {
+      "berry": 0,
+      "pokefood": 0,
+      "pocao": 0,
+      "pocaomax": 0
+    },
+    "time": [],
+    "capturas": 0,
+    "vitorias": 0,
+    "derrotas": 0
+  },
+  "254138399117385@lid": {
+    "pokecoins": 9999010,
+    "pokebolas": {
+      "pokebola": 3,
+      "great": 0,
+      "ultra": 0,
+      "master": 0
+    },
+    "cosmeticos": {
+      "berry": 0,
+      "pokefood": 0,
+      "pocao": 0,
+      "pocaomax": 0
+    },
+    "time": [
+      {
+        "id": 150,
+        "nome": "Mewtwo",
+        "raridade": "mitico",
+        "nivel": 1,
+        "xp": 0,
+        "hp": 258,
+        "hpMax": 258,
+        "ataque": 81,
+        "defesa": 55,
+        "felicidade": 70,
+        "ultimaRefeicao": 1793675765916,
+        "capturadoEm": 1793675765916
+      },
+      {
+        "id": 146,
+        "nome": "Moltres",
+        "raridade": "lendario",
+        "nivel": 1,
+        "xp": 0,
+        "hp": 293,
+        "hpMax": 293,
+        "ataque": 75,
+        "defesa": 46,
+        "felicidade": 70,
+        "ultimaRefeicao": 1793676343893,
+        "capturadoEm": 1793676343893
+      }
+    ],
+    "capturas": 2,
+    "vitorias": 0,
+    "derrotas": 0
+  },
+  "179186052415646@lid": {
+    "pokecoins": 999010,
+    "pokebolas": {
+      "pokebola": 5,
+      "great": 0,
+      "ultra": 0,
+      "master": 0
+    },
+    "cosmeticos": {
+      "berry": 0,
+      "pokefood": 0,
+      "pocao": 0,
+      "pocaomax": 0
+    },
+    "time": [
+      {
+        "id": 150,
+        "nome": "Mewtwo",
+        "raridade": "mitico",
+        "nivel": 1,
+        "xp": 0,
+        "hp": 273,
+        "hpMax": 273,
+        "ataque": 97,
+        "defesa": 60,
+        "felicidade": 70,
+        "ultimaRefeicao": 1793675978856,
+        "capturadoEm": 1793675978856
+      }
+    ],
+    "capturas": 1,
+    "vitorias": 0,
+    "derrotas": 0
+  },
+  "88949527679148@lid": {
+    "pokecoins": 9980009,
+    "pokebolas": {
+      "pokebola": 5,
+      "great": 0,
+      "ultra": 0,
+      "master": 0
+    },
+    "cosmeticos": {
+      "berry": 0,
+      "pokefood": 0,
+      "pocao": 0,
+      "pocaomax": 0,
+      "pedra": 1
+    },
+    "time": [
+      {
+        "id": 150,
+        "nome": "Mewtwo",
+        "raridade": "mitico",
+        "nivel": 1,
+        "xp": 0,
+        "hp": 321,
+        "hpMax": 321,
+        "ataque": 68,
+        "defesa": 53,
+        "felicidade": 70,
+        "ultimaRefeicao": 1793726893836,
+        "capturadoEm": 1793726893836
+      }
+    ],
+    "capturas": 1,
+    "vitorias": 0,
+    "derrotas": 0
+  },
+  "45506101293130@lid": {
+    "pokecoins": 954015,
+    "pokebolas": {
+      "pokebola": 5,
+      "great": 0,
+      "ultra": 0,
+      "master": 1
+    },
+    "cosmeticos": {
+      "berry": 0,
+      "pokefood": 0,
+      "pocao": 0,
+      "pocaomax": 0,
+      "pedra": 1
+    },
+    "time": [
+      {
+        "id": 145,
+        "nome": "Zapdos (Forma Sombria)",
+        "raridade": "lendario",
+        "nivel": 1,
+        "xp": 0,
+        "hp": 283,
+        "hpMax": 283,
+        "ataque": 89,
+        "defesa": 69,
+        "felicidade": 80,
+        "ultimaRefeicao": 1793726759761,
+        "capturadoEm": 1793726759761,
+        "ataques": [
+          {
+            "nome": "trovao",
+            "comando": "trovao",
+            "dano": "fraco"
+          },
+          {
+            "nome": "tempestade",
+            "comando": "tempestade",
+            "dano": "medio"
+          },
+          {
+            "nome": "furia",
+            "comando": "furia",
+            "dano": "especial"
+          }
+        ]
+      },
+      {
+        "id": 144,
+        "nome": "Articuno",
+        "raridade": "lendario",
+        "nivel": 1,
+        "xp": 0,
+        "hp": 253,
+        "hpMax": 253,
+        "ataque": 76,
+        "defesa": 50,
+        "felicidade": 70,
+        "ultimaRefeicao": 1793727240052,
+        "capturadoEm": 1793727240052
+      },
+      {
+        "id": 34,
+        "nome": "Nidoking",
+        "raridade": "raro",
+        "nivel": 1,
+        "xp": 0,
+        "hp": 137,
+        "hpMax": 137,
+        "ataque": 44,
+        "defesa": 42,
+        "felicidade": 70,
+        "ultimaRefeicao": 1793727612181,
+        "capturadoEm": 1793727612181
+      },
+      {
+        "id": 94,
+        "nome": "Gengar",
+        "raridade": "epico",
+        "nivel": 1,
+        "xp": 0,
+        "hp": 204,
+        "hpMax": 204,
+        "ataque": 56,
+        "defesa": 41,
+        "felicidade": 70,
+        "ultimaRefeicao": 1793728593666,
+        "capturadoEm": 1793728593666
+      }
+    ],
+    "capturas": 4,
+    "vitorias": 0,
+    "derrotas": 0
+  },
+  "49044718092310@lid": {
+    "pokecoins": 8118010,
+    "pokebolas": {
+      "pokebola": 5,
+      "great": 0,
+      "ultra": 0,
+      "master": 1
+    },
+    "cosmeticos": {
+      "berry": 0,
+      "pokefood": 0,
+      "pocao": 0,
+      "pocaomax": 0,
+      "pedra": 99
+    },
+    "time": [
+      {
+        "id": 146,
+        "nome": "Moltres",
+        "raridade": "lendario",
+        "nivel": 1,
+        "xp": 40,
+        "hp": 250,
+        "hpMax": 250,
+        "ataque": 58,
+        "defesa": 61,
+        "felicidade": 70,
+        "ultimaRefeicao": 1793728750753,
+        "capturadoEm": 1793728750753,
+        "ataques": [
+          {
+            "nome": "razor wind",
+            "comando": "razorwind",
+            "dano": "medio"
+          },
+          {
+            "nome": "gust",
+            "comando": "gust",
+            "dano": "medio"
+          },
+          {
+            "nome": "wing attack",
+            "comando": "wingattack",
+            "dano": "medio"
+          }
+        ]
+      }
+    ],
+    "capturas": 1,
+    "vitorias": 0,
+    "derrotas": 0
+  },
+  "18795615809671@lid": {
+    "pokecoins": 10,
+    "pokebolas": {
+      "pokebola": 4,
+      "great": 0,
+      "ultra": 0,
+      "master": 0
+    },
+    "cosmeticos": {
+      "berry": 0,
+      "pokefood": 0,
+      "pocao": 0,
+      "pocaomax": 0
+    },
+    "time": [],
+    "capturas": 0,
+    "vitorias": 0,
+    "derrotas": 0
+  },
+  "66881633415231@lid": {
+    "pokecoins": 10,
+    "pokebolas": {
+      "pokebola": 4,
+      "great": 0,
+      "ultra": 0,
+      "master": 0
+    },
+    "cosmeticos": {
+      "berry": 0,
+      "pokefood": 0,
+      "pocao": 0,
+      "pocaomax": 0
+    },
+    "time": [],
+    "capturas": 0,
+    "vitorias": 0,
+    "derrotas": 0
+  }
+}

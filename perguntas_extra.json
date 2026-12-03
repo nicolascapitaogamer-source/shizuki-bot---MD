@@ -1,0 +1,26 @@
+{
+"cozinheiro": [
+{"p":"Qual utensílio mede ingredientes líquidos?","alternativas":["Copo medidor","Peneira","Espátula","Ralador"],"r":["Copo medidor"]},
+{"p":"Qual a temperatura interna segura para o frango?","alternativas":["74°C","40°C","50°C","60°C"],"r":["74°C"]},
+{"p":"Como se chama o corte de legumes em tirinhas finas?","alternativas":["Julienne","Brunoise","Rodelas","Cubos"],"r":["Julienne"]},
+{"p":"Qual ingrediente faz o bolo crescer?","alternativas":["Fermento","Sal","Açúcar","Óleo"],"r":["Fermento"]},
+{"p":"O que significa massa 'al dente'?","alternativas":["Levemente firme ao morder","Muito mole","Crua","Fria"],"r":["Levemente firme ao morder"]},
+{"p":"O que é 'mise en place'?","alternativas":["Preparar e organizar tudo antes de cozinhar","Servir o prato","Lavar a louça","Decorar a mesa"],"r":["Preparar e organizar tudo antes de cozinhar"]},
+{"p":"Qual arroz é típico do risoto?","alternativas":["Arbóreo","Parboilizado","Integral","Jasmim"],"r":["Arbóreo"]},
+{"p":"Como evitar a contaminação cruzada?","alternativas":["Tábuas separadas para carne crua e vegetais","Usar a mesma faca","Não lavar as mãos","Guardar tudo junto"],"r":["Tábuas separadas para carne crua e vegetais"]},
+{"p":"Para que serve a peneira na cozinha?","alternativas":["Tirar grumos e separar partículas","Medir líquidos","Amassar alimentos","Descascar legumes"],"r":["Tirar grumos e separar partículas"]},
+{"p":"O que é refogar?","alternativas":["Cozinhar rápido em pouca gordura","Fritar por imersão","Assar no forno","Congelar"],"r":["Cozinhar rápido em pouca gordura"]}
+],
+"advogado": [
+{"p":"Qual é a lei máxima do Brasil?","alternativas":["Constituição Federal","Código Civil","Código Penal","CLT"],"r":["Constituição Federal"]},
+{"p":"Qual a sigla da entidade que reúne os advogados?","alternativas":["OAB","STF","MP","CNJ"],"r":["OAB"]},
+{"p":"Quem julga os processos em primeira instância?","alternativas":["Juiz de direito","Ministro do STF","Delegado","Promotor"],"r":["Juiz de direito"]},
+{"p":"O habeas corpus protege qual direito?","alternativas":["Liberdade de locomoção","Direito de voto","Propriedade","Herança"],"r":["Liberdade de locomoção"]},
+{"p":"Quem acusa nos crimes de ação pública?","alternativas":["Ministério Público","Advogado de defesa","Escrivão","Perito"],"r":["Ministério Público"]},
+{"p":"O que é a petição inicial?","alternativas":["O documento que inicia a ação judicial","A sentença do juiz","A procuração","O recurso"],"r":["O documento que inicia a ação judicial"]},
+{"p":"O que diz a presunção de inocência?","alternativas":["Ninguém é culpado antes da condenação definitiva","Todo acusado é culpado","O juiz decide sem provas","A polícia condena"],"r":["Ninguém é culpado antes da condenação definitiva"]},
+{"p":"Qual código trata dos crimes e das penas?","alternativas":["Código Penal","Código Civil","Código de Trânsito","Código Eleitoral"],"r":["Código Penal"]},
+{"p":"Para que serve a procuração?","alternativas":["Autorizar o advogado a representar o cliente","Marcar a audiência","Pagar custas","Prender alguém"],"r":["Autorizar o advogado a representar o cliente"]},
+{"p":"Qual tribunal é o guardião da Constituição?","alternativas":["STF","STJ","TST","TSE"],"r":["STF"]}
+]
+}

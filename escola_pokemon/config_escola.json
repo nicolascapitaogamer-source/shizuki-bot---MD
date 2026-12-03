@@ -1,0 +1,3280 @@
+{
+  "89825633923210@lid": {
+    "matriculado": true,
+    "medo": 0,
+    "nota": 10,
+    "aulas": 14,
+    "intervalo_liberado": false,
+    "parceiro": "Zapdos (Forma Sombria)",
+    "ultimaAula": 1794756839933,
+    "batalha": {
+      "bossNome": "Mewtwo Corrompido",
+      "bossHp": 400,
+      "bossHpMax": 400,
+      "bossDano": 60,
+      "recompensa": 8000,
+      "xp": 2500,
+      "ativo": true,
+      "msgId": "3EB012774B3B686D82C730",
+      "missao": true,
+      "pokeNome": "Zapdos (Forma Sombria)",
+      "pokeHp": 410,
+      "pokeHpMax": 460
+    },
+    "ultimoTreino": 1793757920910,
+    "ultimaExcursao": 1793597011706,
+    "ultimaCompeticao": 1793596963478,
+    "historico": [
+      {
+        "titulo": "A Briga dos Lendários",
+        "dificuldade": "facil",
+        "data": "02/11/2026"
+      }
+    ],
+    "ultimaMissaoDiaria": "02/11/2026",
+    "ultimaBiblioteca": 1794756884575,
+    "escolhendoDificuldade": {
+      "msgId": "3EB0BA3F2E448B198FF725"
+    }
+  },
+  "46665037824045@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "39320996069396@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "37362423849152@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "182428803006601@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "95714101174416@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "118911202779163@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "174479506468944@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "179186052415646@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "120363429840293512@g.us": {},
+  "254138399117385@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "164953352884305@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "199665127579694@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "120363431332368686@g.us": {
+    "missaoGrupoAtiva": {
+      "bossNome": "Mewtwo Corrompido",
+      "bossHp": 1000,
+      "bossHpMax": 1000,
+      "bossDano": 50,
+      "recompensa": 5000,
+      "xp": 1000,
+      "participantes": [
+        "89825633923210@lid",
+        "49044718092310@lid"
+      ],
+      "msgId": "3EB0877BB80877D20A4AEA",
+      "ativo": false,
+      "turno": 0,
+      "pokesEscolhidos": {},
+      "escolhendoPoke": null,
+      "msgIdLista": null
+    }
+  },
+  "210759145545902@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "87149986754727@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "88949527679148@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 1,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "45506101293130@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "120363413620770943@g.us": {
+    "missaoGrupoAtiva": {
+      "bossNome": "Mewtwo Corrompido",
+      "bossHp": 1000,
+      "bossHpMax": 1000,
+      "bossDano": 50,
+      "recompensa": 5000,
+      "xp": 1000,
+      "participantes": [
+        "89825633923210@lid",
+        "88949527679148@lid",
+        "45506101293130@lid"
+      ],
+      "msgId": "3EB07FC77116E76A741864",
+      "ativo": false,
+      "turno": 0,
+      "pokesEscolhidos": {},
+      "escolhendoPoke": null,
+      "msgIdLista": null
+    }
+  },
+  "49044718092310@lid": {
+    "matriculado": true,
+    "medo": 99,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0,
+    "ultimoTreino": 1793756711815,
+    "missaoAtiva": {
+      "titulo": "O Ovo Misterioso",
+      "categoria": "🥚 Mistério",
+      "historia": "Você encontrou um ovo brilhante abandonado perto do Centro Pokémon. A Enfermeira Joy disse que ele pode chocar a qualquer momento. Mas há algo estranho: o ovo pulsa com uma energia que nenhum Pokémon conhecido tem.",
+      "objetivo": "Cuidar do ovo até ele chocar.",
+      "recompensa": {
+        "pokecoins": 500,
+        "xp": 100,
+        "itens": [
+          "berry"
+        ]
+      },
+      "dificuldade": "facil",
+      "hp": 100,
+      "dano": 15,
+      "msgId": "3EB0513DFA0ACEBD8E8045",
+      "aceita": false,
+      "nomeBoss": "Onix Furioso",
+      "diaria": true
+    }
+  },
+  "81957035708595@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "21114663227618@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "144384687370447@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "167375009783957@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "106241133178921@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "167057651966165@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "114606974447824@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "144409920315452@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "23210825367616@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "18795615809671@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "157179176816699@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "276450519322878@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "132466136322267@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "116883424563451@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "237366434361530@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "58300389441724@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "120363409445217289@g.us": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "234574470750359@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "127003055419635@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "102805192884467@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "227895310029006@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "278963058405567@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "69540033630372@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "195301088436281@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "75549229752425@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "219803558117424@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "1374775427207@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "91234081181815@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "85668172705840@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "211149349990511@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "204212977827843@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "57205155963081@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "121488250294387@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "83876970025010@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "204999493742733@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "44088560734310@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "133664381919349@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "252939364991173@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "26607624433723@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "173096594059317@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "17429514211381@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "170227287461984@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "122295301459983@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "177648437309632@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "158128029057212@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "137435128324117@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "102392808894718@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "34875855917180@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "208478450778180@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "141098785730756@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "25246555963424@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "52957668188369@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "22059623178323@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "236691788935212@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "5086096928808@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "120363412972545818@g.us": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "36812869378183@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "48602403598471@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "120363431655057298@g.us": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "55684351684694@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "28459174776836@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "258703831888082@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "194850402128027@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "278335875756120@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "141025905475693@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "75935357394963@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "78637244121152@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "165227660320805@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "271493472739534@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "26711223701747@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "24778438111481@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "54581350428728@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "53666337812540@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "190976459046934@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "277958187085890@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "187957046718556@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "94739076538516@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "48288552231010@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "157604630282255@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "135953012228342@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "199767585992800@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "222436842807319@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "155615808753772@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "214202987901045@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "58532552519912@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "213271634284780@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "29404050771972@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "255826203799803@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "102108921630954@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "87377301233859@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "15028812050661@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "69149476806709@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "168247391465645@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "7430394101776@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "75837026091260@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "61294115823782@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "139870592827435@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "25843606790374@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "7447825674333@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "274672201523368@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "238100840214777@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "238865243701414@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "33961027891298@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "69699400425475@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "200716975108156@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "183211091071067@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "31976769749076@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "236481385865414@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "40656814796827@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "164218745659642@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "67612146987237@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "16115388407849@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "61486936358933@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "161658995495156@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "193909317738737@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "92952068141078@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "267310845698159@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "182587985244220@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "237310247461077@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "241777265094790@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "45832283938924@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "258982685978707@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "208512223314120@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "90117490401462@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "71280032260118@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "120951010271240@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "216561478541483@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "277571505791046@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "198689918312525@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "56273265520723@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "159562464235569@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "99664850366489@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "126702290227350@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "23227753578510@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "194527675592735@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "193076630917322@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "266336005550149@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "78920292516022@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "224115705311344@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "178533838094377@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "127239177912327@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "75794009296916@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "181905370665165@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "177343981199560@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "26001899835598@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "120363414513192054@g.us": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "210140653449376@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "56539603841145@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "263518238560390@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "117768607277306@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "83095504064745@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "50114081091654@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "212189101183033@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "101460649967756@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "103075054375131@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "141154720981219@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "120070860726392@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "66881633415231@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "210771862630648@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "82905837658290@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "154172213227768@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "45621696278588@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "188364649140330@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "118597267513475@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "252075975901313@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "74153046585456@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "5798960877715@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "264549131386947@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "122089411494104@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "12228493373539@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "171309854130399@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "221921715159235@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "142898611916827@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "49070722789604@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "43865289584682@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "62195941552308@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "237744492138686@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "44736664629470@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "91315316510899@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "69184138522754@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "5073128153339@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "273959538941981@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "20504811434195@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "99390257627169@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "255156088254514@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "20049343586445@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "46141051781233@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "233930343104663@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "273530025451557@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "138689510379678@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "136396115284048@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "39346195456102@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "257879164583982@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "34562105176292@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "196512554471542@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "59992606519474@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "20036173443193@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "179246634946767@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "54473154121773@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "58553960259629@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "133209199227046@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "89713327231156@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "80780114001926@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "126504184893678@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "72336594202680@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "159202341335177@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "29326691053634@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "163866390597702@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "68952126398654@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "128377092599901@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "171962739478724@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "75300104839219@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "262440335990798@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "24967215378524@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "193497537716377@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "280208162697420@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "27544397025345@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "25650350010603@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "184791689375798@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "151217795768458@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "173435628052728@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "7855528775817@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "90456843128984@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "74780464156891@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "181428746748137@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "275548626522172@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "235287569559608@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "260670943658183@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "110608947146872@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "224494333501688@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "110407117221914@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "278107823063233@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "220087898357994@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "211544705130718@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "273843541291124@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "278086364983425@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "17361012797544@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "198844822351896@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "46519596089370@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "63476009590990@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "129544954622138@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "72834877530113@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "120362700419233@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "275647494664436@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "45205285818577@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "135893167939829@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "89370132517048@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "108367041310819@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "146626324775085@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "163802234499166@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "79148328464635@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "275737537982663@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "145338153328732@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "191925210611902@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "133534861799456@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "116999942307924@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "110170726215685@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "181591234097305@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "222411173687321@lid": {
+    "matriculado": true,
+    "medo": 90,
+    "nota": 10,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "174431573958840@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "231477933543525@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "3303366766675@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "128115334492411@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "6924225536214@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "244474588434672@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "89550705696951@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "37813311553759@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "269471398805683@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "85762678730933@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "98831895146552@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "120363389383607410@g.us": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "98703364861997@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "149731267313677@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "159867289514050@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "234664195309587@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "30399795339507@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "196048530186467@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "29575866278008@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "144422821957815@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "4080906858548@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "123459287953457@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "10132700303442@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "259356364910603@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "236335373803723@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "204196385161379@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "102907953307815@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "257720015937661@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "218910406234298@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "92110153842881@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "30662677520390@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "161529559306270@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "128738104705029@lid": {
+    "matriculado": true,
+    "medo": 90,
+    "nota": 10,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "129330793476127@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "41520203882691@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "28416057282710@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "139492719644870@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "8960006439117@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "162921363550250@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "231043621740759@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "83413298069632@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "120363427055216330@g.us": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "196048882499831@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "206717564543203@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "50698548977761@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "57454649933904@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "99836816793817@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "55513106645114@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "182811189354583@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "190216165920978@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "95580806242385@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "262960161267847@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "179847846461567@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "172649531617412@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "20835691692277@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "15827692728459@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "100794711957665@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "234806365433985@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "80891867066597@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "154279688048735@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "258286666399996@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "51690619314324@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "29670338728088@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "9574253871341@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "218116273533096@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "216265310343374@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "6834098298985@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "20264326807605@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "213223936663573@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "85998918721718@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "190013648171233@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "20908555165717@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "231409046302742@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "246106306949284@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "31186176966797@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "97599004655804@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "24331795095800@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  },
+  "120495894708232@lid": {
+    "matriculado": true,
+    "medo": 100,
+    "nota": 0,
+    "aulas": 0,
+    "intervalo_liberado": false,
+    "parceiro": null,
+    "ultimaAula": 0
+  }
+}

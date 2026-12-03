@@ -1,0 +1,533 @@
+{
+  "81957035708595@lid": {
+    "emprego": null,
+    "reais": 20,
+    "energia": 100,
+    "ultimoTrabalho": 0,
+    "ultimoSono": 0,
+    "namorando": null,
+    "familia": null,
+    "vitorias": 0,
+    "totalGanho": 0
+  },
+  "88949527679148@lid": {
+    "emprego": null,
+    "reais": 2001319,
+    "energia": 100,
+    "ultimoTrabalho": 0,
+    "ultimoSono": 0,
+    "namorando": null,
+    "familia": null,
+    "vitorias": 0,
+    "totalGanho": 0,
+    "ultimaArena": 1794875193476,
+    "divida": 2200000
+  },
+  "56535409524851@lid": {
+    "emprego": null,
+    "reais": 20,
+    "energia": 100,
+    "ultimoTrabalho": 0,
+    "ultimoSono": 0,
+    "namorando": null,
+    "familia": null,
+    "vitorias": 0,
+    "totalGanho": 0,
+    "vipprotecao": {
+      "expira": 1791253917368,
+      "ativadaEm": 1791167517368
+    }
+  },
+  "199665127579694@lid": {
+    "emprego": null,
+    "reais": 20,
+    "energia": 100,
+    "ultimoTrabalho": 0,
+    "ultimoSono": 0,
+    "namorando": null,
+    "familia": null,
+    "vitorias": 0,
+    "totalGanho": 0,
+    "ultimaArena": 1791375659465
+  },
+  "75549229752425@lid": {
+    "emprego": "programador",
+    "reais": 20,
+    "energia": 100,
+    "ultimoTrabalho": 0,
+    "ultimoSono": 0,
+    "namorando": null,
+    "familia": null,
+    "vitorias": 0,
+    "totalGanho": 0,
+    "aniversario": "08/10",
+    "aniversarioGrupos": [
+      "120363428724077847@g.us"
+    ]
+  },
+  "276450519322878@lid": {
+    "emprego": null,
+    "reais": 1020,
+    "energia": 100,
+    "ultimoTrabalho": 0,
+    "ultimoSono": 0,
+    "namorando": null,
+    "familia": null,
+    "vitorias": 0,
+    "totalGanho": 0,
+    "divida": 1100
+  },
+  "214826445975565@lid": {
+    "emprego": null,
+    "reais": 20,
+    "energia": 100,
+    "ultimoTrabalho": 0,
+    "ultimoSono": 0,
+    "namorando": null,
+    "familia": null,
+    "vitorias": 0,
+    "totalGanho": 0
+  },
+  "167057651966165@lid": {
+    "emprego": "ceo",
+    "reais": 5915,
+    "energia": 40,
+    "ultimoTrabalho": 1794628415272,
+    "ultimoSono": 0,
+    "namorando": null,
+    "familia": null,
+    "vitorias": 0,
+    "totalGanho": 5895,
+    "totalTrabalhos": 3
+  },
+  "45506101293130@lid": {
+    "emprego": "ceo",
+    "reais": 168,
+    "energia": 100,
+    "ultimoTrabalho": 0,
+    "ultimoSono": 0,
+    "namorando": null,
+    "familia": null,
+    "vitorias": 0,
+    "totalGanho": 0,
+    "ultimoRoubar": 1794456126104
+  },
+  "23210825367616@lid": {
+    "emprego": null,
+    "reais": 10020,
+    "energia": 100,
+    "ultimoTrabalho": 0,
+    "ultimoSono": 0,
+    "namorando": null,
+    "familia": null,
+    "vitorias": 0,
+    "totalGanho": 0
+  },
+  "136713808658556@lid": {
+    "emprego": null,
+    "reais": 22,
+    "energia": 100,
+    "ultimoTrabalho": 0,
+    "ultimoSono": 0,
+    "namorando": null,
+    "familia": null,
+    "vitorias": 0,
+    "totalGanho": 0
+  },
+  "56539603841145@lid": {
+    "emprego": null,
+    "reais": 700000008,
+    "energia": 100,
+    "ultimoTrabalho": 0,
+    "ultimoSono": 0,
+    "namorando": null,
+    "familia": {
+      "sobrenome": "os",
+      "membros": [
+        "89825633923210@lid",
+        "56539603841145@lid"
+      ]
+    },
+    "vitorias": 0,
+    "totalGanho": 0,
+    "casado": "89825633923210@lid"
+  },
+  "18795615809671@lid": {
+    "emprego": null,
+    "reais": 20,
+    "energia": 100,
+    "ultimoTrabalho": 0,
+    "ultimoSono": 0,
+    "namorando": null,
+    "familia": null,
+    "vitorias": 0,
+    "totalGanho": 0,
+    "pai": "89825633923210@lid"
+  },
+  "49044718092310@lid": {
+    "emprego": null,
+    "reais": 937500000,
+    "energia": 100,
+    "ultimoTrabalho": 0,
+    "ultimoSono": 0,
+    "namorando": null,
+    "familia": null,
+    "vitorias": 0,
+    "totalGanho": 0,
+    "casado": null
+  },
+  "62195941552308@lid": {
+    "emprego": null,
+    "reais": 20,
+    "energia": 100,
+    "ultimoTrabalho": 0,
+    "ultimoSono": 0,
+    "namorando": null,
+    "familia": null,
+    "vitorias": 0,
+    "totalGanho": 0
+  },
+  "5519988953961@s.whatsapp.net": {
+    "emprego": "programador",
+    "reais": 999999999,
+    "energia": 999999999,
+    "ultimoTrabalho": 1793494383043,
+    "ultimoSono": 0,
+    "namorando": null,
+    "casado": null,
+    "familia": null,
+    "filhos": [],
+    "vitorias": 0,
+    "totalGanho": 2373,
+    "dataCasamento": 1794423536884
+  },
+  "89825633923210@lid": {
+    "emprego": "cozinheiro",
+    "reais": 999999999,
+    "energia": 999999999,
+    "ultimoTrabalho": 0,
+    "ultimoSono": 0,
+    "namorando": null,
+    "familia": {
+      "sobrenome": "os",
+      "membros": [
+        "89825633923210@lid",
+        "56539603841145@lid"
+      ]
+    },
+    "vitorias": 0,
+    "totalGanho": 0,
+    "casado": "56539603841145@lid",
+    "casa": {
+      "tipo": "palacio",
+      "compradaEm": 1794634240744,
+      "permanente": true
+    },
+    "dataCasamento": 1794423536884,
+    "ultimaArena": 1794875193476,
+    "ultimoPescar": 1795123185816,
+    "ultimoMinerar": 1795123196550
+  },
+  "48602403598471@lid": {
+    "emprego": null,
+    "reais": 20,
+    "energia": 100,
+    "ultimoTrabalho": 0,
+    "ultimoSono": 1794780182581,
+    "namorando": null,
+    "familia": null,
+    "vitorias": 0,
+    "totalGanho": 0
+  },
+  "278963058405567@lid": {
+    "emprego": null,
+    "reais": 20,
+    "energia": 100,
+    "ultimoTrabalho": 0,
+    "ultimoSono": 0,
+    "namorando": null,
+    "familia": null,
+    "vitorias": 0,
+    "totalGanho": 0
+  },
+  "258703831888082@lid": {
+    "emprego": null,
+    "reais": 20,
+    "energia": 100,
+    "ultimoTrabalho": 0,
+    "ultimoSono": 0,
+    "namorando": null,
+    "familia": null,
+    "vitorias": 0,
+    "totalGanho": 0
+  },
+  "133534861799456@lid": {
+    "emprego": "ceo",
+    "reais": 19557,
+    "energia": 0,
+    "ultimoTrabalho": 1795657512909,
+    "ultimoSono": 1795639762153,
+    "namorando": "66881633415231@lid",
+    "familia": null,
+    "vitorias": 0,
+    "totalGanho": 51838,
+    "totalTrabalhos": 24,
+    "filhos": [
+      "218910406234298@lid",
+      "244474588434672@lid",
+      "222411173687321@lid",
+      "91315316510899@lid"
+    ],
+    "pai": "91315316510899@lid",
+    "empresa": {
+      "nome": "Araújo Ativitidy",
+      "desde": 1795381281373
+    },
+    "ultimaEmpresa": 1795381281374,
+    "investido": 40000,
+    "ultimoRendimento": 1795640440914,
+    "aniversario": "04/02",
+    "aniversarioGrupos": [
+      "120363427055216330@g.us"
+    ],
+    "ferias": 1795734087028,
+    "ultimoMinerar": 1795640041903,
+    "ultimoPescar": 1795640044553
+  },
+  "244474588434672@lid": {
+    "emprego": "ceo",
+    "reais": 611,
+    "energia": 30,
+    "ultimoTrabalho": 1795642273497,
+    "ultimoSono": 1795386164868,
+    "namorando": null,
+    "familia": null,
+    "vitorias": 0,
+    "totalGanho": 14490,
+    "totalTrabalhos": 8,
+    "ultimoRoubar": 1795311750699,
+    "pai": "133534861799456@lid",
+    "itens": [
+      "anel",
+      {
+        "id": "carro",
+        "nome": "Carro Popular",
+        "emoji": "🚗",
+        "preco": 12000,
+        "vida": 98,
+        "compradoEm": 1795640281979
+      }
+    ],
+    "ferias": 1795559003803,
+    "ultimoPescar": 1795640062582,
+    "investido": 1000,
+    "ultimoRendimento": 1795642289894
+  },
+  "66881633415231@lid": {
+    "emprego": null,
+    "reais": 20,
+    "energia": 100,
+    "ultimoTrabalho": 0,
+    "ultimoSono": 0,
+    "namorando": "133534861799456@lid",
+    "familia": null,
+    "vitorias": 0,
+    "totalGanho": 0
+  },
+  "85762678730933@lid": {
+    "emprego": null,
+    "reais": 20,
+    "energia": 100,
+    "ultimoTrabalho": 0,
+    "ultimoSono": 0,
+    "namorando": null,
+    "familia": null,
+    "vitorias": 0,
+    "totalGanho": 0,
+    "casado": "91315316510899@lid",
+    "dataCasamento": 1795312121253,
+    "filhos": [
+      "210771862630648@lid",
+      "82905837658290@lid",
+      "102907953307815@lid"
+    ]
+  },
+  "102907953307815@lid": {
+    "emprego": null,
+    "reais": 20,
+    "energia": 100,
+    "ultimoTrabalho": 0,
+    "ultimoSono": 0,
+    "namorando": null,
+    "familia": null,
+    "vitorias": 0,
+    "totalGanho": 0,
+    "pai": "85762678730933@lid"
+  },
+  "210771862630648@lid": {
+    "emprego": null,
+    "reais": 20,
+    "energia": 100,
+    "ultimoTrabalho": 0,
+    "ultimoSono": 0,
+    "namorando": null,
+    "familia": null,
+    "vitorias": 0,
+    "totalGanho": 0,
+    "pai": "85762678730933@lid"
+  },
+  "218910406234298@lid": {
+    "emprego": null,
+    "reais": 20,
+    "energia": 100,
+    "ultimoTrabalho": 0,
+    "ultimoSono": 0,
+    "namorando": null,
+    "familia": null,
+    "vitorias": 0,
+    "totalGanho": 0,
+    "pai": "133534861799456@lid"
+  },
+  "91315316510899@lid": {
+    "emprego": "programador",
+    "reais": 2141,
+    "energia": 60,
+    "ultimoTrabalho": 1795642343031,
+    "ultimoSono": 0,
+    "namorando": null,
+    "familia": null,
+    "vitorias": 0,
+    "totalGanho": 1836,
+    "ultimoRoubar": 1795311740410,
+    "casado": "85762678730933@lid",
+    "dataCasamento": 1795312121253,
+    "pai": "133534861799456@lid",
+    "filhos": [
+      "133534861799456@lid"
+    ],
+    "totalTrabalhos": 2
+  },
+  "82905837658290@lid": {
+    "emprego": null,
+    "reais": 20,
+    "energia": 100,
+    "ultimoTrabalho": 0,
+    "ultimoSono": 0,
+    "namorando": null,
+    "familia": null,
+    "vitorias": 0,
+    "totalGanho": 0,
+    "pai": "85762678730933@lid"
+  },
+  "222411173687321@lid": {
+    "emprego": null,
+    "reais": 20,
+    "energia": 100,
+    "ultimoTrabalho": 0,
+    "ultimoSono": 0,
+    "namorando": null,
+    "familia": null,
+    "vitorias": 0,
+    "totalGanho": 0,
+    "pai": "133534861799456@lid",
+    "casado": "128738104705029@lid",
+    "dataCasamento": 1795312213479
+  },
+  "128738104705029@lid": {
+    "emprego": null,
+    "reais": 20,
+    "energia": 100,
+    "ultimoTrabalho": 0,
+    "ultimoSono": 0,
+    "namorando": null,
+    "familia": null,
+    "vitorias": 0,
+    "totalGanho": 0,
+    "casado": "222411173687321@lid",
+    "dataCasamento": 1795312213479
+  },
+  "174431573958840@lid": {
+    "emprego": "advogado",
+    "reais": 527,
+    "energia": 80,
+    "ultimoTrabalho": 1795385045689,
+    "ultimoSono": 0,
+    "namorando": null,
+    "familia": null,
+    "vitorias": 0,
+    "totalGanho": 507,
+    "totalTrabalhos": 1
+  },
+  "234664195309587@lid": {
+    "emprego": null,
+    "reais": 20,
+    "energia": 100,
+    "ultimoTrabalho": 0,
+    "ultimoSono": 0,
+    "namorando": null,
+    "familia": null,
+    "vitorias": 0,
+    "totalGanho": 0
+  },
+  "80780114001926@lid": {
+    "emprego": null,
+    "reais": 20,
+    "energia": 100,
+    "ultimoTrabalho": 0,
+    "ultimoSono": 0,
+    "namorando": null,
+    "familia": null,
+    "vitorias": 0,
+    "totalGanho": 0
+  },
+  "71280032260118@lid": {
+    "emprego": "ceo",
+    "reais": 4165,
+    "energia": 100,
+    "ultimoTrabalho": 1795639783817,
+    "ultimoSono": 1795639795702,
+    "namorando": null,
+    "familia": null,
+    "vitorias": 0,
+    "totalGanho": 3463,
+    "ultimoMinerar": 1795629222737,
+    "totalTrabalhos": 2
+  },
+  "149731267313677@lid": {
+    "emprego": "veterinario",
+    "reais": 2288,
+    "energia": 100,
+    "ultimoTrabalho": 1795657262992,
+    "ultimoSono": 1795663129598,
+    "namorando": null,
+    "familia": null,
+    "vitorias": 0,
+    "totalGanho": 1718,
+    "totalTrabalhos": 5,
+    "ultimoPescar": 1795640068025
+  },
+  "95580806242385@lid": {
+    "emprego": null,
+    "reais": 40,
+    "energia": 100,
+    "ultimoTrabalho": 0,
+    "ultimoSono": 0,
+    "namorando": null,
+    "familia": null,
+    "vitorias": 0,
+    "totalGanho": 0,
+    "ultimoPescar": 1795562127537
+  },
+  "139492719644870@lid": {
+    "emprego": "advogado",
+    "reais": 958,
+    "energia": 60,
+    "ultimoTrabalho": 1795657275619,
+    "ultimoSono": 0,
+    "namorando": null,
+    "familia": null,
+    "vitorias": 0,
+    "totalGanho": 938,
+    "totalTrabalhos": 2
+  }
+}

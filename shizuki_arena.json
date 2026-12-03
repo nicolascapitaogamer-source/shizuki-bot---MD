@@ -1,0 +1,20 @@
+{
+  "arena_120363431655057298@g.us": {
+    "j1": "89825633923210@lid",
+    "j2": "88949527679148@lid",
+    "hp1": 100,
+    "hp2": 100,
+    "vez": 1,
+    "turno": 1,
+    "valor": 59,
+    "defender1": false,
+    "defender2": false,
+    "escudo1": false,
+    "escudo2": false,
+    "cd1": {},
+    "cd2": {},
+    "criadoEm": 1794868415584,
+    "finalizada": false,
+    "stanzaId": "3EB09567246D2BDB76363F"
+  }
+}

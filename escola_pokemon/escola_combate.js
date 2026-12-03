@@ -172,6 +172,14 @@ export async function processarAcaoPorMarcacao(sock, msg, from, sender, text, st
         // Adiciona as recompensas de verdade
         aluno.reais = (aluno.reais || 0) + (batalha.recompensa || 0);
         aluno.xp = (aluno.xp || 0) + (batalha.xp || 0);
+        // PokéCoins no perfil Pokémon
+        try {
+            const dbP = JSON.parse(fs.readFileSync(pokePath, 'utf8'));
+            if (dbP[sender]) {
+                dbP[sender].pokecoins = (dbP[sender].pokecoins || 0) + (batalha.recompensa || 0);
+                fs.writeFileSync(pokePath, JSON.stringify(dbP, null, 2));
+            }
+        } catch (e) { console.error('Erro ao pagar pokecoins:', e); }
         
         // Salva no histórico se for missão
         if (batalha.missao && aluno.missaoAtiva) {

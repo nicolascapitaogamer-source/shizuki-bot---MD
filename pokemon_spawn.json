@@ -1,0 +1,26 @@
+{
+  "120363413620770943@g.us": {
+    "ativo": false,
+    "ultimoSpawn": 1794870532292,
+    "atual": {
+      "id": 21,
+      "nome": "Spearow",
+      "raridade": "comum"
+    },
+    "criadoEm": 1794870532292
+  },
+  "120363431332368686@g.us": {
+    "ativo": false,
+    "ultimoSpawn": 1793761562805,
+    "criadoEm": 1793761382789
+  },
+  "120363429840293512@g.us": {
+    "ativo": false,
+    "ultimoSpawn": 1793812644756,
+    "criadoEm": 1793812464737
+  },
+  "120363413946623414@g.us": {
+    "ativo": false,
+    "ultimoSpawn": 0
+  }
+}

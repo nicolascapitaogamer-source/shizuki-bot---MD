@@ -1,0 +1,411 @@
+case 'menu':
+case 'help':
+  {
+    const { saudacao, horaFormatada } = obterSaudacaoEHora();
+    const isVipUser = (typeof eVIP === 'function' && eVIP(sender)) ? 'Sim 💎' : 'Não';
+    const prefixoAtual = config.prefixo || '!';
+    
+    const menuPrincipal =
+      '╭─────────────────────╮\n\n' +
+      '🪷 Oii @' + sender.split('@')[0] + '! Eu sou a *Shizuki* 🌸\n' +
+      '✨ Como posso te ajudar hoje? (๑>ᴗ<๑)\n\n' +
+      '╭─〔 ⛩️ *MENU PRINCIPAL* 〕━━━━⬣\n' +
+      '┃\n' +
+      '┃ 🪷 *SEU PERFIL*\n' +
+      '┃ 🌸◗ Bot: ' + config.nomeBot + '\n' +
+      '┃ 🌸◗ Dono: nick dev\n' +
+      '┃ 🌸◗ Usuário: ' + pushName + '\n' +
+      '┃ 🌸◗ VIP: ' + isVipUser + '\n' +
+      '┃ 🌸◗ Hora: ' + horaFormatada + '\n' +
+      '┃\n' +
+      '┃ 🏮 *MENUS*\n' +
+      '┃ 🎴◗ ' + prefixoAtual + 'menudono\n' +
+      '┃ 🎴◗ ' + prefixoAtual + 'menuadm\n' +
+      '┃ 🎴◗ ' + prefixoAtual + 'menushizuki\n' +
+      '┃ 🎴◗ ' + prefixoAtual + 'menubrincadeiras\n' +
+      '┃ 🎴◗ ' + prefixoAtual + 'menupokemon\n' +
+      '┃ 🎴◗ ' + prefixoAtual + 'menuvip\n' +
+      '┃ 🎴◗ ' + prefixoAtual + 'menubaixar\n' +
+      '┃\n' +
+      '┃ 🎋 *EXTRAS*\n' +
+      '┃ 🍃◗ ' + prefixoAtual + 'ping\n' +
+      '┃ 🍃◗ ' + prefixoAtual + 'criador\n' +
+      '┃ 🍃◗ ' + prefixoAtual + 'prefixo\n' +
+      '┃ 🍃◗ ' + prefixoAtual + 'comprarbot\n' +
+      '┃ 🍃◗ ' + prefixoAtual + 'afk\n' +
+      '┃ 🍃◗ ' + prefixoAtual + 'nick\n' +
+      '┃ 🍃◗ ' + prefixoAtual + 'ia\n' +
+      '┃ 🍃◗ ' + prefixoAtual + 'multiprefixo\n' +
+      '┃\n' +
+      '╰━━━━━━━━━━━━━━━━━━⬣\n' +
+      '╰─────────────────────╯';
+
+    if (fs.existsSync(MENU_AUDIO_PATH)) {
+      try {
+        await sock.sendMessage(from, {
+          audio: fs.readFileSync(MENU_AUDIO_PATH),
+          mimetype: 'audio/mp4',
+          ptt: true,
+          mentions: [sender]
+        }, { quoted: msg });
+      } catch (e) {}
+    }
+
+    if (fs.existsSync(MENU_IMAGE_PATH)) {
+      try {
+        await sock.sendMessage(from, {
+          image: fs.readFileSync(MENU_IMAGE_PATH),
+          caption: menuPrincipal,
+          mentions: [sender]
+        });
+      } catch (e) {
+        await sock.sendMessage(from, { text: menuPrincipal, mentions: [sender] });
+      }
+    } else {
+      await sock.sendMessage(from, { text: menuPrincipal, mentions: [sender] });
+    }
+  }
+  break;
+
+case 'menuadm':
+  {
+    const prefixoAtual = config.prefixo || '!';
+    const menuAdm =
+      '╭─────────────────────╮\n\n' +
+      '🪷 Oii @' + sender.split('@')[0] + '! Eu sou a *Shizuki* 🌸\n' +
+      '✨ Aqui está o *Menu ADM* pra você (๑>ᴗ<๑)\n\n' +
+      '╭─〔 ⛩️ *MENU DE COMANDOS* 〕━━━━⬣\n' +
+      '┃\n' +
+      '┃ ⚔️ *MODERAÇÃO*\n' +
+      '┃ 🎴◗ ' + prefixoAtual + 'mute @pessoa\n' +
+      '┃ 🎴◗ ' + prefixoAtual + 'unmute @pessoa\n' +
+      '┃ 🎴◗ ' + prefixoAtual + 'adv @pessoa <motivo>\n' +
+      '┃ 🎴◗ ' + prefixoAtual + 'rmadv @pessoa\n' +
+      '┃ 🎴◗ ' + prefixoAtual + 'limparadv @pessoa\n' +
+      '┃ 🎴◗ ' + prefixoAtual + 'listaadv\n' +
+      '┃ 🎴◗ ' + prefixoAtual + 'intervalo <tempo>\n' +
+      '┃ 🎴◗ ' + prefixoAtual + 'historico @pessoa\n' +
+      '┃ 🎴◗ ' + prefixoAtual + 'ban @pessoa\n' +
+      '┃ 🎴◗ ' + prefixoAtual + 'promover @pessoa\n' +
+      '┃ 🎴◗ ' + prefixoAtual + 'rebaixar @pessoa\n' +
+      '┃ 🎴◗ ' + prefixoAtual + 'promoverall\n' +
+      '┃ 🎴◗ ' + prefixoAtual + 'rebaixarall\n' +
+      '┃ 🎴◗ ' + prefixoAtual + 'apagar <qtd>\n' +
+      '┃ 🎴◗ ' + prefixoAtual + 'blacklist @pessoa\n' +
+      '┃ 🎴◗ ' + prefixoAtual + 'totag <texto>\n' +
+      '┃ 🎴◗ ' + prefixoAtual + 'marcartodos <texto>\n' +
+      '┃ 🎴◗ ' + prefixoAtual + 'revelar\n' +
+      '┃ 🎴◗ ' + prefixoAtual + 'addlistanegra <numero>\n' +
+      '┃ 🎴◗ ' + prefixoAtual + 'tirardalista <numero>\n' +
+      '┃ 🎴◗ ' + prefixoAtual + 'listanegra\n' +
+      '┃ 🎴◗ ' + prefixoAtual + 'multiprefixo <novo>\n' +
+      '┃\n' +
+      '┃ 🎴 *CONFIGURAR*\n' +
+      '┃ 🌸◗ ' + prefixoAtual + 'nomegp <nome>\n' +
+      '┃ 🌸◗ ' + prefixoAtual + 'descgp <texto>\n' +
+      '┃ 🌸◗ ' + prefixoAtual + 'gpinfo\n' +
+      '┃ 🌸◗ ' + prefixoAtual + 'linkgp\n' +
+      '┃ 🌸◗ ' + prefixoAtual + 'novolink\n' +
+      '┃ 🌸◗ ' + prefixoAtual + 'revogarlink\n' +
+      '┃ 🌸◗ ' + prefixoAtual + 'regras <texto>\n' +
+      '┃ 🌸◗ ' + prefixoAtual + 'verregras\n' +
+      '┃ 🌸◗ ' + prefixoAtual + 'boasvindas\n' +
+      '┃ 🌸◗ ' + prefixoAtual + 'legendabv <texto>\n' +
+      '┃ 🌸◗ ' + prefixoAtual + 'fundosaiu\n' +
+      '┃ 🌸◗ ' + prefixoAtual + 'legendasaiu <texto>\n' +
+      '┃ 🌸◗ ' + prefixoAtual + 'fotoboasvindas\n' +
+      '┃ 🌸◗ ' + prefixoAtual + 'apresentar @pessoa\n' +
+      '┃ 🌸◗ ' + prefixoAtual + 'add @pessoa\n' +
+      '┃ 🌸◗ ' + prefixoAtual + 'soadm\n' +
+      '┃\n' +
+      '┃ 👥 *MEMBROS*\n' +
+      '┃ 🏮◗ ' + prefixoAtual + 'topmembros\n' +
+      '┃ 🏮◗ ' + prefixoAtual + 'membrosinativos\n' +
+      '┃ 🏮◗ ' + prefixoAtual + 'listarmembros\n' +
+      '┃ 🏮◗ ' + prefixoAtual + 'admins\n' +
+      '┃ 🏮◗ ' + prefixoAtual + 'lideres\n' +
+      '┃ 🏮◗ ' + prefixoAtual + 'sorteio <premio>\n' +
+      '┃ 🏮◗ ' + prefixoAtual + 'fakechat\n' +
+      '┃ 🏮◗ ' + prefixoAtual + 'frase <texto>\n' +
+      '┃\n' +
+      '┃ 🔥 *ATIVAÇÕES*\n' +
+      '┃ 🎋◗ ' + prefixoAtual + 'antilink [on/off]\n' +
+      '┃ 🎋◗ ' + prefixoAtual + 'antiflood [on/off]\n' +
+      '┃ 🎋◗ ' + prefixoAtual + 'antistatus [on/off]\n' +
+      '┃ 🎋◗ ' + prefixoAtual + 'antipromocao [on/off]\n' +
+      '┃ 🎋◗ ' + prefixoAtual + 'antifake [on/off]\n' +
+      '┃ 🎋◗ ' + prefixoAtual + 'antiporn [on/off]\n' +
+      '┃ 🎋◗ ' + prefixoAtual + 'antipalavrao [on/off]\n' +
+      '┃ 🎋◗ ' + prefixoAtual + 'antivideo [on/off]\n' +
+      '┃ 🎋◗ ' + prefixoAtual + 'antiimagem [on/off]\n' +
+      '┃ 🎋◗ ' + prefixoAtual + 'antisticker [on/off]\n' +
+      '┃ 🎋◗ ' + prefixoAtual + 'antiemoji [on/off]\n' +
+      '┃ 🎋◗ ' + prefixoAtual + 'autosticker [on/off]\n' +
+      '┃ 🎋◗ ' + prefixoAtual + 'autoresposta [on/off]\n' +
+      '┃ 🎋◗ ' + prefixoAtual + 'mododivertido [on/off]\n' +
+      '┃ 🎋◗ ' + prefixoAtual + 'modonatal [on/off]\n' +
+      '┃ 🎋◗ ' + prefixoAtual + 'modohalloween [on/off]\n' +
+      '┃\n' +
+      '┃ ⏰ *AGENDAMENTOS*\n' +
+      '┃ 🕰️◗ ' + prefixoAtual + 'rgaviso [hh:mm] [texto]\n' +
+      '┃ 🕰️◗ ' + prefixoAtual + 'opengp [hh:mm]\n' +
+      '┃ 🕰️◗ ' + prefixoAtual + 'closegp [hh:mm]\n' +
+      '┃ 🕰️◗ ' + prefixoAtual + 'rmopengp\n' +
+      '┃ 🕰️◗ ' + prefixoAtual + 'gp a / ' + prefixoAtual + 'gp f\n' +
+      '┃ 🕰️◗ ' + prefixoAtual + 'modoparceria [on/off]\n' +
+      '┃ 🕰️◗ ' + prefixoAtual + 'addparceria @pessoa [qtd]\n' +
+      '┃ 🕰️◗ ' + prefixoAtual + 'rmparceria @pessoa\n' +
+      '┃ 🕰️◗ ' + prefixoAtual + 'listarparcerias\n' +
+      '┃\n' +
+      '╰━━━━━━━━━━━━━━━━━━⬣\n' +
+      '╰─────────────────────╯';
+
+    await sock.sendMessage(from, { text: menuAdm, mentions: [sender] }, { quoted: msg });
+  }
+  break;
+
+case 'menudono':
+  {
+    const prefixoAtual = config.prefixo || '!';
+    const menuDono =
+      '╭─────────────────────╮\n\n' +
+      '👑 Oii @' + sender.split('@')[0] + '! Aqui é o *Menu Dono* 🌸\n' +
+      '✨ Escolha o que deseja gerenciar (๑>ᴗ<๑)\n\n' +
+      '╭─〔 👑 *MENU DONO* 〕━━━━⬣\n' +
+      '┃\n' +
+      '┃ 🪷 *CONFIGURAÇÕES DO BOT*\n' +
+      '┃ 🌸◗ ' + prefixoAtual + 'nomebot [nome]\n' +
+      '┃ 🌸◗ ' + prefixoAtual + 'fotomenu\n' +
+      '┃ 🌸◗ ' + prefixoAtual + 'audiomenu\n' +
+      '┃ 🌸◗ ' + prefixoAtual + 'rmaudio\n' +
+      '┃ 🌸◗ ' + prefixoAtual + 'blockcmdg [comando]\n' +
+      '┃ 🌸◗ ' + prefixoAtual + 'unblockcmdg [comando]\n' +
+      '┃ 🌸◗ ' + prefixoAtual + 'addpokecoin [qtd] @pessoa\n' +
+      '┃ 🌸◗ ' + prefixoAtual + 'channel [link]\n' +
+      '┃ 🌸◗ ' + prefixoAtual + 'rmchannel\n' +
+      '┃ 🌸◗ ' + prefixoAtual + 'api [chave]\n' +
+      '┃\n' +
+      '┃ 🎋 *CONTROLE DO BOT*\n' +
+      '┃ 🍃◗ ' + prefixoAtual + 'botoff\n' +
+      '┃ 🍃◗ ' + prefixoAtual + 'boton\n' +
+      '┃ 🍃◗ ' + prefixoAtual + 'reiniciar\n' +
+      '┃ 🍃◗ ' + prefixoAtual + 'uptadestart\n' +
+      '┃\n' +
+      '┃ 🎴 *ALUGUEL*\n' +
+      '┃ 🎴◗ ' + prefixoAtual + 'modoaluguel\n' +
+      '┃ 🎴◗ ' + prefixoAtual + 'rgaluguel [dias]\n' +
+      '┃ 🎴◗ ' + prefixoAtual + 'rmaluguel\n' +
+      '┃ 🎴◗ ' + prefixoAtual + 'alugueis\n' +
+      '┃\n' +
+      '┃ 💎 *VIP*\n' +
+      '┃ 🔮◗ ' + prefixoAtual + 'darvip @pessoa [dias]\n' +
+      '┃ 🔮◗ ' + prefixoAtual + 'servip\n' +
+      '┃ 🔮◗ ' + prefixoAtual + 'rmvip @pessoa\n' +
+      '┃ 🔮◗ ' + prefixoAtual + 'listarvip\n' +
+      '┃\n' +
+      '┃ 🏛️ *PRESIDÊNCIA*\n' +
+      '┃ 🏮◗ ' + prefixoAtual + 'propostas\n' +
+      '┃ 🏮◗ ' + prefixoAtual + 'aprovarproposta <id>\n' +
+      '┃ 🏮◗ ' + prefixoAtual + 'rejeitarproposta <id>\n' +
+      '┃ 🏮◗ ' + prefixoAtual + 'verproposta <id>\n' +
+      '┃\n' +
+      '┃ 🗳️ *ELEIÇÕES*\n' +
+      '┃ 🎐◗ ' + prefixoAtual + 'iniciareleicao\n' +
+      '┃ 🎐◗ ' + prefixoAtual + 'encerrareleicao\n' +
+      '┃ 🎐◗ ' + prefixoAtual + 'cancelareleicao\n' +
+      '┃ 🎐◗ ' + prefixoAtual + 'fasedaeleicao\n' +
+      '┃ 🎐◗ ' + prefixoAtual + 'pularfase\n' +
+      '┃\n' +
+      '┃ 🎎 *MANDATOS*\n' +
+      '┃ 🪷◗ ' + prefixoAtual + 'removerpresidente @pessoa\n' +
+      '┃ 🪷◗ ' + prefixoAtual + 'darmandato @pessoa\n' +
+      '┃ 🪷◗ ' + prefixoAtual + 'estendermandato <dias>\n' +
+      '┃ 🪷◗ ' + prefixoAtual + 'presidentes\n' +
+      '┃\n' +
+      '┃ 📜 *LEIS*\n' +
+      '┃ 📜◗ ' + prefixoAtual + 'leispendentes\n' +
+      '┃ 📜◗ ' + prefixoAtual + 'aprovarlei <id>\n' +
+      '┃ 📜◗ ' + prefixoAtual + 'rejeitarlei <id>\n' +
+      '┃\n' +
+      '╰━━━━━━━━━━━━━━━━━━⬣\n' +
+      '╰─────────────────────╯';
+
+    await sock.sendMessage(from, { text: menuDono, mentions: [sender] }, { quoted: msg });
+  }
+  break;
+
+case 'menushizuki':
+  {
+    const prefixoAtual = config.prefixo || '!';
+    const menuShizuki =
+      '╭─────────────────────╮\n\n' +
+      '🌷 Oii @' + sender.split('@')[0] + '! Eu sou a *Shizuki* 🌸\n' +
+      '✨ Bem-vindo(a) ao mundo de *Shizuki City*! (๑>ᴗ<๑)\n\n' +
+      '╭─〔 🏯 *MENU SHIZUKI* 〕━━━━⬣\n' +
+      '┃\n' +
+      '┃ 👤 *CIDADÃO*\n' +
+      '┃ 🌷◗ ' + prefixoAtual + 'shizukicity\n' +
+      '┃ 🌷◗ ' + prefixoAtual + 'rankingshizuki\n' +
+      '┃ 🌷◗ ' + prefixoAtual + 'perfil\n' +
+      '┃\n' +
+      '┃ 💼 *TRABALHO*\n' +
+      '┃ 🌱◗ ' + prefixoAtual + 'empregos\n' +
+      '┃ 🌱◗ ' + prefixoAtual + 'fazerprova\n' +
+      '┃ 🌱◗ ' + prefixoAtual + 'trabalhar\n' +
+      '┃ 🌱◗ ' + prefixoAtual + 'dormir\n' +
+      '┃ 🌱◗ ' + prefixoAtual + 'promocao\n' +
+      '┃ 🌱◗ ' + prefixoAtual + 'demitir\n' +
+      '┃ 🌱◗ ' + prefixoAtual + 'ferias\n' +
+      '┃ 🌱◗ ' + prefixoAtual + 'segundotrabalho\n' +
+      '┃ 🌱◗ ' + prefixoAtual + 'investir <valor>\n' +
+      '┃ 🌱◗ ' + prefixoAtual + 'resgatar\n' +
+      '┃ 🌱◗ ' + prefixoAtual + 'empresa <nome>\n' +
+      '┃ 🌱◗ ' + prefixoAtual + 'aposentar\n' +
+      '┃\n' +
+      '┃ 💍 *RELACIONAMENTOS*\n' +
+      '┃ 💞◗ ' + prefixoAtual + 'pedirnamoro @pessoa\n' +
+      '┃ 💞◗ ' + prefixoAtual + 'terminar\n' +
+      '┃ 💞◗ ' + prefixoAtual + 'casar @pessoa\n' +
+      '┃ 💞◗ ' + prefixoAtual + 'divorciar\n' +
+      '┃ 💞◗ ' + prefixoAtual + 'criarfamilia @pessoa [sobrenome]\n' +
+      '┃ 💞◗ ' + prefixoAtual + 'adotar @pessoa\n' +
+      '┃ 💞◗ ' + prefixoAtual + 'meusfilhos\n' +
+      '┃ 💞◗ ' + prefixoAtual + 'mudarnome <nome>\n' +
+      '┃\n' +
+      '┃ 🏠 *MORADIA*\n' +
+      '┃ 🏡◗ ' + prefixoAtual + 'casas\n' +
+      '┃ 🏡◗ ' + prefixoAtual + 'comprarcasa <id>\n' +
+      '┃ 🏡◗ ' + prefixoAtual + 'alugarcasa <id>\n' +
+      '┃ 🏡◗ ' + prefixoAtual + 'minhacasa\n' +
+      '┃\n' +
+      '┃ 🎉 *EVENTOS*\n' +
+      '┃ 🎊◗ ' + prefixoAtual + 'balada\n' +
+      '┃ 🎊◗ ' + prefixoAtual + 'aniversario DD/MM\n' +
+      '┃ 🎊◗ ' + prefixoAtual + 'ativareventos\n' +
+      '┃ 🎊◗ ' + prefixoAtual + 'desativareventos\n' +
+      '┃\n' +
+      '┃ 🎣 *PESCARIA*\n' +
+      '┃ 🐟◗ ' + prefixoAtual + 'pescar\n' +
+      '┃ 🐟◗ ' + prefixoAtual + 'minerar\n' +
+      '┃ 🐟◗ ' + prefixoAtual + 'corrida <1-5> <valor>\n' +
+      '┃\n' +
+      '┃ 🎮 *DIVERSÃO*\n' +
+      '┃ 🎲◗ ' + prefixoAtual + 'loteria\n' +
+      '┃ 🎲◗ ' + prefixoAtual + 'roubar @pessoa\n' +
+      '┃ 🎲◗ ' + prefixoAtual + 'assaltar\n' +
+      '┃ 🎲◗ ' + prefixoAtual + 'sequestrar @pessoa\n' +
+      '┃\n' +
+      '┃ 🏪 *ECONOMIA*\n' +
+      '┃ 💰◗ ' + prefixoAtual + 'banco\n' +
+      '┃ 💰◗ ' + prefixoAtual + 'emprestar @pessoa <valor>\n' +
+      '┃ 💰◗ ' + prefixoAtual + 'doardinheiro @pessoa <valor>\n' +
+      '┃ 💰◗ ' + prefixoAtual + 'comprarloja\n' +
+      '┃ 💰◗ ' + prefixoAtual + 'meusveiculos\n' +
+      '┃ 💰◗ ' + prefixoAtual + 'arrumar <veiculo>\n' +
+      '┃ 💰◗ ' + prefixoAtual + 'vender <item>\n' +
+      '┃\n' +
+      '┃ 🏛️ *PRESIDÊNCIA*\n' +
+      '┃ 🗳️◗ ' + prefixoAtual + 'presidente\n' +
+      '┃ 🗳️◗ ' + prefixoAtual + 'eleicao\n' +
+      '┃ 🗳️◗ ' + prefixoAtual + 'resultado\n' +
+      '┃ 🗳️◗ ' + prefixoAtual + 'candidatos\n' +
+      '┃ 🗳️◗ ' + prefixoAtual + 'candidatar\n' +
+      '┃ 🗳️◗ ' + prefixoAtual + 'enviarproposta <texto>\n' +
+      '┃ 🗳️◗ ' + prefixoAtual + 'minhaspropostas\n' +
+      '┃ 🗳️◗ ' + prefixoAtual + 'votar <id>\n' +
+      '┃ 🗳️◗ ' + prefixoAtual + 'avaliar sim/nao\n' +
+      '┃ 🗳️◗ ' + prefixoAtual + 'meuvoto\n' +
+      '┃ 🗳️◗ ' + prefixoAtual + 'proporlei <texto>\n' +
+      '┃ 🗳️◗ ' + prefixoAtual + 'minhasleis\n' +
+      '┃ 🗳️◗ ' + prefixoAtual + 'renunciar\n' +
+      '┃\n' +
+      '╰━━━━━━━━━━━━━━━━━━⬣\n' +
+      '╰─────────────────────╯';
+
+    await sock.sendMessage(from, { text: menuShizuki, mentions: [sender] }, { quoted: msg });
+  }
+  break;
+
+case 'menuvip':
+  {
+    const prefixoAtual = config.prefixo || '!';
+    const menuVip =
+      '╭─────────────────────╮\n\n' +
+      '🌷 Oii @' + sender.split('@')[0] + '! Eu sou a *Shizuki* 🌸\n' +
+      '✨ Área exclusiva *VIP* liberada! (๑>ᴗ<๑)\n\n' +
+      '╭─〔 💎 *MENU VIP* 〕━━━━⬣\n' +
+      '┃\n' +
+      '┃ 👑 *COMANDOS VIP*\n' +
+      '┃ 🪻◗ ' + prefixoAtual + 'vipinfo\n' +
+      '┃ 🪻◗ ' + prefixoAtual + 'bauvip\n' +
+      '┃ 🪻◗ ' + prefixoAtual + 'apelido <texto>\n' +
+      '┃ 🪻◗ ' + prefixoAtual + 'rmapelido\n' +
+      '┃ 🪻◗ ' + prefixoAtual + 'vipprotecao\n' +
+      '┃ 🪻◗ ' + prefixoAtual + 'figanime <qtd>\n' +
+      '┃\n' +
+      '┃ 🏴 *FACÇÕES*\n' +
+      '┃ 🌷◗ ' + prefixoAtual + 'cla criar <nome>\n' +
+      '┃ 🌷◗ ' + prefixoAtual + 'cla convidar @pessoa\n' +
+      '┃ 🌷◗ ' + prefixoAtual + 'cla info\n' +
+      '┃ 🌷◗ ' + prefixoAtual + 'cla membros\n' +
+      '┃ 🌷◗ ' + prefixoAtual + 'cla sair\n' +
+      '┃ 🌷◗ ' + prefixoAtual + 'cla depositar <valor>\n' +
+      '┃ 🌷◗ ' + prefixoAtual + 'cla caixa\n' +
+      '┃ 🌷◗ ' + prefixoAtual + 'cla guerra <id> <valor>\n' +
+      '┃ 🌷◗ ' + prefixoAtual + 'cla ranking\n' +
+      '┃ 🌷◗ ' + prefixoAtual + 'cla dissolver\n' +
+      '┃\n' +
+      '┃ ⚔️ *ARENA VIP*\n' +
+      '┃ 🍭◗ ' + prefixoAtual + 'arena @pessoa <valor>\n' +
+      '┃ 🍭◗ ' + prefixoAtual + 'atacar\n' +
+      '┃ 🍭◗ ' + prefixoAtual + 'defender\n' +
+      '┃ 🍭◗ ' + prefixoAtual + 'magia <nome>\n' +
+      '┃ 🍭◗ ' + prefixoAtual + 'lojaarena\n' +
+      '┃ 🍭◗ ' + prefixoAtual + 'comprararmadura <id>\n' +
+      '┃ 🍭◗ ' + prefixoAtual + 'desistir\n' +
+      '┃\n' +
+      '┃ 💜 *SEU STATUS VIP*\n' +
+      '┃ 🎀◗ Usuário: #' + sender.split('@')[0] + '\n' +
+      '┃ 🎀◗ Plano: *VIP* 💎\n' +
+      '┃ 🎀◗ Expira em: ∞\n' +
+      '┃\n' +
+      '╰━━━━━━━━━━━━━━━━━━⬣\n' +
+      '╰─────────────────────╯';
+
+    await sock.sendMessage(from, { text: menuVip, mentions: [sender] }, { quoted: msg });
+  }
+  break;
+
+case 'menubrincadeiras':
+  {
+    const prefixoAtual = config.prefixo || '!';
+    const menuBrincadeiras =
+      '╭─────────────────────╮\n\n' +
+      '🌷 Oii @' + sender.split('@')[0] + '! Eu sou a *Shizuki* 🌸\n' +
+      '✨ Bora se divertir um pouco? (๑>ᴗ<๑)\n\n' +
+      '╭─〔 🎮 *MENU BRINCADEIRAS* 〕━━━━⬣\n' +
+      '┃\n' +
+      '┃ 💋 *AÇÕES*\n' +
+      '┃ 🪻◗ ' + prefixoAtual + 'beijo @pessoa\n' +
+      '┃ 🪻◗ ' + prefixoAtual + 'abraço @pessoa\n' +
+      '┃ 🪻◗ ' + prefixoAtual + 'matar @pessoa\n' +
+      '┃ 🪻◗ ' + prefixoAtual + 'cafune @pessoa\n' +
+      '┃ 🪻◗ ' + prefixoAtual + 'colinho @pessoa\n' +
+      '┃ 🪻◗ ' + prefixoAtual + 'socar @pessoa\n' +
+      '┃ 🪻◗ ' + prefixoAtual + 'chutar @pessoa\n' +
+      '┃ 🪻◗ ' + prefixoAtual + 'esfaquear @pessoa\n' +
+      '┃ 🪻◗ ' + prefixoAtual + 'bater @pessoa\n' +
+      '┃ 🪻◗ ' + prefixoAtual + 'dancar @pessoa\n' +
+      '┃ 🪻◗ ' + prefixoAtual + 'cantar @pessoa\n' +
+      '┃ 🪻◗ ' + prefixoAtual + 'lamber @pessoa\n' +
+      '┃ 🪻◗ ' + prefixoAtual + 'morder @pessoa\n' +
+      '┃ 🪻◗ ' + prefixoAtual + 'acenar @pessoa\n' +
+      '┃ 🪻◗ ' + prefixoAtual + 'piscar @pessoa\n' +
+      '┃ 🪻◗ ' + prefixoAtual + 'cuspir @pessoa\n' +
+      '┃ 🪻◗ ' + prefixoAtual + 'empurrar @pessoa\n' +
+      '┃ 🪻◗ ' + prefixoAtual + 'pisar @pessoa\n' +
+      '┃ 🪻◗ ' + prefixoAtual + 'estrangular @pessoa\n' +
+      '┃ 🪻◗ ' + prefixoAtual + 'queimar @pessoa\n' +
+      '┃ 🪻◗ ' + prefixoAtual + 'envenenar @pessoa\n' +
+      '┃ 🪻◗ ' + prefixoAtual + 'explodir @pessoa\n' +
+      '

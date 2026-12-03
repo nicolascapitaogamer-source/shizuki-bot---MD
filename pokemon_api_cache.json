@@ -1,0 +1,92 @@
+{
+  "moltres": {
+    "ataques": [
+      {
+        "nome": "razor wind",
+        "comando": "razorwind",
+        "dano": "medio"
+      },
+      {
+        "nome": "gust",
+        "comando": "gust",
+        "dano": "medio"
+      },
+      {
+        "nome": "wing attack",
+        "comando": "wingattack",
+        "dano": "medio"
+      }
+    ],
+    "tipo": "fogo",
+    "evolucao": {
+      "proximo": null,
+      "nivelEvolucao": null
+    }
+  },
+  "nidoqueen": {
+    "evolucao": {
+      "proximo": null,
+      "nivelEvolucao": null
+    }
+  },
+  "gyarados": {
+    "evolucao": {
+      "proximo": null,
+      "nivelEvolucao": null
+    }
+  },
+  "haunter": {
+    "evolucao": {
+      "proximo": "Gengar",
+      "nivelEvolucao": 16
+    }
+  },
+  "tangela": {
+    "evolucao": {
+      "proximo": "Tangrowth",
+      "nivelEvolucao": 16
+    }
+  },
+  "rattata": {
+    "evolucao": {
+      "proximo": "Raticate",
+      "nivelEvolucao": 20
+    }
+  },
+  "alakazam": {
+    "evolucao": {
+      "proximo": null,
+      "nivelEvolucao": null
+    }
+  },
+  "ekans": {
+    "evolucao": {
+      "proximo": "Arbok",
+      "nivelEvolucao": 22
+    }
+  },
+  "diglett": {
+    "evolucao": {
+      "proximo": "Dugtrio",
+      "nivelEvolucao": 26
+    }
+  },
+  "pidgeot": {
+    "evolucao": {
+      "proximo": null,
+      "nivelEvolucao": null
+    }
+  },
+  "growlithe": {
+    "evolucao": {
+      "proximo": "Arcanine",
+      "nivelEvolucao": 16
+    }
+  },
+  "poliwrath": {
+    "evolucao": {
+      "proximo": null,
+      "nivelEvolucao": null
+    }
+  }
+}
