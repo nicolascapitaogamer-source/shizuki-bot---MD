@@ -169,6 +169,10 @@ export async function processarAcaoPorMarcacao(sock, msg, from, sender, text, st
         aluno.nota = Math.min(10, aluno.nota + 1);
         aluno.medo = Math.max(0, aluno.medo - 5);
         
+        // Adiciona as recompensas de verdade
+        aluno.reais = (aluno.reais || 0) + (batalha.recompensa || 0);
+        aluno.xp = (aluno.xp || 0) + (batalha.xp || 0);
+        
         // Salva no histórico se for missão
         if (batalha.missao && aluno.missaoAtiva) {
             if (!db[sender].historico) db[sender].historico = [];
