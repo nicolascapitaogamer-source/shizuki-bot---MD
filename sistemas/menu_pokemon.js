@@ -119,6 +119,14 @@ const subEconomia = `╭━━━〔 💰 𝐄𝐂𝐎𝐍𝐎𝐌𝐈𝐀 〕�
 ┃     (bônus por dias seguidos)
 ┃ 🧭 *!explorar* - Ache PokéCoins (30 min)
 ┃ 💝 *!doarpokemon @pessoa <nome>*
+┃ 🏪 *Mercado do grupo:*
+┃ 💰 *!venderpoke <poke> <preço>*
+┃ 📋 *!mercadopoke* - Ver ofertas
+┃ 🛒 *!comprarpoke <id>*
+┃ ↩️ *!cancelarvenda <id>*
+┃ 🔄 *!trocarpoke @pessoa <meu> <dele>*
+┃ ✅ *!aceitartroca <id>* / ❌ *!recusartroca <id>*
+┃ 📊 *!topmercado* - Ranking do grupo
 ┃
 ┃ 🔙 *0* - Voltar ao Menu Pokémon
 ┃
