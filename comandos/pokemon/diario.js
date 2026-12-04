@@ -11,7 +11,7 @@ function gravar(d) { fs.writeFileSync(ARQ, JSON.stringify(d, null, 2)); }
 export default {
   nomes: ["diario", "daily"],
   async executar(__x) {
-    const { pokeUser, salvarPokeUser, sock, from, msg, sender } = Object.assign({}, __x);
+    const { pokeUser, salvarPokeUser, sock, from, msg, sender } = Object.assign({}, __x.utils, __x);
     const resp = t => sock.sendMessage(from, { text: t }, { quoted: msg });
 
     const eco = ler();
