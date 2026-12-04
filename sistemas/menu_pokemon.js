@@ -119,7 +119,6 @@ const subEconomia = `╭━━━〔 💰 𝐄𝐂𝐎𝐍𝐎𝐌𝐈𝐀 〕�
 ┃     (bônus por dias seguidos)
 ┃ 🧭 *!explorar* - Ache PokéCoins (30 min)
 ┃ 💝 *!doarpokemon @pessoa <nome>*
-┃ 💸 *!doardinheiro @pessoa <valor>*
 ┃
 ┃ 🔙 *0* - Voltar ao Menu Pokémon
 ┃
