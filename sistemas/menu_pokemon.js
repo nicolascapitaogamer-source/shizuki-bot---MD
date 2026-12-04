@@ -14,6 +14,7 @@ const designPrincipal = `╭━━━━━━━━━━━━━━━━━�
 ┃ 5️⃣ 🏆 *Ranking & Porcentagens*
 ┃ 6️⃣ 👹 *Missões & Bosses*
 ┃ 7️⃣ 🏫 *Atividades Escolares*
+┃ 8️⃣ 💰 *Economia & Mercado*
 ┃
 ┃ 🔙 *0* - Voltar ao Menu Principal
 ┃
@@ -112,6 +113,18 @@ const subMissoes = `╭━━━〔 👹 𝐌𝐈𝐒𝐒𝐎̃𝐄𝐒 & 𝐁�
 ┃
 ╰━━━━━━━━━━━━━━━━━━━━━━━╯`;
 
+const subEconomia = `╭━━━〔 💰 𝐄𝐂𝐎𝐍𝐎𝐌𝐈𝐀 〕━━━╮
+┃
+┃ 🎁 *!diario* - Recompensa a cada 24h
+┃     (bônus por dias seguidos)
+┃ 🧭 *!explorar* - Ache PokéCoins (30 min)
+┃ 💝 *!doarpokemon @pessoa <nome>*
+┃ 💸 *!doardinheiro @pessoa <valor>*
+┃
+┃ 🔙 *0* - Voltar ao Menu Pokémon
+┃
+╰━━━━━━━━━━━━━━━━━━━━━━━━━╯`;
+
 const subAtividades = `╭━━━〔 🏫 𝐀𝐓𝐈𝐕𝐈𝐃𝐀𝐃𝐄𝐒 〕━━━╮
 ┃
 ┃ 📖 *Atividades da escola!*
@@ -142,7 +155,7 @@ async function tratarMenuPokemon(sock, msg, from, sender, text, stanzaId) {
     if (stanzaId !== estado.msgId) return false;
 
     const t = text.trim();
-    if (!['0','1','2','3','4','5','6','7'].includes(t)) return false;
+    if (!['0','1','2','3','4','5','6','7','8'].includes(t)) return false;
 
     if (t === '0') {
         const enviado = await sock.sendMessage(from, { text: designPrincipal }, { quoted: msg });
@@ -159,6 +172,7 @@ async function tratarMenuPokemon(sock, msg, from, sender, text, stanzaId) {
         if (t === '5') { novoMenu = subRanking; novaSecao = 'ranking'; }
         if (t === '6') { novoMenu = subMissoes; novaSecao = 'missoes'; }
         if (t === '7') { novoMenu = subAtividades; novaSecao = 'atividades'; }
+        if (t === '8') { novoMenu = subEconomia; novaSecao = 'economia'; }
 
         if (novoMenu) {
             const enviado = await sock.sendMessage(from, { text: novoMenu }, { quoted: msg });
