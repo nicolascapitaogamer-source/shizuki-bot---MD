@@ -9,7 +9,7 @@ export default {
             const diasE = parseInt(args[0], 10);
             if (!diasE || diasE < 1) { await sock.sendMessage(from, { text: '⚠️ Use: *!estendermandato <dias>*' }, { quoted: msg }); return }
             const dbEM = carregarPresidente();
-            if (!dbEM.atual) { await sock.sendMessage(from, { text: '❌ Nenhum presidente eleito!' }, { quoted: msg }); return }
+            if (!(dbEM.grupos || {})[from]) { await sock.sendMessage(from, { text: '❌ Nenhum presidente eleito!' }, { quoted: msg }); return }
             if (dbEM.grupos && dbEM.grupos[from]) {
               dbEM.grupos[from].expiraEm = (dbEM.grupos[from].expiraEm || Date.now()) + diasE * 86400000;
             }
