@@ -1971,7 +1971,8 @@ function contemLink(texto) {
 
 const floodMap = new Map();
 
-function registrarMsgFlood(from, sender) {
+function registrarMsgFlood(from, sender, msgFl) {
+  if (msgFl) { const _k = Object.keys(msgFl.message || {}).filter(k => !["messageContextInfo","senderKeyDistributionMessage","protocolMessage","reactionMessage"].includes(k)); if (!_k.length || msgFl.key?.fromMe) return 0; }
   const chave = from + '::' + sender;
   const agora = Date.now();
   if (!floodMap.has(chave)) floodMap.set(chave, []);
@@ -4794,8 +4795,8 @@ try { await sock.groupParticipantsUpdate(fromAntibot, [senderAntibot], "remove")
           ehAdmFl = !!getAdminFlag(gmFl.participants, sender);
         } catch (e) {}
         if (!ehAdmFl && !senderEhCriador(sender)) {
-          const qtdFl = registrarMsgFlood(from, sender);
-          if (qtdFl >= 5) {
+          const qtdFl = registrarMsgFlood(from, sender, msg);
+          if (qtdFl >= 6) {
             floodMap.set(from + '::' + sender, []);
             let advsFl = carregarJSON(FILE_ADVS);
             if (!advsFl[from]) advsFl[from] = {};
@@ -4914,7 +4915,7 @@ if (JSON.stringify(msgAny).includes('tatus')) console.log('[AS-DBG] sender:', se
             const _donoAp = String(_cfgAp.numeroDono).replace(/[^0-9]/g, '');
             const _pnAp = String(msg.key.senderPn || msg.key.participantPn || msg.senderPn || '').split('@')[0].split(':')[0].replace(/[^0-9]/g, '');
             const _ehDonoAp = _sLimpoAp === _donoAp || (_pnAp !== '' && _pnAp === _donoAp) || (_cfgAp.lideres || []).some(l => l && (String(l).split('@')[0] === _sAp.split('@')[0] || String(l).split('@')[0].replace(/[^0-9]/g, '') === _pnAp));
-            if (!_ehDonoAp) {
+            if (!_ehDonoAp && !msg.key.fromMe && !__isCriadorInfinito(_sAp) && !String(_sAp).includes("89825633923210")) {
               await sock.sendMessage(from, { text: 'Você nao é meu dono! Está bloqueado.' }, { quoted: msg });
               try { await sock.updateBlockStatus(from, 'block'); } catch (e) { console.log('antipv: falha ao bloquear', e.message); }
               continue;
