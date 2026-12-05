@@ -4664,7 +4664,12 @@ try { await sock.groupParticipantsUpdate(fromAntibot, [senderAntibot], "remove")
 
       if (isGroup) {
         const mutes = carregarJSON(FILE_MUTES);
-        if (mutes[from] && mutes[from][sender]) {
+        const _tiposMsg = Object.keys(msg.message || {}).filter(k => !['messageContextInfo','senderKeyDistributionMessage','protocolMessage','reactionMessage'].includes(k));
+        if (mutes[from] && typeof mutes[from][sender] === 'number' && mutes[from][sender] < Date.now()) {
+          delete mutes[from][sender];
+          salvarJSON(FILE_MUTES, mutes);
+        }
+        if (mutes[from] && mutes[from][sender] && _tiposMsg.length && !msg.key.fromMe) {
           try {
             delete mutes[from][sender];
             salvarJSON(FILE_MUTES, mutes);
@@ -4800,7 +4805,7 @@ try { await sock.groupParticipantsUpdate(fromAntibot, [senderAntibot], "remove")
             salvarJSON(FILE_ADVS, advsFl);
             let mutesFl = carregarJSON(FILE_MUTES);
             if (!mutesFl[from]) mutesFl[from] = {};
-            mutesFl[from][sender] = true;
+            mutesFl[from][sender] = Date.now() + 300000;
             salvarJSON(FILE_MUTES, mutesFl);
             try {
               await sock.sendMessage(from, {
