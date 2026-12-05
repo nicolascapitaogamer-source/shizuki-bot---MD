@@ -6,7 +6,7 @@ export default {
     {
 {
             const u = shizukiUser(sender);
-            const id = (args[0] || '').toLowerCase();
+            const id = args.join('').toLowerCase().replace(/[áàâã]/g,'a').replace(/[éê]/g,'e').replace(/[íî]/g,'i').replace(/[óôõ]/g,'o').replace(/[úû]/g,'u').replace(/ç/g,'c').replace(/^casa/,'').replace(/[^a-z]/g,'');
             const alugueis = { barraco: 50, simples: 200, media: 500, mansao: 1500, palacio: 5000 };
             const bonus = { barraco: 5, simples: 10, media: 15, mansao: 25, palacio: 40 };
             const nomes = { barraco: 'Barraco', simples: 'Casa Simples', media: 'Casa Média', mansao: 'Mansão', palacio: 'Palácio' };

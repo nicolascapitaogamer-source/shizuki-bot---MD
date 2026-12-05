@@ -957,7 +957,7 @@
   "energiaMaxima": 100,
   "custoEnergiaTrabalho": 20,
   "cooldownTrabalho": 600000,
-  "cooldownDormir": 28800000,
+  "cooldownDormir": 600000,
   "tempoProva": 600000,
   "perguntasPorProva": 7,
   "acertosMinimos": 5,
