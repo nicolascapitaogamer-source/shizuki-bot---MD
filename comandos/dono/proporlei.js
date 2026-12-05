@@ -6,8 +6,8 @@ export default {
     {
 {
             const dbP = carregarPresidente();
-            if (!dbP.atual) { await sock.sendMessage(from, { text: '❌ Nenhum presidente eleito!' }, { quoted: msg }); return }
-            if (dbP.atual.jid !== sender && !isDono) { await sock.sendMessage(from, { text: '🚫 Apenas o presidente pode propor leis!' }, { quoted: msg }); return }
+            if (!(dbP.grupos || {})[from]) { await sock.sendMessage(from, { text: '❌ Nenhum presidente eleito!' }, { quoted: msg }); return }
+            if ((dbP.grupos || {})[from].jid !== sender && !isDono) { await sock.sendMessage(from, { text: '🚫 Apenas o presidente pode propor leis!' }, { quoted: msg }); return }
             const textoL = args.join(' ').trim();
             if (!textoL) { await sock.sendMessage(from, { text: '⚠️ Use: *!proporlei <texto>*' }, { quoted: msg }); return }
             const dbL = carregarLeis();
