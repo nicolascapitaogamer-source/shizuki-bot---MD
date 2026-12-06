@@ -6,6 +6,7 @@ export default {
     {
 {
             const u = shizukiUser(sender);
+            const __pm = globalThis.__presoMin ? globalThis.__presoMin(u) : 0; if (__pm) { await sock.sendMessage(from, { text: "⛓️ Você está preso! Faltam *" + __pm + " min*.\n💡 !fianca | !fugir" }, { quoted: msg }); return }
             const cd = checarCooldown(u.ultimoSono, SHIZUKI_DATA.cooldownDormir);
             if (!cd.ok) {
               const h = Math.floor(cd.minutos / 60);

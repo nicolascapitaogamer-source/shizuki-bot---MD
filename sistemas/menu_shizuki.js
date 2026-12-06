@@ -32,8 +32,7 @@ function secoes(p) {
       `┃ 🚗 *!sequestrar @pessoa*`,
       `┃`,
       `┃ 🚧 *Em breve:*`,
-      `┃ 👮 Polícia, suborno e rendição`,
-      `┃ ⛓️ Prisão, fiança e fuga`,
+      `┃ ⛓️ *!fianca* | *!fugir* | *!pagarfianca @pessoa*`,
       `┃ 🚓 Encostamento e baliza`
     ].map(l => l.replace(/!/g, p))),
     '3': secao('💼 𝐄𝐌𝐏𝐑𝐄𝐆𝐎𝐒 & 𝐂𝐀𝐑𝐑𝐄𝐈𝐑𝐀', [
