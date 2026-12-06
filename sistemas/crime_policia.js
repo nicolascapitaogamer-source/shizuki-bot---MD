@@ -1,3 +1,4 @@
+import fs from 'fs';
 const PENAS = { roubo: 15, assalto: 25, sequestro: 40 };
 const NOME = { roubo: 'Roubo', assalto: 'Assalto', sequestro: 'Sequestro' };
 const SOBE = { roubo: 12, assalto: 18, sequestro: 25 };
@@ -126,9 +127,9 @@ export async function tratarOcorrencia(sock, msg, from, sender, text, stanzaId, 
 }
 
 // ═══ EVENTOS DE RUA ═══
-const RUA_CHANCE = 1;
-const RUA_CD_USER = 0;
-const RUA_CD_GRUPO = 0;
+const RUA_CHANCE = 0.03;
+const RUA_CD_USER = 20 * 60000;
+const RUA_CD_GRUPO = 3 * 60000;
 const cdUserRua = new Map();
 const cdGrupoRua = new Map();
 const pick = a => a[Math.floor(Math.random() * a.length)];
@@ -150,6 +151,7 @@ export async function sortearRua(sock, msg, from, sender, text, prefixo, { shizu
     const t = String(text || '').trim();
     if (!t || t.startsWith(prefixo)) return false;
     if (msg.message?.extendedTextMessage?.contextInfo?.stanzaId) return false;
+    try { if (!JSON.parse(fs.readFileSync('./shizuki_eventos.json', 'utf8'))[from]?.ativo) return false; } catch (e) { return false; }
     const k = key(sender);
     const pend = estado.get(k);
     if (pend && Date.now() < pend.exp) return false;
