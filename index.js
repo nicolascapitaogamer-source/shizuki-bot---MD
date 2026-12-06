@@ -8,6 +8,7 @@ globalThis.CONF = { ...__confPadrao, ...__confLida };
 globalThis.__NUM_DONO = String(CONF.numeroDono || '').replace(/[^0-9]/g, '') || 'sem-numero';
 const __NUM_DONO = globalThis.__NUM_DONO;
 import { abrirMenuPokemon, tratarMenuPokemon } from './sistemas/menu_pokemon.js';
+import { tratarMenuShizuki } from './sistemas/menu_shizuki.js';
 import { registrarMsgGrupo } from './sistemas/stats_grupo.js';
 import { processarComandoEscola } from './escola_pokemon/escola_comandos.js';
 import { processarRespostaProva } from './escola_pokemon/escola_prova.js';
@@ -4837,6 +4838,7 @@ try { await sock.groupParticipantsUpdate(fromAntibot, [senderAntibot], "remove")
       if (isGroup && await processarRespostaProva(sock, msg, from, sender, text)) continue;
       const stanzaId = msg.message?.extendedTextMessage?.contextInfo?.stanzaId;
       if (isGroup && await tratarMenuPokemon(sock, msg, from, sender, text, stanzaId)) continue;
+      if (isGroup && await tratarMenuShizuki(sock, msg, from, sender, text, stanzaId)) continue;
       if (isGroup && stanzaId) {
         try {
           if (await processarAtaqueBatalha(sock, msg, from, sender, text, stanzaId, { pokeBatalhaDB, chaveBatalha, calcularDano, pokeUser, salvarPokeUser, salvarPokeBatalha, ganharXp, ajustarFelicidade })) continue;
@@ -5049,7 +5051,7 @@ if (JSON.stringify(msgAny).includes('tatus')) console.log('[AS-DBG] sender:', se
       }
 
 
-      const comandosValidos = ['trocar_dono', 'doarpokemon', 'venderpoke', 'mercadopoke', 'comprarpoke', 'cancelarvenda', 'trocarpoke', 'aceitartroca', 'recusartroca', 'topmercado', 'menu', 'help', 'menugame', 'game', 'menuadm', 'adm', 
+      const comandosValidos = ['trocar_dono', 'doarpokemon', 'menucity', 'cidade', 'venderpoke', 'mercadopoke', 'comprarpoke', 'cancelarvenda', 'trocarpoke', 'aceitartroca', 'recusartroca', 'topmercado', 'menu', 'help', 'menugame', 'game', 'menuadm', 'adm', 
         'addcomandovip', 'menuvip', 'vip', 'menudono', 'dono', 'nomebot', 'rmaudio', 'removeraudio', 
         'opengp', 'closegp', 'fotomenu', 'setmenu', 'fotobemvindo', 'setwelcome', 
         'fotoboasvindas', 'audiomenu', 'setaudiomenu', 'ping', 'criador', 'owner', 

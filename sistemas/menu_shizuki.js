@@ -1,0 +1,139 @@
+import { getPrefixo } from '../prefixo.js';
+
+const estado = new Map();
+const chave = j => String(j || '').split('@')[0].split(':')[0].replace(/[^0-9]/g, '');
+
+const TOPO = `╭━━━━━━━━━━━━━━━━━━━━━━━━━━━━╮
+┃    🌸 𝐒𝐇𝐈𝐙𝐔𝐊𝐈 𝐂𝐈𝐓𝐘 🌸    ┃
+┃       𝘚𝘶𝘢 𝘷𝘪𝘥𝘢 𝘷𝘪𝘳𝘵𝘶𝘢𝘭       ┃
+╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯`;
+const FIM = `┃\n┃ 🔙 *0* - Voltar ao menu\n┃\n╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯`;
+
+function secao(titulo, linhas) {
+  return `╭━━━〔 ${titulo} 〕━━━╮\n┃\n${linhas.join('\n')}\n${FIM}`;
+}
+
+function secoes(p) {
+  return {
+    '1': secao('🏠 𝐕𝐈𝐃𝐀 & 𝐂𝐀𝐒𝐀𝐒', [
+      `┃ 👤 *!perfil* - Seu perfil`,
+      `┃ 🌆 *!shizukicity* - Resumo da cidade`,
+      `┃ 🏡 *!casas* - Ver casas à venda`,
+      `┃ 🏡 *!comprarcasa <id>*`,
+      `┃ 🔑 *!alugarcasa <id>*`,
+      `┃ 🏠 *!minhacasa*`,
+      `┃ 😴 *!dormir* - Recupera energia (10 min)`,
+      `┃ 🎉 *!balada* | *!aniversario DD/MM*`,
+      `┃ 🎊 *!ativareventos* | *!desativareventos*`
+    ].map(l => l.replace(/!/g, p))),
+    '2': secao('🚨 𝐂𝐑𝐈𝐌𝐄 & 𝐏𝐎𝐋𝐈́𝐂𝐈𝐀', [
+      `┃ 🕶️ *!roubar @pessoa*`,
+      `┃ 🔫 *!assaltar*`,
+      `┃ 🚗 *!sequestrar @pessoa*`,
+      `┃`,
+      `┃ 🚧 *Em breve:*`,
+      `┃ 👮 Polícia, suborno e rendição`,
+      `┃ ⛓️ Prisão, fiança e fuga`,
+      `┃ 🚓 Encostamento e baliza`
+    ].map(l => l.replace(/!/g, p))),
+    '3': secao('💼 𝐄𝐌𝐏𝐑𝐄𝐆𝐎𝐒 & 𝐂𝐀𝐑𝐑𝐄𝐈𝐑𝐀', [
+      `┃ 📋 *!empregos* - Lista de vagas`,
+      `┃ 📝 *!fazerprova* - Entrar numa vaga`,
+      `┃ 🛠️ *!trabalhar*`,
+      `┃ 🔁 *!segundotrabalho*`,
+      `┃ 📈 *!promocao*`,
+      `┃ 🏖️ *!ferias*`,
+      `┃ 🚪 *!demitir*`,
+      `┃ 🧓 *!aposentar*`,
+      `┃ 🏢 *!empresa <nome>*`,
+      `┃`,
+      `┃ 🚧 *Em breve:* mais cargos e níveis`
+    ].map(l => l.replace(/!/g, p))),
+    '4': secao('🏦 𝐁𝐀𝐍𝐂𝐎 & 𝐋𝐔𝐗𝐎', [
+      `┃ 🏦 *!banco*`,
+      `┃ 💸 *!transferir @pessoa <valor>*`,
+      `┃ 🤝 *!emprestar @pessoa <valor>*`,
+      `┃ 📈 *!investir <valor>* | *!resgatar*`,
+      `┃ 🛒 *!comprarloja* | *!vender <item>*`,
+      `┃ 🚘 *!meusveiculos* | *!arrumar <veiculo>*`,
+      `┃`,
+      `┃ 🚧 *Em breve:* mais carros e viagens de luxo`
+    ].map(l => l.replace(/!/g, p))),
+    '5': secao('🌾 𝐅𝐀𝐙𝐄𝐍𝐃𝐀 & 𝐏𝐄𝐒𝐂𝐀', [
+      `┃ 🎣 *!pescar*`,
+      `┃ ⛏️ *!minerar*`,
+      `┃ 🏁 *!corrida <1-5> <valor>*`,
+      `┃`,
+      `┃ 🚧 *Em breve:* fazenda e animais`
+    ].map(l => l.replace(/!/g, p))),
+    '6': secao('💞 𝐑𝐄𝐋𝐀𝐂𝐈𝐎𝐍𝐀𝐌𝐄𝐍𝐓𝐎', [
+      `┃ 💘 *!pedirnamoro @pessoa* | *!terminar*`,
+      `┃ 💍 *!casar @pessoa* | *!divorciar*`,
+      `┃ 👨‍👩‍👧 *!criarfamilia @pessoa [sobrenome]*`,
+      `┃ 🍼 *!adotar @pessoa* | *!meusfilhos*`,
+      `┃ ✏️ *!mudarnome <nome>*`,
+      `┃ 💰 *!pensao* | 👫 *!minhadupla*`,
+      `┃ 🌳 *!arvoregeneologica*`,
+      `┃`,
+      `┃ 🚧 *Em breve:* barra de afeto, presentes e mimos`
+    ].map(l => l.replace(/!/g, p))),
+    '7': secao('🎰 𝐂𝐀𝐒𝐒𝐈𝐍𝐎 & 𝐉𝐎𝐆𝐎𝐒', [
+      `┃ 🎲 *!loteria*`,
+      `┃ 🏁 *!corrida <1-5> <valor>*`
+    ].map(l => l.replace(/!/g, p))),
+    '8': secao('🏆 𝐑𝐀𝐍𝐊𝐈𝐍𝐆𝐒', [
+      `┃ 🥇 *!rankingshizuki* - Os mais ricos`
+    ].map(l => l.replace(/!/g, p)))
+  };
+}
+
+function principal(sender, u) {
+  const saldo = u && typeof u.reais === 'number' ? `R$ ${u.reais.toLocaleString('pt-BR')}` : '-';
+  const en = u && u.energia != null ? u.energia : '-';
+  return `${TOPO}
+┃
+┃ 👤 @${String(sender).split('@')[0]}
+┃ 💰 *${saldo}*  |  ⚡ *${en}*
+┃
+┃ Marque esta mensagem e
+┃ responda o número da seção:
+┃
+┃ 1️⃣ 🏠 *Vida & Casas*
+┃ 2️⃣ 🚨 *Crime & Polícia*
+┃ 3️⃣ 💼 *Empregos & Carreira*
+┃ 4️⃣ 🏦 *Banco & Luxo*
+┃ 5️⃣ 🌾 *Fazenda & Pesca*
+┃ 6️⃣ 💞 *Relacionamento*
+┃ 7️⃣ 🎰 *Cassino & Jogos*
+┃ 8️⃣ 🏆 *Rankings*
+┃
+╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯`;
+}
+
+export async function abrirMenuShizuki(sock, from, msg, sender, u) {
+  const env = await sock.sendMessage(from, { text: principal(sender, u), mentions: [sender] }, { quoted: msg });
+  estado.set(chave(sender), { secao: 'principal', msgId: env.key.id, u });
+}
+
+export async function tratarMenuShizuki(sock, msg, from, sender, text, stanzaId) {
+  const e = estado.get(chave(sender));
+  if (!e || !stanzaId || stanzaId !== e.msgId) return false;
+  const t = String(text || '').trim();
+  if (!/^[0-8]$/.test(t)) return false;
+
+  if (t === '0') {
+    const env = await sock.sendMessage(from, { text: principal(sender, e.u), mentions: [sender] }, { quoted: msg });
+    estado.set(chave(sender), { secao: 'principal', msgId: env.key.id, u: e.u });
+    return true;
+  }
+  if (e.secao !== 'principal') {
+    const env = await sock.sendMessage(from, { text: principal(sender, e.u), mentions: [sender] }, { quoted: msg });
+    estado.set(chave(sender), { secao: 'principal', msgId: env.key.id, u: e.u });
+    return true;
+  }
+  const txt = secoes(getPrefixo(from))[t];
+  if (!txt) return false;
+  const env = await sock.sendMessage(from, { text: txt }, { quoted: msg });
+  estado.set(chave(sender), { secao: t, msgId: env.key.id, u: e.u });
+  return true;
+}
