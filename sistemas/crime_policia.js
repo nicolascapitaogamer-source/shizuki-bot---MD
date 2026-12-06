@@ -137,6 +137,16 @@ const veiculosDe = u => (u.itens || []).filter(x => x && typeof x === 'object' &
 const melhorVeiculo = u => veiculosDe(u).sort((a, b) => b.vida - a.vida)[0];
 const chanceSuborno = prof => prof === 'baixo' ? 0.85 : prof === 'medio' ? 0.35 : 0;
 const tirar = (u, v) => { const t = Math.min(Math.max(0, u.reais || 0), Math.max(0, Math.floor(v))); u.reais = (u.reais || 0) - t; return t; };
+const pct = (u, p, min, max) => Math.max(min, Math.min(max, Math.floor((u.reais || 0) * p)));
+const dar = (u, v) => { u.reais = (u.reais || 0) + v; return v; };
+const baixarProcurado = (u, n) => { u.procurado = Math.max(0, procuradoAtual(u) - n); u.procuradoEm = Date.now(); };
+function premioAjuda(u) {
+  u.ajudasPolicia = (u.ajudasPolicia || 0) + 1;
+  const n = u.ajudasPolicia;
+  if (n % 5 !== 0) return `\n🏅 Ajudas à polícia: *${n}* (bônus a cada 5)`;
+  const b = dar(u, 5000);
+  return `\n🏅 *Policial honorário!* ${n} ajudas: bônus de *${R(b)}*.`;
+}
 const NUM = ['1️⃣', '2️⃣', '3️⃣'];
 
 function caixa(titulo, linhas, ops) {
