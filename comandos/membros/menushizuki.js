@@ -92,21 +92,6 @@ export default {
               '┃ 💰◗ ' + prefixoAtual + 'arrumar <veiculo>\n' +
               '┃ 💰◗ ' + prefixoAtual + 'vender <item>\n' +
               '┃\n' +
-              '┃ 🏛️ *PRESIDÊNCIA*\n' +
-              '┃ 🗳️◗ ' + prefixoAtual + 'presidente\n' +
-              '┃ 🗳️◗ ' + prefixoAtual + 'eleicao\n' +
-              '┃ 🗳️◗ ' + prefixoAtual + 'resultado\n' +
-              '┃ 🗳️◗ ' + prefixoAtual + 'candidatos\n' +
-              '┃ 🗳️◗ ' + prefixoAtual + 'candidatar\n' +
-              '┃ 🗳️◗ ' + prefixoAtual + 'enviarproposta <texto>\n' +
-              '┃ 🗳️◗ ' + prefixoAtual + 'minhaspropostas\n' +
-              '┃ 🗳️◗ ' + prefixoAtual + 'votar <id>\n' +
-              '┃ 🗳️◗ ' + prefixoAtual + 'avaliar sim/nao\n' +
-              '┃ 🗳️◗ ' + prefixoAtual + 'meuvoto\n' +
-              '┃ 🗳️◗ ' + prefixoAtual + 'proporlei <texto>\n' +
-              '┃ 🗳️◗ ' + prefixoAtual + 'minhasleis\n' +
-              '┃ 🗳️◗ ' + prefixoAtual + 'renunciar\n' +
-              '┃\n' +
               '╰━━━━━━━━━━━━━━━━━━⬣\n' +
               '╰─────────────────────╯';
 
