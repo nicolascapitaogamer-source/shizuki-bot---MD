@@ -16,6 +16,8 @@ import { processarAtaqueBatalha } from './escola_pokemon/batalha_pvp.js';
 import { enviarMenuPrincipal } from './menus/menu_principal.js';
 import { GIFS_BASE64 } from './gifs_base64.js';
 import { carregarComandos } from './carregador.js';
+import { limparRemovidos } from './limpar_removidos.js';
+limparRemovidos();
 globalThis.__comandos = await carregarComandos('./comandos');
 import { getPrefixo, multiprefixo, setprefixo } from './prefixo.js';
 import { 
