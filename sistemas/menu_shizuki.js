@@ -27,13 +27,14 @@ function secoes(p) {
       `┃ 🎊 *!ativareventos* | *!desativareventos*`
     ].map(l => l.replace(/!/g, p))),
     '2': secao('🚨 𝐂𝐑𝐈𝐌𝐄 & 𝐏𝐎𝐋𝐈́𝐂𝐈𝐀', [
-      `┃ 🕶️ *!roubar @pessoa*`,
+      `┃ 🕶️ *!roubar*`,
       `┃ 🔫 *!assaltar*`,
-      `┃ 🚗 *!sequestrar @pessoa*`,
+      `┃ 🚗 *!sequestrar*`,
       `┃`,
-      `┃ 🚧 *Em breve:*`,
-      `┃ ⛓️ *!fianca* | *!fugir* | *!pagarfianca @pessoa*`,
-      `┃ 🚓 Encostamento e baliza`
+      `┃ ⛓️ *Prisão:*`,
+      `┃ *!fianca* | *!fugir* | *!pagarfianca*`,
+      `┃`,
+      `┃ 🚧 *Em breve:* encostamento e baliza`
     ].map(l => l.replace(/!/g, p))),
     '3': secao('💼 𝐄𝐌𝐏𝐑𝐄𝐆𝐎𝐒 & 𝐂𝐀𝐑𝐑𝐄𝐈𝐑𝐀', [
       `┃ 📋 *!empregos* - Lista de vagas`,
@@ -50,9 +51,9 @@ function secoes(p) {
     ].map(l => l.replace(/!/g, p))),
     '4': secao('🏦 𝐁𝐀𝐍𝐂𝐎 & 𝐋𝐔𝐗𝐎', [
       `┃ 🏦 *!banco*`,
-      `┃ 💸 *!transferir @pessoa <valor>*`,
-      `┃ 🤝 *!emprestar @pessoa <valor>*`,
-      `┃ 📈 *!investir <valor>* | *!resgatar*`,
+      `┃ 💸 *!transferir*`,
+      `┃ 🤝 *!emprestar*`,
+      `┃ 📈 *!investir* | *!resgatar*`,
       `┃ 🛒 *!comprarloja* | *!vender <item>*`,
       `┃ 🚘 *!meusveiculos* | *!arrumar <veiculo>*`,
       `┃`,
@@ -61,15 +62,15 @@ function secoes(p) {
     '5': secao('🌾 𝐅𝐀𝐙𝐄𝐍𝐃𝐀 & 𝐏𝐄𝐒𝐂𝐀', [
       `┃ 🎣 *!pescar*`,
       `┃ ⛏️ *!minerar*`,
-      `┃ 🏁 *!corrida <1-5> <valor>*`,
+      `┃ 🏁 *!corrida <1-5>*`,
       `┃`,
       `┃ 🚧 *Em breve:* fazenda e animais`
     ].map(l => l.replace(/!/g, p))),
     '6': secao('💞 𝐑𝐄𝐋𝐀𝐂𝐈𝐎𝐍𝐀𝐌𝐄𝐍𝐓𝐎', [
-      `┃ 💘 *!pedirnamoro @pessoa* | *!terminar*`,
-      `┃ 💍 *!casar @pessoa* | *!divorciar*`,
-      `┃ 👨‍👩‍👧 *!criarfamilia @pessoa [sobrenome]*`,
-      `┃ 🍼 *!adotar @pessoa* | *!meusfilhos*`,
+      `┃ 💘 *!pedirnamoro* | *!terminar*`,
+      `┃ 💍 *!casar* | *!divorciar*`,
+      `┃ 👨‍👩‍👧 *!criarfamilia*`,
+      `┃ 🍼 *!adotar* | *!meusfilhos*`,
       `┃ ✏️ *!mudarnome <nome>*`,
       `┃ 💰 *!pensao* | 👫 *!minhadupla*`,
       `┃ 🌳 *!arvoregeneologica*`,
@@ -78,7 +79,7 @@ function secoes(p) {
     ].map(l => l.replace(/!/g, p))),
     '7': secao('🎰 𝐂𝐀𝐒𝐒𝐈𝐍𝐎 & 𝐉𝐎𝐆𝐎𝐒', [
       `┃ 🎲 *!loteria*`,
-      `┃ 🏁 *!corrida <1-5> <valor>*`
+      `┃ 🏁 *!corrida <1-5>*`
     ].map(l => l.replace(/!/g, p))),
     '8': secao('🏆 𝐑𝐀𝐍𝐊𝐈𝐍𝐆𝐒', [
       `┃ 🥇 *!rankingshizuki* - Os mais ricos`
