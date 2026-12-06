@@ -161,6 +161,7 @@ export async function sortearRua(sock, msg, from, sender, text, prefixo, { shizu
     const t = String(text || '').trim();
     if (!t || t.length < 3 || t.startsWith(prefixo)) return false;
     if (msg.message?.extendedTextMessage?.contextInfo?.stanzaId) return false;
+    if (Math.random() > RUA_CHANCE) return false;
     try { if (!JSON.parse(fs.readFileSync('./shizuki_eventos.json', 'utf8'))[from]?.ativo) return false; } catch (e) { return false; }
     const k = key(sender);
     const pend = estado.get(k);
@@ -168,17 +169,16 @@ export async function sortearRua(sock, msg, from, sender, text, prefixo, { shizu
     const agora = Date.now();
     if (agora - (cdUserRua.get(k) || 0) < RUA_CD_USER) return false;
     if (agora - (cdGrupoRua.get(from) || 0) < RUA_CD_GRUPO) return false;
-    if (Math.random() > RUA_CHANCE) return false;
     const u = shizukiUser(sender);
     if (!u || presoMin(u)) return false;
 
     const pr = procuradoAtual(u);
     const vs = veiculosDe(u);
     const gasto = vs.some(v => v.vida < 60);
-    const pesos = [];
-    if (vs.length) { pesos.push(['baliza', 3]); pesos.push(['encosta', 1 + pr / 20 + (gasto ? 3 : 0)]); }
+    const pesos = [['ladrao', 2], ['achado', 1]];
+    if (vs.length) { pesos.push(['baliza', 3]); pesos.push(['encosta', 1 + pr / 20 + (gasto ? 3 : 0)]); pesos.push(['sequestro', 1]); }
     if (pr >= 40) pesos.push(['abordagem', pr / 15]);
-    pesos.push(['ladrao', 2]);
+    if (pr < 60) pesos.push(['assalto_pm', 2.5]);
     for (const x of EXTRAS) { try { if (x.ok(u, { pr, vs })) pesos.push([x.id, x.peso]); } catch (e) {} }
     let r = Math.random() * pesos.reduce((s, p) => s + p[1], 0), ev = 'ladrao';
     for (const [nome, peso] of pesos) { if (r < peso) { ev = nome; break; } r -= peso; }
@@ -188,23 +188,25 @@ export async function sortearRua(sock, msg, from, sender, text, prefixo, { shizu
     const tag = `@${sender.split('@')[0]}`;
     let txt, extra = {};
     const X = EXTRAS.find(x => x.id === ev);
-    if (X) { txt = X.caixa(tag, pol, extra, u); } else if (ev === 'baliza') {
-      txt = caixa('🚧 𝐁𝐀𝐋𝐈𝐙𝐀 🚧', [
+    if (X) { txt = X.caixa(tag, pol, extra, u); }
+    else if (ev === 'baliza') {
+      txt = caixa('🚧 𝐁𝐋𝐈𝐓𝐙 🚧', [
         pick([`${tag}, uma blitz fechou a rua`, `${tag}, a lanterna do guarda bateu no seu para-brisa`, `${tag}, cone na pista e apito no ar`]),
-        `🚗 ${v.emoji || '🚗'} *${v.nome}*`,
+        `🚗 ${v.emoji || '🚗'} *${v.nome}* (${v.vida}%)`,
         `👮 ${pol.nome} (${PROF[pol.prof]})`,
-        pick(['"Documento e sorriso, por favor."', '"Já bebeu hoje? Só água vale."', '"Isso aí é carro ou carroça?"'])
-      ], ['📄 *Obedecer* (multa)', '💵 *Subornar*', '💨 *Furar a blitz*']);
+        pick(['"Documento e sorriso, por favor."', '"Já bebeu hoje? Só água vale."', '"Isso aí é carro ou carroça?"']),
+        '🎁 Motorista exemplar pode ganhar prêmio'
+      ], ['📄 *Obedecer*', '💵 *Subornar*', '💨 *Furar a blitz*']);
     } else if (ev === 'encosta') {
       const motivo = gasto ? pick(['seu veículo tá soltando fumaça', 'a lanterna tá piscando igual boate', 'o escapamento acordou o bairro'])
-        : pick(['você passou devagar demais, suspeito', 'mandado de "cara de quem fez algo"', 'denúncia anônima de um pombo']);
+        : pick(['você passou devagar demais, suspeito', 'denúncia anônima de um pombo', 'rotina de fiscalização']);
       txt = caixa('🚓 𝐄𝐍𝐂𝐎𝐒𝐓𝐀𝐌𝐄𝐍𝐓𝐎 🚓', [
         `${tag}, a sirene ligou atrás de você`,
         `👮 ${pol.nome} (${PROF[pol.prof]})`,
         `📋 Motivo: ${motivo}`,
         `🔎 Procurado: ${pr}%`
       ], ['🛑 *Encostar*', '💵 *Subornar*', '🏎️ *Acelerar* (perseguição)']);
-      extra.motivo = motivo;
+      extra.motivo = motivo; extra.gasto = gasto;
     } else if (ev === 'abordagem') {
       txt = caixa('👮 𝐀𝐁𝐎𝐑𝐃𝐀𝐆𝐄𝐌 👮', [
         `${tag}, um policial te reconheceu na rua`,
@@ -212,6 +214,31 @@ export async function sortearRua(sock, msg, from, sender, text, prefixo, { shizu
         `🔎 Procurado: ${pr}%`,
         pick(['"Esse rosto tá no cartaz, né?"', '"Você é a cara do retrato falado."'])
       ], ['🪪 *Se identificar*', '💵 *Subornar*', '🏃 *Correr*']);
+    } else if (ev === 'assalto_pm') {
+      const bandido = pick(['Cara de Gato', 'Tonho Relâmpago', 'Madame Furtiva', 'Bino Sem-Freio']);
+      const vitima = pick(['uma senhora com sacola de pão', 'um entregador de pizza', 'um tiozinho do bingo', 'um turista perdido']);
+      txt = caixa('🚨 𝐀𝐒𝐒𝐀𝐋𝐓𝐎 𝐄𝐌 𝐀𝐍𝐃𝐀𝐌𝐄𝐍𝐓𝐎 🚨', [
+        `${tag}, *${bandido}* está assaltando ${vitima}!`,
+        `👮 ${pol.nome}: "Civil, preciso de ajuda!"`,
+        '🏅 Ajudar a polícia rende recompensa'
+      ], ['🚔 *Perseguir o bandido*', '📞 *Ligar pro 190*', '😈 *Entrar no assalto*']);
+      extra.bandido = bandido; extra.vitima = vitima;
+    } else if (ev === 'sequestro') {
+      const bandidos = pick(['dois encapuzados', 'um trio de motoqueiros', 'uma van preta suspeita']);
+      txt = caixa('🚗 𝐒𝐄𝐐𝐔𝐄𝐒𝐓𝐑𝐎-𝐑𝐄𝐋𝐀̂𝐌𝐏𝐀𝐆𝐎 🚗', [
+        `${tag}, ${bandidos} bloquearam seu carro!`,
+        `🚗 ${v.emoji || '🚗'} *${v.nome}* (${v.vida}%)`,
+        '"Desce devagar e ninguém se machuca."'
+      ], ['🏎️ *Atropelar a barreira*', '💸 *Pagar o resgate*', '📞 *Ligar pro 190 escondido*']);
+      extra.bandidos = bandidos;
+    } else if (ev === 'achado') {
+      const dono = pick(['Seu Haruto', 'Dona Marlene', 'o Kenji', 'a Bia da padaria']);
+      txt = caixa('👛 𝐂𝐀𝐑𝐓𝐄𝐈𝐑𝐀 𝐍𝐎 𝐂𝐇𝐀̃𝐎 👛', [
+        `${tag}, você achou uma carteira recheada!`,
+        `📇 Documento: *${dono}*`,
+        pick(['Ninguém na rua viu nada...', 'Tem uma câmera piscando num poste.'])
+      ], ['🤝 *Devolver ao dono*', '🤫 *Ficar com ela*', '🏛️ *Entregar na delegacia*']);
+      extra.dono = dono;
     } else {
       const ladrao = pick(['Zé Pilantra', 'Mão-de-Seda', 'Dona Gatuna', 'Ratinho do Beco', 'Sombra Fina']);
       txt = caixa('🕶️ 𝐋𝐀𝐃𝐑𝐀̃𝐎 𝐍𝐀 𝐑𝐔𝐀 🕶️', [
@@ -225,7 +252,7 @@ export async function sortearRua(sock, msg, from, sender, text, prefixo, { shizu
     cdUserRua.set(k, Date.now());
     cdGrupoRua.set(from, Date.now());
     return true;
-  } catch (err) { console.log('[rua]', err.message); return false; }
+  } catch (err) { console.log('[rua]', err.stack); return false; }
 }
 
 async function resolverRua(e, t, u, sender, resp, salvarShizuki) {
@@ -233,38 +260,44 @@ async function resolverRua(e, t, u, sender, resp, salvarShizuki) {
   const pol = e.pol;
   const v = melhorVeiculo(u);
   const pr = procuradoAtual(u);
-  const multa = Math.max(150, Math.floor((u.reais || 0) * 0.08));
+  const bonus = Math.min(0.2, (u.ajudasPolicia || 0) * 0.02);
+  const multa = pct(u, 0.08, 150, 8000);
   const desgaste = n => { if (v) v.vida = Math.max(0, v.vida - n); };
-  const pegar = async (fator, titulo) => {
-    const min = prender(u, 'roubo', fator);
-    salvarShizuki(sender, u);
-    await resp(`${titulo}\n⛓️ Pena: *${min} min* | 💰 Fiança: *${R(u.preso.fianca)}*\n💡 !fianca | !fugir`);
+  const fim = txt => { salvarShizuki(sender, u); return resp(txt); };
+  const pegar = (fator, titulo, tipo = 'roubo') => {
+    const min = prender(u, tipo, fator);
+    return fim(`${titulo}\n⛓️ Pena: *${min} min* | 💰 Fiança: *${R(u.preso.fianca)}*\n💡 !fianca | !fugir`);
   };
-  const subornar = async () => {
-    const custo = Math.max(100, Math.floor((u.reais || 0) * 0.2));
+  const subornar = () => {
+    const custo = pct(u, 0.2, 100, 20000);
     if ((u.reais || 0) >= custo && Math.random() < chanceSuborno(pol.prof)) {
-      u.reais -= custo; salvarShizuki(sender, u);
-      return resp(`💵 *Suborno aceito!*\n👮 ${pol.nome} olhou pro lado e assobiou.\n💸 Você pagou *${R(custo)}*.`);
+      u.reais -= custo;
+      return fim(`💵 *Suborno aceito!*\n👮 ${pol.nome} olhou pro lado e assobiou.\n💸 Você pagou *${R(custo)}*.`);
     }
-    const pago = tirar(u, multa * 2); subirProcurado(u, 5); salvarShizuki(sender, u);
-    return resp(`🚫 *Suborno recusado!*\n👮 ${pol.nome}: "Tentando me comprar? Multa em dobro."\n💸 Você pagou *${R(pago)}* | 🔎 Procurado +5.`);
-  };
-  const mutarOp = async () => {
-    if (op === 2) return subornar();
+    const pago = tirar(u, multa * 2); subirProcurado(u, 5);
+    return fim(`🚫 *Suborno recusado!*\n👮 ${pol.nome}: "Tentando me comprar? Multa em dobro."\n💸 Você pagou *${R(pago)}* | 🔎 Procurado +5.`);
   };
 
   const X = EXTRAS.find(x => x.id === e.ev);
   if (X) return X.resolve({ e, op, u, pol, v, pr, bonus, multa, fim, pegar, subornar, desgaste });
+
   if (e.ev === 'baliza') {
     if (op === 1) {
-      const pago = tirar(u, multa); salvarShizuki(sender, u);
-      return resp(`📄 *Você obedeceu.*\n👮 ${pol.nome} multou em *${R(pago)}* e te liberou.\n😮‍💨 Passou sem drama.`);
+      if (pr >= 50) return pegar(0.6, `📄 *Você obedeceu...* mas o sistema piscou vermelho.\n👮 ${pol.nome}: "Procurado, né?"`);
+      if (pr < 20 && v && v.vida >= 60) {
+        if (Math.random() < 0.5) {
+          const g = dar(u, pct(u, 0.02, 300, 6000));
+          return fim(`🌟 *Motorista exemplar!*\n👮 ${pol.nome} bateu continência e te deu *${R(g)}* de prêmio de segurança.`);
+        }
+        return fim(`📄 *Documentos em dia!*\n👮 ${pol.nome} te liberou sem multa. Passou liso.`);
+      }
+      const pago = tirar(u, multa);
+      return fim(`📄 *Você obedeceu.*\n👮 ${pol.nome} multou em *${R(pago)}* e te liberou.`);
     }
     if (op === 2) return subornar();
-    const ch = 0.25 + (v ? v.vida : 0) / 200;
-    if (Math.random() < ch) {
-      subirProcurado(u, 10); desgaste(10); salvarShizuki(sender, u);
-      return resp('💨 *Furou a blitz!* O guarda ficou só olhando a poeira.\n🔎 Procurado +10 | 🔧 Veículo -10% de vida.');
+    if (Math.random() < 0.25 + (v ? v.vida : 0) / 200) {
+      subirProcurado(u, 10); desgaste(10);
+      return fim('💨 *Furou a blitz!* O guarda ficou só olhando a poeira.\n🔎 Procurado +10 | 🔧 Veículo -10% de vida.');
     }
     desgaste(15);
     return pegar(0.6, `🚨 *A blitz te cercou!* ${pol.nome} te algemou no capô.\n🔧 Veículo -15% de vida.`);
@@ -273,54 +306,110 @@ async function resolverRua(e, t, u, sender, resp, salvarShizuki) {
   if (e.ev === 'encosta') {
     if (op === 1) {
       if (pr >= 50) return pegar(0.6, `🛑 *Você encostou.*\n👮 ${pol.nome} checou seu nome no sistema e sorriu.`);
-      const pago = tirar(u, multa); salvarShizuki(sender, u);
-      return resp(`🛑 *Você encostou.*\n👮 ${pol.nome} te multou por *${R(pago)}* (${e.motivo}) e liberou.`);
+      if (!e.gasto && pr < 30 && v && Math.random() < 0.35) {
+        v.vida = Math.min(100, v.vida + 15);
+        return fim(`🛑 *Você encostou.*\n👮 ${pol.nome} gostou de você e deu um *vale-reparo* de mecânico.\n🔧 Veículo +15% de vida.`);
+      }
+      const pago = tirar(u, multa);
+      return fim(`🛑 *Você encostou.*\n👮 ${pol.nome} te multou por *${R(pago)}* (${e.motivo}) e liberou.`);
     }
     if (op === 2) return subornar();
-    const ch = 0.3 + (v ? v.vida : 0) / 250;
-    if (Math.random() < ch) {
-      subirProcurado(u, 12); desgaste(15); salvarShizuki(sender, u);
-      return resp('🏎️💨 *Perseguição!* Você sumiu numa curva fechada.\n🔎 Procurado +12 | 🔧 Veículo -15% de vida.');
+    if (Math.random() < 0.3 + (v ? v.vida : 0) / 250) {
+      subirProcurado(u, 12); desgaste(15);
+      return fim('🏎️💨 *Perseguição!* Você sumiu numa curva fechada.\n🔎 Procurado +12 | 🔧 Veículo -15% de vida.');
     }
     desgaste(20);
-    const min = prender(u, 'assalto', 0.6); salvarShizuki(sender, u);
-    return resp(`🚨 *O motor engasgou!* A viatura te alcançou.\n⛓️ Pena: *${min} min* | 💰 Fiança: *${R(u.preso.fianca)}*\n🔧 Veículo -20% de vida.\n💡 !fianca | !fugir`);
+    return pegar(0.6, '🚨 *O motor engasgou!* A viatura te alcançou.\n🔧 Veículo -20% de vida.', 'assalto');
   }
 
   if (e.ev === 'abordagem') {
     if (op === 1) {
       if (Math.random() < pr / 120) return pegar(0.6, `🪪 *Você se identificou.*\n👮 ${pol.nome}: "Ah, é você mesmo."`);
-      salvarShizuki(sender, u);
-      return resp(`🪪 *Você se identificou.*\n👮 ${pol.nome} confundiu você com outra pessoa e pediu desculpas. Sorte.`);
+      const g = dar(u, pct(u, 0.01, 200, 3000));
+      return fim(`🪪 *Você se identificou.*\n👮 ${pol.nome} confundiu você com outra pessoa e pagou *${R(g)}* de indenização. Sorte!`);
     }
     if (op === 2) return subornar();
     if (Math.random() < 0.45) {
-      subirProcurado(u, 8); salvarShizuki(sender, u);
-      return resp('🏃💨 *Você correu!* Pulou muro, cerca e um cachorro.\n🔎 Procurado +8.');
+      subirProcurado(u, 8);
+      return fim('🏃💨 *Você correu!* Pulou muro, cerca e um cachorro.\n🔎 Procurado +8.');
     }
     return pegar(0.8, '🏃 *Tropeçou numa lixeira!* O policial te alcançou.');
   }
 
-  const amt = Math.max(100, Math.floor((u.reais || 0) * 0.1));
-  if (op === 1) {
-    if (Math.random() < 0.45) {
-      const ganho = Math.max(100, Math.floor((u.reais || 0) * 0.05));
-      u.reais = (u.reais || 0) + ganho; salvarShizuki(sender, u);
-      return resp(`🥊 *Você reagiu e deu certo!*\n${e.ladrao} fugiu sem a sandália e deixou *${R(ganho)}* pra trás.`);
+  if (e.ev === 'assalto_pm') {
+    if (op === 1) {
+      if (Math.random() < 0.55 + bonus) {
+        const g = dar(u, pct(u, 0.08, 1000, 40000)); baixarProcurado(u, 8);
+        return fim(`🚔 *Bandido capturado!*\nVocê derrubou *${e.bandido}* com um carrinho de supermercado.\n💰 Recompensa: *${R(g)}* | 🔎 Procurado -8${premioAjuda(u)}`);
+      }
+      const pago = tirar(u, pct(u, 0.02, 100, 5000));
+      return fim(`🥴 *Você caiu na perseguição.*\n${e.bandido} escapou e você pagou *${R(pago)}* de pronto-socorro.`);
     }
-    const pago = tirar(u, amt * 2); salvarShizuki(sender, u);
-    return resp(`🥊 *Você reagiu... e apanhou.*\n${e.ladrao} levou *${R(pago)}* e ainda riu.`);
+    if (op === 2) {
+      const g = dar(u, pct(u, 0.02, 500, 8000)); baixarProcurado(u, 3);
+      return fim(`📞 *Denúncia certeira!*\nA viatura chegou e prendeu *${e.bandido}*.\n💰 Recompensa: *${R(g)}* | 🔎 Procurado -3${premioAjuda(u)}`);
+    }
+    if (Math.random() < 0.5) {
+      const g = dar(u, pct(u, 0.12, 1500, 50000)); subirProcurado(u, 20);
+      return fim(`😈 *Você entrou no assalto!*\nA divisão rendeu *${R(g)}*, mas as câmeras viram tudo.\n🔎 Procurado +20`);
+    }
+    return pegar(0.6, `🚨 *A viatura chegou na hora errada!*\n👮 ${pol.nome} te algemou junto com ${e.bandido}.`, 'assalto');
+  }
+
+  if (e.ev === 'sequestro') {
+    if (op === 1) {
+      if (Math.random() < 0.3 + (v ? v.vida : 0) / 250) {
+        const g = dar(u, pct(u, 0.04, 800, 20000)); desgaste(20); baixarProcurado(u, 5);
+        return fim(`🏎️💥 *Furou a barreira!* ${e.bandidos} ficaram para trás.\n👮 A polícia elogiou e pagou *${R(g)}*.\n🔧 Veículo -20% | 🔎 Procurado -5`);
+      }
+      const pago = tirar(u, pct(u, 0.15, 500, 30000)); desgaste(25);
+      return fim(`💥 *Bateu na barreira!* Eles levaram *${R(pago)}* de resgate.\n🔧 Veículo -25% de vida.`);
+    }
+    if (op === 2) {
+      const pago = tirar(u, pct(u, 0.08, 300, 15000));
+      return fim(`💸 *Resgate pago.* ${e.bandidos} sumiram com *${R(pago)}*.\n😮‍💨 Pelo menos saiu inteiro.`);
+    }
+    if (Math.random() < 0.6 + bonus) {
+      const g = dar(u, pct(u, 0.1, 1500, 40000));
+      return fim(`📞 *Ligou escondido e deu certo!*\nA polícia prendeu ${e.bandidos} em flagrante.\n💰 Recompensa: *${R(g)}*${premioAjuda(u)}`);
+    }
+    const pago = tirar(u, pct(u, 0.12, 400, 25000)); desgaste(15);
+    return fim(`📵 *Te viram ligando!* Levaram *${R(pago)}* e deram um tapa no capô.\n🔧 Veículo -15% de vida.`);
+  }
+
+  if (e.ev === 'achado') {
+    if (op === 1) {
+      const g = dar(u, pct(u, 0.03, 300, 8000)); baixarProcurado(u, 5);
+      return fim(`🤝 *Você devolveu!* ${e.dono} chorou de alegria e deu *${R(g)}* de recompensa.\n🔎 Procurado -5`);
+    }
+    if (op === 2) {
+      if (Math.random() < 0.5) {
+        const g = dar(u, pct(u, 0.04, 400, 10000));
+        return fim(`🤫 *Ninguém viu!* Tinha *${R(g)}* na carteira.`);
+      }
+      const pago = tirar(u, multa); subirProcurado(u, 8);
+      return fim(`📸 *Era isca da polícia!*\nVocê perdeu *${R(pago)}* de multa.\n🔎 Procurado +8`);
+    }
+    const g = dar(u, pct(u, 0.02, 300, 6000)); baixarProcurado(u, 10);
+    return fim(`🏛️ *Entregue na delegacia!*\n👮 ${pol.nome} agradeceu e pagou *${R(g)}*.\n🔎 Procurado -10${premioAjuda(u)}`);
+  }
+
+  const amt = pct(u, 0.1, 100, 20000);
+  if (op === 1) {
+    if (Math.random() < 0.45 + bonus) {
+      const g = dar(u, pct(u, 0.06, 500, 25000));
+      return fim(`🥊 *Você reagiu e deu certo!*\n${e.ladrao} fugiu sem a sandália e deixou *${R(g)}* pra trás.\n🏅 A polícia ainda pagou recompensa pela captura.`);
+    }
+    const pago = tirar(u, amt * 2);
+    return fim(`🥊 *Você reagiu... e apanhou.*\n${e.ladrao} levou *${R(pago)}* e ainda riu.`);
   }
   if (op === 2) {
-    const pago = tirar(u, Math.floor(amt * 0.5)); salvarShizuki(sender, u);
-    return resp(`🙌 *Você entregou.*\n${e.ladrao} agradeceu com educação e levou *${R(pago)}*.`);
+    const pago = tirar(u, Math.floor(amt * 0.5));
+    return fim(`🙌 *Você entregou.*\n${e.ladrao} agradeceu com educação e levou *${R(pago)}*.`);
   }
-  if (Math.random() < 0.5) {
-    salvarShizuki(sender, u);
-    return resp(`🏃💨 *Você correu!* ${e.ladrao} desistiu cansado, sem levar nada.`);
-  }
-  const pago = tirar(u, amt); salvarShizuki(sender, u);
-  return resp(`🏃 *Não deu pra correr.* ${e.ladrao} te alcançou e levou *${R(pago)}*.`);
+  if (Math.random() < 0.5) return fim(`🏃💨 *Você correu!* ${e.ladrao} desistiu cansado, sem levar nada.`);
+  const pago = tirar(u, amt);
+  return fim(`🏃 *Não deu pra correr.* ${e.ladrao} te alcançou e levou *${R(pago)}*.`);
 }
 
 // ═══ EVENTOS EXTRAS ═══
