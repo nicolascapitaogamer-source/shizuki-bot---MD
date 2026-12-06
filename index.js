@@ -5046,7 +5046,7 @@ if (JSON.stringify(msgAny).includes('tatus')) console.log('[AS-DBG] sender:', se
       }
 
 
-      const comandosValidos = ['trocar_dono', 'venderpoke', 'mercadopoke', 'comprarpoke', 'cancelarvenda', 'trocarpoke', 'aceitartroca', 'recusartroca', 'topmercado', 'menu', 'help', 'menugame', 'game', 'menuadm', 'adm', 
+      const comandosValidos = ['trocar_dono', 'doarpokemon', 'venderpoke', 'mercadopoke', 'comprarpoke', 'cancelarvenda', 'trocarpoke', 'aceitartroca', 'recusartroca', 'topmercado', 'menu', 'help', 'menugame', 'game', 'menuadm', 'adm', 
         'addcomandovip', 'menuvip', 'vip', 'menudono', 'dono', 'nomebot', 'rmaudio', 'removeraudio', 
         'opengp', 'closegp', 'fotomenu', 'setmenu', 'fotobemvindo', 'setwelcome', 
         'fotoboasvindas', 'audiomenu', 'setaudiomenu', 'ping', 'criador', 'owner', 
