@@ -92,7 +92,7 @@ export async function tratarOcorrencia(sock, msg, from, sender, text, stanzaId, 
   if (Date.now() > e.exp) { await resp('⌛ Essa ocorrência expirou.'); return true; }
   const u = shizukiUser(sender);
 
-  if (e.kind === 'rua') { await resolverRua(e, t, u, sender, resp, salvarShizuki); return true; }
+  if (e.kind === 'rua') { try { await resolverRua(e, t, u, sender, resp, salvarShizuki); } catch (err) { console.log('[rua-resp]', err.stack); await resp('⚠️ Deu ruim nesse evento.'); } return true; }
   if (e.kind === 'fuga') {
     if (!presoMin(u)) { await resp('✅ Você já está livre.'); return true; }
     if (Number(t) === e.certa) {
@@ -127,9 +127,9 @@ export async function tratarOcorrencia(sock, msg, from, sender, text, stanzaId, 
 }
 
 // ═══ EVENTOS DE RUA ═══
-const RUA_CHANCE = 1;
-const RUA_CD_USER = 0;
-const RUA_CD_GRUPO = 0;
+const RUA_CHANCE = 0.02;
+const RUA_CD_USER = 45 * 60000;
+const RUA_CD_GRUPO = 15 * 60000;
 const cdUserRua = new Map();
 const cdGrupoRua = new Map();
 const pick = a => a[Math.floor(Math.random() * a.length)];
@@ -149,7 +149,7 @@ function caixa(titulo, linhas, ops) {
 export async function sortearRua(sock, msg, from, sender, text, prefixo, { shizukiUser, salvarShizuki }) {
   try {
     const t = String(text || '').trim();
-    if (!t || t.startsWith(prefixo)) return false;
+    if (!t || t.length < 8 || t.startsWith(prefixo)) return false;
     if (msg.message?.extendedTextMessage?.contextInfo?.stanzaId) return false;
     try { if (!JSON.parse(fs.readFileSync('./shizuki_eventos.json', 'utf8'))[from]?.ativo) return false; } catch (e) { return false; }
     const k = key(sender);
