@@ -29,7 +29,6 @@ export default {
               '╭─〔 🏯 *MENU SHIZUKI* 〕━━━━⬣\n' +
               '┃\n' +
               '┃ 👤 *CIDADÃO*\n' +
-              '┃ 🌷◗ ' + prefixoAtual + 'shizukicity\n' +
               '┃ 🌷◗ ' + prefixoAtual + 'rankingshizuki\n' +
               '┃ 🌷◗ ' + prefixoAtual + 'perfil\n' +
               '┃\n' +
