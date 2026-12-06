@@ -25,7 +25,7 @@ export default {
               '┃ 🏮 *MENUS*\n' +
               '┃ 🎴◗ ' + prefixoAtual + 'menudono\n' +
               '┃ 🎴◗ ' + prefixoAtual + 'menuadm\n' +
-              '┃ 🎴◗ ' + prefixoAtual + 'menushizuki\n' +
+              '┃ 🎴◗ ' + prefixoAtual + 'menucity\n' +
               '┃ 🎴◗ ' + prefixoAtual + 'menubrincadeiras\n' +
               '┃ 🎴◗ ' + prefixoAtual + 'menupokemon\n' +
               '┃ 🎴◗ ' + prefixoAtual + 'menuvip\n' +

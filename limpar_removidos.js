@@ -9,7 +9,7 @@ const REMOVIDOS = [
   'dono/iniciareleicao', 'dono/fasedaeleicao', 'dono/encerrareleicao', 'dono/cancelareleicao',
   'dono/pularfase', 'dono/proporlei', 'dono/removerpresidente', 'dono/darmandato', 'dono/estendermandato',
   'dono/leispendentes', 'dono/rejeitarlei', 'jogos/presidente', 'jogos/presidentes',
-  'pokemon/aprovarproposta', 'pokemon/aprovarlei'
+  'pokemon/aprovarproposta', 'pokemon/aprovarlei', 'membros/menushizuki'
 ];
 
 export function limparRemovidos(base = './comandos') {

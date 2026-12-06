@@ -35,7 +35,7 @@ export async function enviarMenuPrincipal(sock, msg, from, sender, pushName, con
       '╰─ ♡ ─ ♡ ─ ♡ ─╯\n' +
       `   ♡ ${p}menudono\n` +
       `   ♡ ${p}menuadm\n` +
-      `   ♡ ${p}menushizuki\n` +
+      `   ♡ ${p}menucity\n` +
       `   ♡ ${p}menubrincadeiras\n` +
       `   ♡ ${p}menupokemon\n` +
       `   ♡ ${p}menuvip\n` +
