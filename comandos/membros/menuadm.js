@@ -20,7 +20,6 @@ export default {
               '┃ 🎴◗ ' + prefixoAtual + 'rmadv @pessoa\n' +
               '┃ 🎴◗ ' + prefixoAtual + 'limparadv @pessoa\n' +
               '┃ 🎴◗ ' + prefixoAtual + 'listaadv\n' +
-              '┃ 🎴◗ ' + prefixoAtual + 'intervalo <tempo>\n' +
               '┃ 🎴◗ ' + prefixoAtual + 'historico @pessoa\n' +
               '┃ 🎴◗ ' + prefixoAtual + 'ban @pessoa\n' +
               '┃ 🎴◗ ' + prefixoAtual + 'promover @pessoa\n' +

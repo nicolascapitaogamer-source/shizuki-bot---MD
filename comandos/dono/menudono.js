@@ -32,6 +32,7 @@ export default {
               '┃ 🍃◗ ' + prefixoAtual + 'boton\n' +
               '┃ 🍃◗ ' + prefixoAtual + 'reiniciar\n' +
               '┃ 🍃◗ ' + prefixoAtual + 'uptadestart\n' +
+              '┃ 🍃◗ ' + prefixoAtual + 'intervalo <tempo>\n' +
               '┃\n' +
               '┃ 🎴 *ALUGUEL*\n' +
               '┃ 🎴◗ ' + prefixoAtual + 'modoaluguel\n' +

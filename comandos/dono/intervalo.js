@@ -11,8 +11,8 @@ export default {
             }
             const gmInt = await globalThis.__getGroupMetadata(from);
             const ehAdmInt = !!getAdminFlag(gmInt.participants, sender);
-            if (!ehAdmInt && !isDono) {
-              await sock.sendMessage(from, { text: '🚫 Apenas admins, líderes e o dono podem configurar o intervalo!' }, { quoted: msg });
+            if (!isDono) {
+              await sock.sendMessage(from, { text: '🚫 Apenas o dono pode configurar o intervalo!' }, { quoted: msg });
               return
             }
 
