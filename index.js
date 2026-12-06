@@ -8,6 +8,7 @@ globalThis.CONF = { ...__confPadrao, ...__confLida };
 globalThis.__NUM_DONO = String(CONF.numeroDono || '').replace(/[^0-9]/g, '') || 'sem-numero';
 const __NUM_DONO = globalThis.__NUM_DONO;
 import { abrirMenuPokemon, tratarMenuPokemon } from './sistemas/menu_pokemon.js';
+import { registrarMsgGrupo } from './sistemas/stats_grupo.js';
 import { processarComandoEscola } from './escola_pokemon/escola_comandos.js';
 import { processarRespostaProva } from './escola_pokemon/escola_prova.js';
 import { processarRespostaMissao, processarAcaoPorMarcacao } from './escola_pokemon/escola_combate.js';
@@ -4488,7 +4489,7 @@ try { await sock.groupParticipantsUpdate(fromAntibot, [senderAntibot], "remove")
       }
 
       if (!text.startsWith(PREFIXO)) {
-        computarEstatisticas(sender, false, isSticker);
+        computarEstatisticas(sender, false, isSticker); if (isGroup) registrarMsgGrupo(from, sender);
       }
 
       
@@ -4991,7 +4992,7 @@ if (JSON.stringify(msgAny).includes('tatus')) console.log('[AS-DBG] sender:', se
       }
       let config = carregarConfig();
 
-      computarEstatisticas(sender, true, false);
+      computarEstatisticas(sender, true, false); if (isGroup) registrarMsgGrupo(from, sender);
       atualizarStreak(sender);
 
       const donoLimpo = String(config.numeroDono).replace(/[^0-9]/g, '');
