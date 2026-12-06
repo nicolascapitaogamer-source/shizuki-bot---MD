@@ -127,9 +127,9 @@ export async function tratarOcorrencia(sock, msg, from, sender, text, stanzaId, 
 }
 
 // ═══ EVENTOS DE RUA ═══
-const RUA_CHANCE = 0.02;
-const RUA_CD_USER = 45 * 60000;
-const RUA_CD_GRUPO = 15 * 60000;
+const RUA_CHANCE = 0.35;
+const RUA_CD_USER = 4 * 60000;
+const RUA_CD_GRUPO = 2 * 60000;
 const cdUserRua = new Map();
 const cdGrupoRua = new Map();
 const pick = a => a[Math.floor(Math.random() * a.length)];
@@ -149,7 +149,7 @@ function caixa(titulo, linhas, ops) {
 export async function sortearRua(sock, msg, from, sender, text, prefixo, { shizukiUser, salvarShizuki }) {
   try {
     const t = String(text || '').trim();
-    if (!t || t.length < 8 || t.startsWith(prefixo)) return false;
+    if (!t || t.length < 3 || t.startsWith(prefixo)) return false;
     if (msg.message?.extendedTextMessage?.contextInfo?.stanzaId) return false;
     try { if (!JSON.parse(fs.readFileSync('./shizuki_eventos.json', 'utf8'))[from]?.ativo) return false; } catch (e) { return false; }
     const k = key(sender);
