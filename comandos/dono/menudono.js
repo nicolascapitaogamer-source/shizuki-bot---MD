@@ -46,30 +46,6 @@ export default {
               '┃ 🔮◗ ' + prefixoAtual + 'rmvip @pessoa\n' +
               '┃ 🔮◗ ' + prefixoAtual + 'listarvip\n' +
               '┃\n' +
-              '┃ 🏛️ *PRESIDÊNCIA*\n' +
-              '┃ 🏮◗ ' + prefixoAtual + 'propostas\n' +
-              '┃ 🏮◗ ' + prefixoAtual + 'aprovarproposta <id>\n' +
-              '┃ 🏮◗ ' + prefixoAtual + 'rejeitarproposta <id>\n' +
-              '┃ 🏮◗ ' + prefixoAtual + 'verproposta <id>\n' +
-              '┃\n' +
-              '┃ 🗳️ *ELEIÇÕES*\n' +
-              '┃ 🎐◗ ' + prefixoAtual + 'iniciareleicao\n' +
-              '┃ 🎐◗ ' + prefixoAtual + 'encerrareleicao\n' +
-              '┃ 🎐◗ ' + prefixoAtual + 'cancelareleicao\n' +
-              '┃ 🎐◗ ' + prefixoAtual + 'fasedaeleicao\n' +
-              '┃ 🎐◗ ' + prefixoAtual + 'pularfase\n' +
-              '┃\n' +
-              '┃ 🎎 *MANDATOS*\n' +
-              '┃ 🪷◗ ' + prefixoAtual + 'removerpresidente @pessoa\n' +
-              '┃ 🪷◗ ' + prefixoAtual + 'darmandato @pessoa\n' +
-              '┃ 🪷◗ ' + prefixoAtual + 'estendermandato <dias>\n' +
-              '┃ 🪷◗ ' + prefixoAtual + 'presidentes\n' +
-              '┃\n' +
-              '┃ 📜 *LEIS*\n' +
-              '┃ 📜◗ ' + prefixoAtual + 'leispendentes\n' +
-              '┃ 📜◗ ' + prefixoAtual + 'aprovarlei <id>\n' +
-              '┃ 📜◗ ' + prefixoAtual + 'rejeitarlei <id>\n' +
-              '┃\n' +
               '╰━━━━━━━━━━━━━━━━━━⬣\n' +
               '╰─────────────────────╯';
 

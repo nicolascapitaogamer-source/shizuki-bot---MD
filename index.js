@@ -3990,7 +3990,7 @@ globalThis.__bannerOk || (globalThis.__bannerOk = true, ui.banner({ dono: __NUM_
   globalThis.__sockAtual = sock;
 
   // ═══ TIMER: FIM DE MANDATO + AVALIAÇÃO ═══
-  if (!globalThis.__timerPresidente) {
+  if (false && !globalThis.__timerPresidente) {
     globalThis.__timerPresidente = setInterval(async () => {
       try {
         const s = globalThis.__sockAtual;
