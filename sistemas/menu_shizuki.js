@@ -19,8 +19,8 @@ function secoes(p) {
       `┃ 👤 *!perfil* - Seu perfil`,
       `┃ 🌆 *!shizukicity* - Resumo da cidade`,
       `┃ 🏡 *!casas* - Ver casas à venda`,
-      `┃ 🏡 *!comprarcasa <id>*`,
-      `┃ 🔑 *!alugarcasa <id>*`,
+      `┃ 🏡 *!comprarcasa*`,
+      `┃ 🔑 *!alugarcasa*`,
       `┃ 🏠 *!minhacasa*`,
       `┃ 😴 *!dormir* - Recupera energia (10 min)`,
       `┃ 🎉 *!balada* | *!aniversario DD/MM*`,
@@ -45,7 +45,7 @@ function secoes(p) {
       `┃ 🏖️ *!ferias*`,
       `┃ 🚪 *!demitir*`,
       `┃ 🧓 *!aposentar*`,
-      `┃ 🏢 *!empresa <nome>*`,
+      `┃ 🏢 *!empresa*`,
       `┃`,
       `┃ 🚧 *Em breve:* mais cargos e níveis`
     ].map(l => l.replace(/!/g, p))),
@@ -54,15 +54,15 @@ function secoes(p) {
       `┃ 💸 *!transferir*`,
       `┃ 🤝 *!emprestar*`,
       `┃ 📈 *!investir* | *!resgatar*`,
-      `┃ 🛒 *!comprarloja* | *!vender <item>*`,
-      `┃ 🚘 *!meusveiculos* | *!arrumar <veiculo>*`,
+      `┃ 🛒 *!comprarloja* | *!vender*`,
+      `┃ 🚘 *!meusveiculos* | *!arrumar*`,
       `┃`,
       `┃ 🚧 *Em breve:* mais carros e viagens de luxo`
     ].map(l => l.replace(/!/g, p))),
     '5': secao('🌾 𝐅𝐀𝐙𝐄𝐍𝐃𝐀 & 𝐏𝐄𝐒𝐂𝐀', [
       `┃ 🎣 *!pescar*`,
       `┃ ⛏️ *!minerar*`,
-      `┃ 🏁 *!corrida <1-5>*`,
+      `┃ 🏁 *!corrida*`,
       `┃`,
       `┃ 🚧 *Em breve:* fazenda e animais`
     ].map(l => l.replace(/!/g, p))),
@@ -71,7 +71,7 @@ function secoes(p) {
       `┃ 💍 *!casar* | *!divorciar*`,
       `┃ 👨‍👩‍👧 *!criarfamilia*`,
       `┃ 🍼 *!adotar* | *!meusfilhos*`,
-      `┃ ✏️ *!mudarnome <nome>*`,
+      `┃ ✏️ *!mudarnome*`,
       `┃ 💰 *!pensao* | 👫 *!minhadupla*`,
       `┃ 🌳 *!arvoregeneologica*`,
       `┃`,
@@ -79,7 +79,7 @@ function secoes(p) {
     ].map(l => l.replace(/!/g, p))),
     '7': secao('🎰 𝐂𝐀𝐒𝐒𝐈𝐍𝐎 & 𝐉𝐎𝐆𝐎𝐒', [
       `┃ 🎲 *!loteria*`,
-      `┃ 🏁 *!corrida <1-5>*`
+      `┃ 🏁 *!corrida*`
     ].map(l => l.replace(/!/g, p))),
     '8': secao('🏆 𝐑𝐀𝐍𝐊𝐈𝐍𝐆𝐒', [
       `┃ 🥇 *!rankingshizuki* - Os mais ricos`
