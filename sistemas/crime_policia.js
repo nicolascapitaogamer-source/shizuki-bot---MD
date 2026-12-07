@@ -27,6 +27,9 @@ export function barraProcurado(u) {
   const cores = ['🟩', '🟩', '🟩', '🟨', '🟨', '🟧', '🟧', '🟥', '🟥', '🟥'];
   return cores.map((c, i) => (i < n ? c : '⬛')).join('');
 }
+export function caixaProcurado(u) {
+  return '╭━━━〔 🕵️ 𝐏𝐑𝐎𝐂𝐔𝐑𝐀𝐃𝐎 〕━━━╮\n┃\n' + blocoProcurado(u) + '\n┃\n┃ 🤫 Ninguém te viu... por enquanto.\n╰━━━━━━━━━━━━━━━━━━━━━━━━╯';
+}
 export function blocoProcurado(u) {
   const p = procuradoAtual(u);
   const [ic, nome] = nivelProcurado(p);

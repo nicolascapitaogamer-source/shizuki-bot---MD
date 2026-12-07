@@ -1,4 +1,4 @@
-import { crimeFinal, presoMin } from '../../sistemas/crime_policia.js';
+import { crimeFinal, presoMin, caixaProcurado } from '../../sistemas/crime_policia.js';
 
 export default {
   nomes: ["roubar"],
@@ -28,6 +28,7 @@ export default {
       salvarShizuki(sender, u);
       await resp(`╭━━━〔 💰 𝐑𝐎𝐔𝐁𝐎! 〕━━━╮\n┃\n┃ 🕶️ Você roubou *${formatarReais(ganho)}*\n┃    de @${alvo.split('@')[0]}!\n┃\n╰━━━━━━━━━━━━━━━━━╯`, [alvo]);
     }
-    await crimeFinal({ sock, from, msg, sender, u, salvarShizuki, tipo: 'roubo', sucesso, ganho });
+    const pegou = await crimeFinal({ sock, from, msg, sender, u, salvarShizuki, tipo: 'roubo', sucesso, ganho });
+    if (!pegou) await resp(caixaProcurado(u));
   }
 };
