@@ -25,13 +25,14 @@ export default {
     u.ultimoAssaltar = Date.now();
     const sucesso = Math.random() < 0.5;
     let ganho = 0;
+    let enviarOk = null;
     if (sucesso) {
       ganho = local.min + Math.floor(Math.random() * (local.max - local.min));
       u.reais = (u.reais || 0) + ganho;
       salvarShizuki(sender, u);
-      await resp(`╭━━━〔 🏦 𝐀𝐒𝐒𝐀𝐋𝐓𝐎! 〕━━━╮\n┃\n┃ 🔫 Você assaltou:\n┃ ${local.nome}\n┃\n┃ 💰 Levou: *${formatarReais(ganho)}*\n┃\n╰━━━━━━━━━━━━━━━━━━╯`);
+      enviarOk = () => resp(`╭━━━〔 🏦 𝐀𝐒𝐒𝐀𝐋𝐓𝐎! 〕━━━╮\n┃\n┃ 🔫 Você assaltou:\n┃ ${local.nome}\n┃\n┃ 💰 Levou: *${formatarReais(ganho)}*\n┃\n╰━━━━━━━━━━━━━━━━━━╯`);
     }
-    const pegou = await crimeFinal({ sock, from, msg, sender, u, salvarShizuki, tipo: 'assalto', sucesso, ganho });
-    if (!pegou) { if (sucesso) await abrirDinamica(sock, from, msg, sender, u, 'assalto', ganho, { local: local.nome }); else await resp(caixaProcurado(u)); }
+    const pegou = await crimeFinal({ sock, from, msg, sender, u, salvarShizuki, tipo: 'assalto', sucesso, ganho, antes: enviarOk });
+    if (!pegou) { if (sucesso) await abrirDinamica(sock, from, msg, sender, u, 'assalto', ganho, { local: local.nome, resumo: '🔫 Local: ' + local.nome }); else await resp(caixaProcurado(u)); }
   }
 };

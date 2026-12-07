@@ -24,14 +24,15 @@ export default {
     u.ultimoRoubar = Date.now();
     const sucesso = Math.random() < 0.5;
     let ganho = 0;
+    let enviarOk = null;
     if (sucesso) {
       ganho = Math.max(50, Math.min(Math.floor(uAlvo.reais * 0.1), 500));
       u.reais = (u.reais || 0) + ganho; uAlvo.reais -= ganho;
       salvarShizuki(alvo, uAlvo);
       salvarShizuki(sender, u);
-      await resp(`╭━━━〔 💰 𝐑𝐎𝐔𝐁𝐎! 〕━━━╮\n┃\n┃ 🕶️ Você roubou *${formatarReais(ganho)}*\n┃    de @${alvo.split('@')[0]}!\n┃\n╰━━━━━━━━━━━━━━━━━╯`, [alvo]);
+      enviarOk = () => resp(`╭━━━〔 💰 𝐑𝐎𝐔𝐁𝐎! 〕━━━╮\n┃\n┃ 🕶️ Você roubou *${formatarReais(ganho)}*\n┃    de @${alvo.split('@')[0]}!\n┃\n╰━━━━━━━━━━━━━━━━━╯`, [alvo]);
     }
-    const pegou = await crimeFinal({ sock, from, msg, sender, u, salvarShizuki, tipo: 'roubo', sucesso, ganho });
-    if (!pegou) { if (sucesso) await abrirDinamica(sock, from, msg, sender, u, 'roubo', ganho, { alvo }); else await resp(caixaProcurado(u)); }
+    const pegou = await crimeFinal({ sock, from, msg, sender, u, salvarShizuki, tipo: 'roubo', sucesso, ganho, antes: enviarOk });
+    if (!pegou) { if (sucesso) await abrirDinamica(sock, from, msg, sender, u, 'roubo', ganho, { alvo, resumo: '🕶️ Você roubou @' + alvo.split('@')[0] }); else await resp(caixaProcurado(u)); }
   }
 };

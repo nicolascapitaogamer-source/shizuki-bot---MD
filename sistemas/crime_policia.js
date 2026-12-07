@@ -60,7 +60,7 @@ function prender(u, tipo, fator) {
   return min;
 }
 
-export async function crimeFinal({ sock, from, msg, sender, u, salvarShizuki, tipo, sucesso, ganho = 0 }) {
+export async function crimeFinal({ sock, from, msg, sender, u, salvarShizuki, tipo, sucesso, ganho = 0, antes = null }) {
   subirProcurado(u, SOBE[tipo]);
   if (!sucesso) perderVida(u, 5 + Math.floor(Math.random() * 8));
   const chance = sucesso ? Math.min(90, 25 + procuradoAtual(u) * 0.4) : 100;
@@ -84,6 +84,7 @@ ${blocoProcurado(u)}
 ┃
 ┃ ⏳ _Você tem 5 minutos._
 ╰━━━━━━━━━━━━━━━━━━━━━━━━╯`;
+  if (antes) await antes();
   const env = await sock.sendMessage(from, { text: txt, mentions: [sender] }, { quoted: msg });
   estado.set(key(sender), { kind: 'policia', msgId: env.key.id, tipo, pol, ganho, exp: Date.now() + 300000 });
   return true;

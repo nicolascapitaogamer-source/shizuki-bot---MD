@@ -23,14 +23,15 @@ export default {
     u.ultimoSequestrar = Date.now();
     const sucesso = Math.random() < 0.5;
     let ganho = 0;
+    let enviarOk = null;
     if (sucesso) {
       ganho = Math.max(100, Math.min(Math.floor((uAlvo.reais || 0) * 0.3), 5000));
       u.reais = (u.reais || 0) + ganho; uAlvo.reais = Math.max(0, (uAlvo.reais || 0) - ganho);
       salvarShizuki(alvo, uAlvo);
       salvarShizuki(sender, u);
-      await resp(`╭━━━〔 😈 𝐒𝐄𝐐𝐔𝐄𝐒𝐓𝐑𝐎! 〕━━━╮\n┃\n┃ 🚗 Você sequestrou @${alvo.split('@')[0]}!\n┃ 💰 Resgate: *${formatarReais(ganho)}*\n┃\n╰━━━━━━━━━━━━━━━━━━╯`, [alvo]);
+      enviarOk = () => resp(`╭━━━〔 😈 𝐒𝐄𝐐𝐔𝐄𝐒𝐓𝐑𝐎! 〕━━━╮\n┃\n┃ 🚗 Você sequestrou @${alvo.split('@')[0]}!\n┃ 💰 Resgate: *${formatarReais(ganho)}*\n┃\n╰━━━━━━━━━━━━━━━━━━╯`, [alvo]);
     }
-    const pegou = await crimeFinal({ sock, from, msg, sender, u, salvarShizuki, tipo: 'sequestro', sucesso, ganho });
-    if (!pegou) { if (sucesso) await abrirDinamica(sock, from, msg, sender, u, 'sequestro', ganho, { alvo }); else await resp(caixaProcurado(u)); }
+    const pegou = await crimeFinal({ sock, from, msg, sender, u, salvarShizuki, tipo: 'sequestro', sucesso, ganho, antes: enviarOk });
+    if (!pegou) { if (sucesso) await abrirDinamica(sock, from, msg, sender, u, 'sequestro', ganho, { alvo, resumo: '🚗 Você sequestrou @' + alvo.split('@')[0] }); else await resp(caixaProcurado(u)); }
   }
 };

@@ -45,10 +45,10 @@ export async function abrirDinamica(sock, from, msg, sender, u, tipo, ganho, ext
   const d = DIN[tipo];
   if (!d) return;
   const ops = d.ops.map((o, i) => '┃ ' + NUM[i] + ' ' + o[0] + ' *' + o[1] + '*\n┃     ' + o[2]).join('\n');
-  const txt = '╭━━━〔 ' + d.titulo + ' 〕━━━╮\n┃\n┃ ' + d.cena + '\n┃ 💰 Em jogo: *' + R(ganho) + '*\n┃\n' +
+  const txt = '╭━━━〔 ' + d.titulo + ' 〕━━━╮\n┃\n┃ ' + d.cena + (extra.resumo ? '\n┃ ' + extra.resumo : '') + '\n┃ 💰 Em jogo: *' + R(ganho) + '*\n┃\n' +
     blocoProcurado(u) + '\n┃\n┃ Marque esta mensagem e\n┃ responda só o número:\n┃\n' + ops +
     '\n┃\n┃ ⏳ _Você tem 5 minutos._\n' + FIM;
-  const env = await sock.sendMessage(from, { text: txt, mentions: [sender] }, { quoted: msg });
+  const env = await sock.sendMessage(from, { text: txt, mentions: [sender].concat(extra.alvo ? [extra.alvo] : []) }, { quoted: msg });
   estado.set(key(sender), { msgId: env.key.id, tipo, ganho, alvo: extra.alvo || null, exp: Date.now() + 300000 });
 }
 
