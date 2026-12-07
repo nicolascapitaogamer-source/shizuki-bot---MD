@@ -202,9 +202,9 @@ async function resolverFuga(e, t, u, sender, resp, salvarShizuki) {
   u.preso.ate += min * 60000;
   u.preso.fianca += 300 + 300 * e.etapa;
   perderVida(u, vd);
-  u.fugaCd = Date.now() + 10 * 60000;
+  u.fugaCd = Date.now() + 3 * 60000;
   salvarShizuki(sender, u);
-  await resp('╭━━━〔 🚨 𝐅𝐔𝐆𝐀 𝐅𝐀𝐋𝐇𝐎𝐔 〕━━━╮\n┃\n┃ ❌ ' + op[4] + '\n┃\n┃ ⛓️ *+' + min + ' min* de pena (faltam *' + presoMin(u) + ' min*)\n┃ 💵 Fiança subiu pra *' + R(u.preso.fianca) + '*\n┃ ❤️ *-' + vd + ' de vida*\n┃ ⏳ Nova tentativa em *10 min*\n╰━━━━━━━━━━━━━━━━━━━━━━━━╯');
+  await resp('╭━━━〔 🚨 𝐅𝐔𝐆𝐀 𝐅𝐀𝐋𝐇𝐎𝐔 〕━━━╮\n┃\n┃ ❌ ' + op[4] + '\n┃\n┃ ⛓️ *+' + min + ' min* de pena (faltam *' + presoMin(u) + ' min*)\n┃ 💵 Fiança subiu pra *' + R(u.preso.fianca) + '*\n┃ ❤️ *-' + vd + ' de vida*\n┃ ⏳ Nova tentativa em *3 min*\n╰━━━━━━━━━━━━━━━━━━━━━━━━╯');
   return true;
 }
 
