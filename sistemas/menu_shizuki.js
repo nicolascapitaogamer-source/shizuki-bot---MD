@@ -34,7 +34,7 @@ function secoes(p) {
       `┃ ⛓️ *Prisão:*`,
       `┃ *!fianca* | *!fugir* | *!pagarfianca*`,
       `┃`,
-      `┃ 🚧 *Em breve:* encostamento e baliza`
+      `┃ 🚧 *Eventos de rua:* blitz, assaltos e ajuda à polícia`
     ].map(l => l.replace(/!/g, p))),
     '3': secao('💼 𝐄𝐌𝐏𝐑𝐄𝐆𝐎𝐒 & 𝐂𝐀𝐑𝐑𝐄𝐈𝐑𝐀', [
       `┃ 📋 *!empregos* - Lista de vagas`,
