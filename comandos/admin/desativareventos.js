@@ -12,7 +12,7 @@ export default {
             const db = carregarJSON('./shizuki_eventos.json');
             if (db[from]) db[from].ativo = false;
             salvarJSON('./shizuki_eventos.json', db);
-            await sock.sendMessage(from, { text: '❌ *EVENTOS DESATIVADOS!*\n\nSem festas por aqui... 😴' }, { quoted: msg });
+            await sock.sendMessage(from, { text: '╭━━━〔 🔕 𝐄𝐕𝐄𝐍𝐓𝐎𝐒 𝐃𝐄𝐒𝐋𝐈𝐆𝐀𝐃𝐎𝐒 🔕 〕━━━╮\n┃\n┃ 😴 A rua ficou tranquila.\n┃ Sem blitz, ladrões ou golpes.\n┃\n┃ 🔔 Ligar de novo: *!ativareventos*\n╰━━━━━━━━━━━━━━━━━━━━━━━━╯' }, { quoted: msg });
           }
           return
     }
