@@ -60,19 +60,19 @@ function prender(u, tipo, fator) {
   return min;
 }
 
-export async function crimeFinal({ sock, from, msg, sender, u, salvarShizuki, tipo, sucesso, ganho = 0, antes = null }) {
+export async function crimeFinal({ sock, from, msg, sender, u, salvarShizuki, tipo, sucesso, ganho = 0, antes = null, resumo = null, mencoes = [] }) {
   subirProcurado(u, SOBE[tipo]);
   if (!sucesso) perderVida(u, 5 + Math.floor(Math.random() * 8));
   const chance = sucesso ? Math.min(90, 25 + procuradoAtual(u) * 0.4) : 100;
   if (Math.random() * 100 >= chance) { salvarShizuki(sender, u); return false; }
   const pol = sortearPolicial();
   const pena = calcPena(u, tipo, 0.6);
-  const suborno = Math.max(100, Math.floor((u.reais || 0) * 0.3));
+  const suborno = Math.min(5000, Math.max(100, Math.floor((u.reais || 0) * 0.3)));
   salvarShizuki(sender, u);
   const txt = `╭━━━〔 🚨 𝐏𝐎𝐋𝐈́𝐂𝐈𝐀! 🚨 〕━━━╮
 ┃
 ┃ 👮 *${pol.nome}* te pegou!
-┃ 📋 Crime: *${NOME[tipo]}*
+┃ 📋 Crime: *${NOME[tipo]}*${resumo ? '\n┃ ' + resumo : ''}
 ┃ 🎖️ Profissionalismo: *${PROF[pol.prof]}*
 ${blocoProcurado(u)}
 ┃
@@ -85,7 +85,7 @@ ${blocoProcurado(u)}
 ┃ ⏳ _Você tem 5 minutos._
 ╰━━━━━━━━━━━━━━━━━━━━━━━━╯`;
   if (antes) await antes();
-  const env = await sock.sendMessage(from, { text: txt, mentions: [sender] }, { quoted: msg });
+  const env = await sock.sendMessage(from, { text: txt, mentions: [sender].concat(mencoes) }, { quoted: msg });
   estado.set(key(sender), { kind: 'policia', msgId: env.key.id, tipo, pol, ganho, exp: Date.now() + 300000 });
   return true;
 }
@@ -137,6 +137,16 @@ function caixaFuga(u, etapa, cen, antes) {
   return '╭━━━〔 🏃 𝐅𝐔𝐆𝐀 〕━━━╮\n┃\n┃ ⛓️ Faltam *' + presoMin(u) + ' min* de pena\n┃ 🧭 Etapa *' + etapa + '/3* • ' + FUGA_NOMES[etapa - 1] + '\n┃ ' + prog + '\n┃\n' +
     (antes ? '┃ ' + antes + '\n┃\n' : '') + '┃ ' + cen.cena + '\n┃\n┃ Marque esta mensagem e\n┃ responda só o número:\n┃\n' + ops +
     '\n┃\n┃ ⚠️ Errar = mais pena e perde vida\n┃ ⏳ _Você tem 5 minutos._\n╰━━━━━━━━━━━━━━━━━━━━━━━━╯';
+}
+
+function caixaOcorr(titulo, linhas, u) {
+  const preso = presoMin(u);
+  const topo = ['╭━━━〔 ' + titulo + ' 〕━━━╮', '┃'].concat(linhas.map(l => '┃ ' + l));
+  if (preso) topo.push('┃', '┃ ⏳ Pena: *' + preso + ' min*', '┃ 💵 Fiança: *' + R(u.preso.fianca) + '*');
+  topo.push('┃', blocoProcurado(u));
+  if (preso) topo.push('┃', blocoVida(u), '┃', '┃ 💡 *!cadeia* • *!fugir* • *!fianca*', '┃ 🤝 *!pagarfianca @você*');
+  topo.push('╰━━━━━━━━━━━━━━━━━━━━━━━━╯');
+  return topo.join('\n');
 }
 
 export function caixaPreso(u) {
@@ -226,23 +236,23 @@ export async function tratarOcorrencia(sock, msg, from, sender, text, stanzaId, 
   }
 
   if (t === '1') {
-    const custo = Math.max(100, Math.floor((u.reais || 0) * 0.3));
+    const custo = Math.min(5000, Math.max(100, Math.floor((u.reais || 0) * 0.3)));
     const chance = e.pol.prof === 'baixo' ? 0.85 : e.pol.prof === 'medio' ? 0.35 : 0;
     if ((u.reais || 0) >= custo && Math.random() < chance) {
       u.reais -= custo; salvarShizuki(sender, u);
-      await resp(`💵 *Suborno aceito!*\n👮 ${e.pol.nome} fingiu que não viu nada.\n💸 Você pagou *${R(custo)}*.`);
+      await resp(caixaOcorr('💵 𝐒𝐔𝐁𝐎𝐑𝐍𝐎', ['✅ *Suborno aceito!*', '👮 ' + e.pol.nome + ' fingiu que não viu nada.', '💸 Você pagou *' + R(custo) + '*'], u));
       return true;
     }
     u.reais = Math.max(0, (u.reais || 0) - e.ganho);
     const min = prender(u, e.tipo, 1);
     salvarShizuki(sender, u);
-    await resp(`🚔 *Suborno recusado!*\n👮 ${e.pol.nome} te algemou.\n⛓️ Pena: *${min} min* | 💰 Fiança: *${R(u.preso.fianca)}*\n💼 Dinheiro do crime confiscado.\n\n💡 !fianca | !fugir`);
+    await resp(caixaOcorr('🚔 𝐒𝐔𝐁𝐎𝐑𝐍𝐎 𝐑𝐄𝐂𝐔𝐒𝐀𝐃𝐎', ['❌ ' + e.pol.nome + ' te algemou.', '⛓️ Pena de *' + min + ' min*', '💼 Dinheiro do crime confiscado'], u));
     return true;
   }
   u.reais = Math.max(0, (u.reais || 0) - e.ganho);
   const min = prender(u, e.tipo, 0.6);
   salvarShizuki(sender, u);
-  await resp(`🙋 *Você se rendeu.*\n⛓️ Pena reduzida: *${min} min* | 💰 Fiança: *${R(u.preso.fianca)}*\n💼 Dinheiro do crime confiscado.\n\n💡 !fianca | !fugir`);
+  await resp(caixaOcorr('🙋 𝐑𝐄𝐍𝐃𝐈𝐂̧𝐀̃𝐎', ['✅ *Você se rendeu.*', '📉 Pena reduzida: *' + min + ' min*', '💼 Dinheiro do crime confiscado'], u));
   return true;
 }
 

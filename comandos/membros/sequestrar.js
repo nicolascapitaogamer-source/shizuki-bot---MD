@@ -31,7 +31,7 @@ export default {
       salvarShizuki(sender, u);
       enviarOk = () => resp(`╭━━━〔 😈 𝐒𝐄𝐐𝐔𝐄𝐒𝐓𝐑𝐎! 〕━━━╮\n┃\n┃ 🚗 Você sequestrou @${alvo.split('@')[0]}!\n┃ 💰 Resgate: *${formatarReais(ganho)}*\n┃\n╰━━━━━━━━━━━━━━━━━━╯`, [alvo]);
     }
-    const pegou = await crimeFinal({ sock, from, msg, sender, u, salvarShizuki, tipo: 'sequestro', sucesso, ganho, antes: enviarOk });
+    const pegou = await crimeFinal({ sock, from, msg, sender, u, salvarShizuki, tipo: 'sequestro', sucesso, ganho, resumo: sucesso ? '🚗 Sequestrou @' + alvo.split('@')[0] + ' • resgate *' + formatarReais(ganho) + '*' : null, mencoes: [alvo] });
     if (!pegou) { if (sucesso) await abrirDinamica(sock, from, msg, sender, u, 'sequestro', ganho, { alvo, resumo: '🚗 Você sequestrou @' + alvo.split('@')[0] }); else await resp(caixaProcurado(u)); }
   }
 };

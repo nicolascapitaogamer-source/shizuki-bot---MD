@@ -32,7 +32,7 @@ export default {
       salvarShizuki(sender, u);
       enviarOk = () => resp(`╭━━━〔 🏦 𝐀𝐒𝐒𝐀𝐋𝐓𝐎! 〕━━━╮\n┃\n┃ 🔫 Você assaltou:\n┃ ${local.nome}\n┃\n┃ 💰 Levou: *${formatarReais(ganho)}*\n┃\n╰━━━━━━━━━━━━━━━━━━╯`);
     }
-    const pegou = await crimeFinal({ sock, from, msg, sender, u, salvarShizuki, tipo: 'assalto', sucesso, ganho, antes: enviarOk });
+    const pegou = await crimeFinal({ sock, from, msg, sender, u, salvarShizuki, tipo: 'assalto', sucesso, ganho, resumo: sucesso ? '🔫 Local: ' + local.nome + ' • *' + formatarReais(ganho) + '*' : null });
     if (!pegou) { if (sucesso) await abrirDinamica(sock, from, msg, sender, u, 'assalto', ganho, { local: local.nome, resumo: '🔫 Local: ' + local.nome }); else await resp(caixaProcurado(u)); }
   }
 };
