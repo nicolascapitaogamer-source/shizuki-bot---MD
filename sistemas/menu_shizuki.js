@@ -46,6 +46,12 @@ function secoes(p) {
       `┃ 🤝 *!pagarfianca* - Pagar a de alguém`,
       `┃ 🏃 *!fugir* - Tentar fugir`,
       `┃`,
+      `┃ 🏴 *Facções:*`,
+      `┃ 🎲 *!alinhar* - Teste sua sorte`,
+      `┃ 📜 *!gangues* | *!gangue*`,
+      `┃ 🗡️ *!missaogangue* | *!invadir*`,
+      `┃ 🏆 *!rankgangues* | *!sairgangue*`,
+      `┃`,
       `┃ 👮 *Polícia:* blitz, cerco e operações`,
       `┃ 🚧 *Eventos de rua:* assaltos e ajuda à polícia`
     ].map(l => l.replace(/!/g, p))),
