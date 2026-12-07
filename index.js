@@ -5818,17 +5818,26 @@ const emojiCmd = emojiDoComando(command);
               react: { text: '❌', key: msg.key } 
             });
 
-            const msgErroComando = 
-              `╭━━━〔 ⚠ 𝐂𝐎𝐌𝐀NDO 𝐈𝐍𝐕𝐀́𝐋𝐈𝐃𝐎 〕━━━╮\n`+
-              `┃\n`+
-              `┃ ✦ 𝐂𝐨𝐦𝐚𝐧𝐝𝐨: "!${command}"\n`+
-              `┃ ✦ 𝐒𝐭𝐚𝐭𝐮𝐬: 𝐍𝐚̃𝐨 𝐞𝐧𝐜𝐨𝐧𝐭𝐫𝐚𝐝𝐨\n`+
-              `┃\n`+
-              `┃ ❖ 𝐃𝐢𝐠𝐢𝐭𝐞 "!menu"\n`+
-              `┃ ❖ 𝐏𝐚𝐫𝐚 𝐯𝐞𝐫 𝐨𝐬 𝐜𝐨𝐦𝐚𝐧𝐝𝐨𝐬\n`+
-              `┃\n`+
-              `╰━━━━━━━━━━━━━━━━━━━━╯\n`+
-              `𝐒𝐡𝐢𝐳𝐮𝐤𝐢 𝐁𝐨𝐭 ✦`;
+const _pfx = getPrefixo(from);
+            const _cmd = String(command || '').toLowerCase();
+            const _lev = (a, b) => {
+              const m = [];
+              for (let i = 0; i <= a.length; i++) m[i] = [i];
+              for (let j = 1; j <= b.length; j++) m[0][j] = j;
+              for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) m[i][j] = Math.min(m[i - 1][j] + 1, m[i][j - 1] + 1, m[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+              return m[a.length][b.length];
+            };
+            let _melhor = null, _pct = 0;
+            for (const c of comandosValidos) {
+              const p = Math.round((1 - _lev(_cmd, c) / Math.max(_cmd.length, c.length)) * 100);
+              if (p > _pct) { _pct = p; _melhor = c; }
+            }
+            const _barra = Array.from({ length: 10 }, (_, i) => (i < Math.round(_pct / 10) ? '🟩' : '⬛')).join('');
+            const _L = ['╭━━━〔 🤔 𝐂𝐎𝐌𝐀𝐍𝐃𝐎 𝐍𝐀̃𝐎 𝐄𝐍𝐂𝐎𝐍𝐓𝐑𝐀𝐃𝐎 〕━━━╮', '┃', '┃ 🔎 Você digitou: *' + _pfx + _cmd + '*', '┃'];
+            if (_melhor && _pct >= 50) _L.push('┃ 💡 Será que você quis dizer...', '┃ ➜ *' + _pfx + _melhor + '*', '┃', '┃ 📊 *Coincidência*', '┃ ' + _barra, '┃ ✅ *' + _pct + '%*', '┃');
+            else _L.push('┃ 🤷 Não achei nada parecido.', '┃');
+            _L.push('┃ 📖 Digite *' + _pfx + 'menu* pra ver tudo', '┃', '╰━━━━━━━━━━━━━━━━━━━━━━━━╯', '𝐒𝐡𝐢𝐳𝐮𝐤𝐢 𝐁𝐨𝐭 ✦');
+            const msgErroComando = _L.join('\n');
 
             await sock.sendMessage(from, { text: msgErroComando }, { quoted: msg });
           }
