@@ -51,6 +51,7 @@ function secoes(p) {
       `┃ 📜 *!gangues* | *!gangue*`,
       `┃ 🗡️ *!missaogangue* | *!invadir*`,
       `┃ 🏆 *!rankgangues* | *!sairgangue*`,
+      `┃ 👥 *!recrutar* | *!doargangue*`,
       `┃`,
       `┃ 👮 *Polícia:* blitz, cerco e operações`,
       `┃ 🚧 *Eventos de rua:* assaltos e ajuda à polícia`

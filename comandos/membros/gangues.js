@@ -1,13 +1,13 @@
 import { presoMin, caixaPreso, procuradoAtual, nivelProcurado } from '../../sistemas/crime_policia.js';
 import { vidaAtual } from '../../sistemas/hospital.js';
-import { FACCOES, CARGOS, ler, gravar, est, achar, membrosDe, poder, recompensa, subirProc, checarPromocao, caixa, R } from '../../sistemas/faccoes.js';
+import { FACCOES, CARGOS, ler, gravar, est, achar, membrosDe, totalMembros, poder, ajustarExtra, recompensa, subirProc, checarPromocao, caixa, R } from '../../sistemas/faccoes.js';
 
 const tempo = m => m >= 60 ? Math.floor(m / 60) + 'h ' + (m % 60) + 'min' : m + ' min';
 const rnd = (a, b) => a + Math.random() * (b - a);
 const num = j => String(j).split('@')[0];
 
 export default {
-  nomes: ['alinhar', 'gangues', 'gangue', 'invadir', 'sairgangue', 'rankgangues', 'missaogangue'],
+  nomes: ['alinhar', 'gangues', 'gangue', 'invadir', 'sairgangue', 'rankgangues', 'missaogangue', 'recrutar', 'doargangue'],
   async executar(__x) {
     const { shizukiUser, salvarShizuki, checarCooldown, carregarJSON, FILE_SHIZUKI, isGroup, sender, msg, sock, from } = Object.assign({}, __x.utils, __x);
     if (!isGroup) return;
@@ -27,11 +27,11 @@ export default {
     // ───────── !gangues (lista) ─────────
     if (cmd === 'gangues') {
       const linhas = [];
-      for (const f of FACCOES) {
+      for (const f of [...FACCOES].sort((x, y) => poder(users, y.id) - poder(users, x.id))) {
         const e = est(db, f.id);
         linhas.push(`${f.emoji} *${f.nome}*`);
         linhas.push(`   👤 Fundador: ${f.fundador}`);
-        linhas.push(`   👥 ${membrosDe(users, f.id).length} membros | ⚔️ Poder ${poder(users, f.id)} | 💰 ${R(e.cofre)}`);
+        linhas.push(`   👥 ${totalMembros(users, f.id)} membros | ⚔️ Poder ${poder(users, f.id)} | 💰 ${R(e.cofre)}`);
         linhas.push('');
       }
       linhas.push('🎲 *!alinhar* - Teste sua sorte');
@@ -48,7 +48,7 @@ export default {
         const linhas = [
           `${f.emoji} *${f.nome}*`, `👤 Fundador: *${f.fundador}*`, `💬 _"${f.lema}"_`, '',
           `📜 ${f.historia}`, '',
-          `👥 Membros: ${membrosDe(users, f.id).length} | ⚔️ Poder: ${poder(users, f.id)}`,
+          `👥 Membros: ${totalMembros(users, f.id)} | ⚔️ Poder: ${poder(users, f.id)}`,
           `💰 Cofre: ${R(e.cofre)} | 🏆 ${e.vit}V / ${e.der}D`
         ];
         if (e.lider) linhas.push(`👑 Líder (jogador): @${num(e.lider)}`);
@@ -66,7 +66,7 @@ export default {
         `${ne} Procurado: *${procuradoAtual(u)}%* (${nn})`,
         `🎯 Recompensa: *${R(recompensa(u))}*`,
         '',
-        '🗡️ *!missaogangue* | *!invadir <facção>*'
+        '🏅 Invasões vencidas: *' + (g.inv || 0) + '* | Missões: *' + (g.miss || 0) + '*', '🗡️ *!missaogangue* | *!invadir <facção>* | *!recrutar*'
       ]));
     }
 
@@ -74,7 +74,7 @@ export default {
     if (cmd === 'alinhar') {
       const f0 = minha();
       if (f0) return resp(`🏴 Você já é da *${f0.nome}*.\nPra sair: *!sairgangue*`);
-      const cd = checarCooldown(u.ultimoAlinhar, 6 * 3600000);
+      const cd = checarCooldown(u.ultimoAlinhar, 10 * 60000);
       if (!cd.ok) return resp(`⏰ A rua ainda tá de olho em você. Tente de novo em *${tempo(cd.minutos)}*.`);
       let f = args[0] ? achar(args.join(' ')) : null;
       if (args[0] && !f) return resp('⚠️ Facção não encontrada. Veja *!gangues*.');
@@ -86,7 +86,7 @@ export default {
         return resp(caixa('❌ 𝐑𝐄𝐉𝐄𝐈𝐓𝐀𝐃𝐎', [
           `${f.emoji} *${f.fundador}* olhou pra você e riu.`, '',
           `💬 "Você não é verídico. Some daqui."`, '',
-          '🎲 Nova tentativa em *6h*.'
+          '🎲 Nova tentativa em *10 min*.'
         ]));
       }
       u.gangue = { id: f.id, cargo: 0, pts: 0, fama: 0, desde: Date.now() };
@@ -119,8 +119,8 @@ export default {
       if (Math.random() < 0.7) {
         const ganho = Math.floor(rnd(200, 800) * mult), pts = Math.floor(rnd(8, 16));
         u.reais = (u.reais || 0) + ganho; g.pts += pts; g.fama = (g.fama || 0) + 2;
-        e.cofre += Math.floor(ganho * 0.25); subirProc(u, 4);
-        txt = `✅ Você ${m}.\n┃ 💰 +${R(ganho)} | ⭐ +${pts} pts | 🌟 +2 fama`;
+        e.cofre += Math.floor(ganho * 0.25); subirProc(u, 4); g.miss = (g.miss || 0) + 1; if (g.miss % 5 === 0) ajustarExtra(e, g.id, 1);
+        txt = `✅ Você ${m}.\n┃ 💰 +${R(ganho)} | ⭐ +${pts} pts | 🌟 +2 fama` + (g.miss % 5 === 0 ? '\n┃ 👥 +1 membro recrutado pra facção' : '');
       } else {
         subirProc(u, 6);
         txt = `❌ Você tentou ${m.replace(/^(\w+)ou/, '$1ar')}, mas deu ruim.\n┃ 🔎 Procurado subiu`;
@@ -158,12 +158,12 @@ export default {
       if (atk > def) {
         const butim = Math.min(Math.max(Math.floor(ed.cofre * 0.15), Math.min(ed.cofre, 300)), 20000);
         ed.cofre -= butim; ed.protegidoAte = Date.now() + 10 * 60000; ed.der++;
-        ea.vit++; ea.cofre += Math.floor(butim * 0.2);
+        ea.vit++; ea.cofre += Math.floor(butim * 0.2); ajustarExtra(ea, f.id, 1); ajustarExtra(ed, alvo.id, -1); g.inv = (g.inv || 0) + 1;
         u.reais = (u.reais || 0) + butim; g.pts += 30; g.fama = (g.fama || 0) + 10; subirProc(u, 15);
         linhas = [`🏆 *VITÓRIA!* ${f.emoji} ${f.nome} invadiu ${alvo.emoji} ${alvo.nome}!`, '', `💰 Butim: *${R(butim)}*`, '⭐ +30 pts | 🌟 +10 fama', '🔎 Procurado +15'];
       } else {
         const perda = Math.min(Math.floor((u.reais || 0) * 0.1), 5000);
-        u.reais = Math.max(0, (u.reais || 0) - perda); ea.der++; ed.vit++;
+        u.reais = Math.max(0, (u.reais || 0) - perda); ea.der++; ed.vit++; ajustarExtra(ea, f.id, -1); ajustarExtra(ed, alvo.id, 1);
         g.pts += 5; subirProc(u, 5);
         linhas = [`💥 *DERROTA!* ${alvo.emoji} ${alvo.nome} repeliu a invasão.`, '', `💸 Você perdeu *${R(perda)}*`, '⭐ +5 pts (pela coragem)'];
       }
@@ -171,6 +171,45 @@ export default {
       if (promo) linhas.push('', `🎖️ *PROMOVIDO a ${promo.emoji} ${promo.nome}!*`);
       salvarShizuki(sender, u); gravar(db);
       return resp(caixa('⚔️ 𝐈𝐍𝐕𝐀𝐒𝐀̃𝐎', linhas));
+    }
+
+    // ───────── !recrutar ─────────
+    if (cmd === 'recrutar') {
+      const f = minha();
+      if (!f) return resp('🏴 Você precisa de uma facção. Use *!alinhar*.');
+      const bl = bloqueio(); if (bl) return resp(bl);
+      const g = u.gangue;
+      if (g.cargo < 1) return resp('🔰 Só *Soldado* ou acima pode recrutar. Faça *!missaogangue* pra subir.');
+      const cd = checarCooldown(u.ultimoRecrutar, 15 * 60000);
+      if (!cd.ok) return resp(`⏰ Aguarde *${tempo(cd.minutos)}* pra recrutar de novo.`);
+      const n = Math.max(1, Math.min(parseInt(args[0]) || 1, 10));
+      const custo = 3000 * n;
+      if ((u.reais || 0) < custo) return resp(`💸 Recrutar ${n} custa *${R(custo)}* e você tem *${R(u.reais)}*.`);
+      u.reais -= custo; u.ultimoRecrutar = Date.now();
+      const e = est(db, g.id); ajustarExtra(e, g.id, n);
+      g.pts += 4 * n; g.fama = (g.fama || 0) + n;
+      const linhas = [`${f.emoji} Você recrutou *${n}* membro(s) pra *${f.nome}*!`, '', `💸 Custo: *${R(custo)}*`, `⭐ +${4 * n} pts | 🌟 +${n} fama`, `👥 Total: *${totalMembros(users, f.id) + n}* membros`];
+      const promo = checarPromocao(u, sender, db);
+      if (promo) linhas.push('', `🎖️ *PROMOVIDO a ${promo.emoji} ${promo.nome}!*`);
+      salvarShizuki(sender, u); gravar(db);
+      return resp(caixa('👥 𝐑𝐄𝐂𝐑𝐔𝐓𝐀𝐌𝐄𝐍𝐓𝐎', linhas));
+    }
+
+    // ───────── !doargangue ─────────
+    if (cmd === 'doargangue') {
+      const f = minha();
+      if (!f) return resp('🏴 Você precisa de uma facção. Use *!alinhar*.');
+      const v = Math.floor(Number(String(args[0] || '').replace(/[^0-9]/g, '')));
+      if (!v || v < 100) return resp('⚠️ Diga o valor (mín. R$ 100).\n\nEx: !doargangue 5000');
+      if ((u.reais || 0) < v) return resp(`💸 Você só tem *${R(u.reais)}*.`);
+      u.reais -= v;
+      const g = u.gangue, e = est(db, g.id);
+      e.cofre += v; g.pts += Math.floor(v / 200); g.fama = (g.fama || 0) + Math.floor(v / 2000);
+      const linhas = [`${f.emoji} Você depositou *${R(v)}* no cofre da *${f.nome}*.`, '', `💰 Cofre: *${R(e.cofre)}*`, `⭐ +${Math.floor(v / 200)} pts | 🌟 +${Math.floor(v / 2000)} fama`];
+      const promo = checarPromocao(u, sender, db);
+      if (promo) linhas.push('', `🎖️ *PROMOVIDO a ${promo.emoji} ${promo.nome}!*`);
+      salvarShizuki(sender, u); gravar(db);
+      return resp(caixa('💰 𝐃𝐎𝐀𝐂̧𝐀̃𝐎', linhas));
     }
 
     // ───────── !sairgangue ─────────
@@ -183,7 +222,7 @@ export default {
       subirProc(u, 10);
       u.gangue = null; u.ultimoAlinhar = Date.now();
       salvarShizuki(sender, u); gravar(db);
-      return resp(caixa('🚪 𝐒𝐀𝐈́𝐃𝐀', [`${f.emoji} Você largou a *${f.nome}*.`, `💸 Multa: *${R(multa)}*`, '🔎 Procurado +10 (traidor)', '⏰ Só pode se alinhar de novo em *6h*.']));
+      return resp(caixa('🚪 𝐒𝐀𝐈́𝐃𝐀', [`${f.emoji} Você largou a *${f.nome}*.`, `💸 Multa: *${R(multa)}*`, '🔎 Procurado +10 (traidor)', '⏰ Só pode se alinhar de novo em *10 min*.']));
     }
 
     // ───────── !rankgangues ─────────
