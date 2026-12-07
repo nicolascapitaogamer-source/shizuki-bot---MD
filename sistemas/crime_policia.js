@@ -14,6 +14,24 @@ export function procuradoAtual(u) {
   return Math.max(0, Math.round(p - dt));
 }
 function subirProcurado(u, n) { u.procurado = Math.min(100, procuradoAtual(u) + n); u.procuradoEm = Date.now(); }
+export function nivelProcurado(p) {
+  if (p >= 80) return ['💀', 'Inimigo Público'];
+  if (p >= 60) return ['🔴', 'Caçado'];
+  if (p >= 40) return ['🟠', 'Perigoso'];
+  if (p >= 20) return ['🟡', 'Suspeito'];
+  return ['🟢', 'Fraco'];
+}
+export function barraProcurado(u) {
+  const p = procuradoAtual(u);
+  const n = Math.round(p / 10);
+  const cores = ['🟩', '🟩', '🟩', '🟨', '🟨', '🟧', '🟧', '🟥', '🟥', '🟥'];
+  return cores.map((c, i) => (i < n ? c : '⬛')).join('');
+}
+export function blocoProcurado(u) {
+  const p = procuradoAtual(u);
+  const [ic, nome] = nivelProcurado(p);
+  return '┃ 🔎 *Procurado*\n┃ ' + barraProcurado(u) + '\n┃ ' + ic + ' *' + nome + '* • ' + p + '%';
+}
 export function presoMin(u) {
   if (!u || !u.preso || !u.preso.ate) return 0;
   const r = u.preso.ate - Date.now();
@@ -45,7 +63,7 @@ export async function crimeFinal({ sock, from, msg, sender, u, salvarShizuki, ti
 ┃ 👮 *${pol.nome}* te pegou!
 ┃ 📋 Crime: *${NOME[tipo]}*
 ┃ 🎖️ Profissionalismo: *${PROF[pol.prof]}*
-┃ 🔎 Procurado: *${procuradoAtual(u)}%*
+${blocoProcurado(u)}
 ┃
 ┃ Marque esta mensagem e
 ┃ responda só o número:
