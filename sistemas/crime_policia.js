@@ -1,5 +1,5 @@
 import fs from 'fs';
-import { perderVida } from './hospital.js';
+import { perderVida, vidaAtual, blocoVida } from './hospital.js';
 const PENAS = { roubo: 20, assalto: 35, sequestro: 60 };
 const NOME = { roubo: 'Roubo', assalto: 'Assalto', sequestro: 'Sequestro' };
 const SOBE = { roubo: 12, assalto: 18, sequestro: 25 };
@@ -90,26 +90,114 @@ ${blocoProcurado(u)}
   return true;
 }
 
-export async function abrirFuga(sock, from, msg, sender, u, salvarShizuki) {
-  const pm = presoMin(u);
-  if (!pm) { await sock.sendMessage(from, { text: '✅ Você não está preso.' }, { quoted: msg }); return; }
-  const txt = `╭━━━〔 🏃 𝐅𝐔𝐆𝐀 〕━━━╮
-┃
-┃ ⛓️ Faltam *${pm} min* de pena.
-┃ Só um caminho dá certo!
-┃
-┃ Marque esta mensagem e
-┃ responda o número:
-┃
-┃ 1️⃣ 🕳️ Esgoto
-┃ 2️⃣ 🪟 Janela do banheiro
-┃ 3️⃣ 🚪 Porta dos fundos
-┃
-┃ ⚠️ Errou: *+15 min* de pena
-╰━━━━━━━━━━━━━━━━━━━━╯`;
-  const env = await sock.sendMessage(from, { text: txt }, { quoted: msg });
-  estado.set(key(sender), { kind: 'fuga', msgId: env.key.id, certa: 1 + Math.floor(Math.random() * 3), exp: Date.now() + 300000 });
+const FUGA_NOMES = ['A cela', 'O pátio', 'O muro'];
+const FUGA = [
+  [
+    { cena: 'A cela está trancada e o guarda cochila na cadeira.', ops: [
+      ['🔧', 'Serrar a grade', 40, 'A grade cedeu sem fazer barulho.', 'O barulho acordou o guarda!'],
+      ['🎭', 'Fingir que passou mal', 55, 'O guarda abriu a cela pra ajudar e você passou por ele.', 'O guarda não caiu na história.'],
+      ['🗝️', 'Roubar as chaves', 35, 'As chaves estavam ao seu alcance!', 'O guarda sentiu a sua mão e acordou.']
+    ] },
+    { cena: 'Troca de turno. Os guardas estão confusos.', ops: [
+      ['🧺', 'Esconder no carrinho de roupa', 50, 'O carrinho rolou pra fora sem ninguém ver.', 'Um guarda mexeu na roupa e te achou.'],
+      ['🔥', 'Causar um tumulto', 45, 'A confusão abriu um corredor livre.', 'O tumulto foi contido rápido demais.'],
+      ['🤝', 'Subornar o carcereiro', 40, 'O carcereiro olhou pro outro lado.', 'O carcereiro te entregou.']
+    ] }
+  ],
+  [
+    { cena: 'O pátio está cheio e dois guardas vigiam.', ops: [
+      ['👕', 'Roubar um uniforme', 45, 'Com o uniforme, ninguém te parou.', 'O uniforme era pequeno demais e chamou atenção.'],
+      ['🏃', 'Correr pelas sombras', 35, 'Você cruzou o pátio sem ser visto.', 'Um holofote te pegou em cheio.'],
+      ['🎲', 'Misturar na multidão', 55, 'Você sumiu no meio dos presos.', 'Um preso gritou o seu nome.']
+    ] },
+    { cena: 'Chove forte e a visão está ruim.', ops: [
+      ['🌧️', 'Aproveitar a chuva', 55, 'A chuva escondeu cada passo seu.', 'Você escorregou na lama e fez barulho.'],
+      ['🚚', 'Entrar no caminhão de entrega', 40, 'Você se escondeu entre as caixas.', 'O motorista olhou a carga e te viu.'],
+      ['🪜', 'Escalar pela escada', 35, 'A escada te levou até o outro lado.', 'A escada quebrou com você em cima.']
+    ] }
+  ],
+  [
+    { cena: 'O muro é alto e os holofotes giram sem parar.', ops: [
+      ['🧗', 'Escalar o muro', 35, 'Você passou pelo arame e pulou!', 'O arame te prendeu e os guardas chegaram.'],
+      ['🚪', 'Forçar o portão', 30, 'O portão cedeu e você saiu correndo!', 'O alarme do portão disparou.'],
+      ['🚗', 'Carro do comparsa', 50, 'O comparsa chegou na hora certa!', 'O comparsa não apareceu.']
+    ] },
+    { cena: 'Só falta o portão dos fundos.', ops: [
+      ['📦', 'Esconder numa caixa de entrega', 45, 'A caixa te levou pra fora.', 'A caixa foi inspecionada.'],
+      ['🔦', 'Esperar o holofote virar', 55, 'Você atravessou no ponto cego.', 'O holofote voltou mais rápido que o esperado.'],
+      ['💥', 'Estourar o cadeado', 30, 'O cadeado quebrou sem barulho.', 'O estouro acordou a prisão inteira.']
+    ] }
+  ]
+];
+const riscoFuga = c => c >= 55 ? '🟢 baixo' : c >= 40 ? '🟡 médio' : '🔴 alto';
+
+function caixaFuga(u, etapa, cen, antes) {
+  const prog = [0, 1, 2].map(i => (i < etapa - 1 ? '🟩' : i === etapa - 1 ? '🟨' : '⬛')).join('');
+  const ops = cen.ops.map((o, i) => '┃ ' + NUM[i] + ' ' + o[0] + ' *' + o[1] + '*\n┃     risco: ' + riscoFuga(o[2])).join('\n');
+  return '╭━━━〔 🏃 𝐅𝐔𝐆𝐀 〕━━━╮\n┃\n┃ ⛓️ Faltam *' + presoMin(u) + ' min* de pena\n┃ 🧭 Etapa *' + etapa + '/3* • ' + FUGA_NOMES[etapa - 1] + '\n┃ ' + prog + '\n┃\n' +
+    (antes ? '┃ ' + antes + '\n┃\n' : '') + '┃ ' + cen.cena + '\n┃\n┃ Marque esta mensagem e\n┃ responda só o número:\n┃\n' + ops +
+    '\n┃\n┃ ⚠️ Errar = mais pena e perde vida\n┃ ⏳ _Você tem 5 minutos._\n╰━━━━━━━━━━━━━━━━━━━━━━━━╯';
 }
+
+export function caixaPreso(u) {
+  const f = u.preso ? u.preso.fianca : 0;
+  const din = (u.reais || 0) >= f ? '┃ ✅ Você tem grana pra pagar!' : '┃ 💸 Faltam *' + R(f - (u.reais || 0)) + '* pra pagar a fiança';
+  return [
+    '╭━━━〔 🚔 𝐏𝐑𝐄𝐒𝐎 〕━━━╮', '┃',
+    '┃ ⏳ Pena restante: *' + presoMin(u) + ' min*',
+    '┃ 💵 Fiança: *' + R(f) + '*', din, '┃',
+    blocoVida(u), '┃',
+    '┃ 💡 *O que você pode fazer:*', '┃',
+    '┃ 🧱 *!cadeia*', '┃     trabalhar, subornar, brigar, delatar...',
+    '┃ 🏃 *!fugir*', '┃     fuga em 3 etapas (arriscada)',
+    '┃ 💵 *!fianca*', '┃     paga e sai na hora',
+    '┃ 🤝 *!pagarfianca @você*', '┃     peça pra um amigo pagar',
+    '┃ 🏥 *!hp* • *!consulta* • *!internar*', '┃',
+    '┃ 🚫 Crimes bloqueados até sair.',
+    '╰━━━━━━━━━━━━━━━━━━━━━━━━╯'
+  ].join('\n');
+}
+
+export async function abrirFuga(sock, from, msg, sender, u, salvarShizuki) {
+  const dizer = t => sock.sendMessage(from, { text: t, mentions: [sender] }, { quoted: msg });
+  if (!presoMin(u)) return dizer('✅ Você não está preso.');
+  const falta = (u.fugaCd || 0) - Date.now();
+  if (falta > 0) return dizer('🚨 Os guardas reforçaram a vigilância.\n⏳ Espere *' + Math.ceil(falta / 60000) + ' min* pra tentar fugir de novo.');
+  if (vidaAtual(u) < 20) return dizer('🤕 Você está fraco demais pra fugir.\n💡 Cure-se: *!consulta* ou *!internar*');
+  const cen = pick(FUGA[0]);
+  const env = await sock.sendMessage(from, { text: caixaFuga(u, 1, cen, null), mentions: [sender] }, { quoted: msg });
+  estado.set(key(sender), { kind: 'fuga', msgId: env.key.id, etapa: 1, cen, exp: Date.now() + 300000 });
+}
+
+async function resolverFuga(e, t, u, sender, resp, salvarShizuki) {
+  if (!presoMin(u)) { await resp('✅ Você já está livre.'); return true; }
+  const op = e.cen.ops[Number(t) - 1];
+  let ch = op[2];
+  if (vidaAtual(u) < 40) ch -= 10;
+  if (procuradoAtual(u) >= 60) ch -= 10;
+  ch = Math.max(5, Math.min(90, ch));
+  if (Math.random() * 100 < ch) {
+    if (e.etapa >= 3) {
+      u.preso = null; subirProcurado(u, 15); u.fugaCd = 0; salvarShizuki(sender, u);
+      await resp('╭━━━〔 🏃💨 𝐅𝐔𝐆𝐀 𝐏𝐄𝐑𝐅𝐄𝐈𝐓𝐀 〕━━━╮\n┃\n┃ ✅ ' + op[3] + '\n┃\n┃ 🎉 *Você escapou da cadeia!*\n┃ 🔎 O procurado subiu *+15%*\n┃\n' + blocoProcurado(u) + '\n╰━━━━━━━━━━━━━━━━━━━━━━━━╯');
+      return true;
+    }
+    const cen = pick(FUGA[e.etapa]);
+    const env = await resp(caixaFuga(u, e.etapa + 1, cen, '✅ ' + op[3]));
+    estado.set(key(sender), { kind: 'fuga', msgId: env.key.id, etapa: e.etapa + 1, cen, exp: Date.now() + 300000 });
+    return true;
+  }
+  const min = 10 + 5 * e.etapa;
+  const vd = 8 + 4 * e.etapa;
+  u.preso.ate += min * 60000;
+  u.preso.fianca += 300 + 300 * e.etapa;
+  perderVida(u, vd);
+  u.fugaCd = Date.now() + 10 * 60000;
+  salvarShizuki(sender, u);
+  await resp('╭━━━〔 🚨 𝐅𝐔𝐆𝐀 𝐅𝐀𝐋𝐇𝐎𝐔 〕━━━╮\n┃\n┃ ❌ ' + op[4] + '\n┃\n┃ ⛓️ *+' + min + ' min* de pena (faltam *' + presoMin(u) + ' min*)\n┃ 💵 Fiança subiu pra *' + R(u.preso.fianca) + '*\n┃ ❤️ *-' + vd + ' de vida*\n┃ ⏳ Nova tentativa em *10 min*\n╰━━━━━━━━━━━━━━━━━━━━━━━━╯');
+  return true;
+}
+
 
 export async function tratarOcorrencia(sock, msg, from, sender, text, stanzaId, { shizukiUser, salvarShizuki }) {
   const e = estado.get(key(sender));
@@ -124,6 +212,7 @@ export async function tratarOcorrencia(sock, msg, from, sender, text, stanzaId, 
   const u = shizukiUser(sender);
 
   if (e.kind === 'rua') { try { await resolverRua(e, t, u, sender, resp, salvarShizuki); } catch (err) { console.log('[rua-resp]', err.stack); await resp('⚠️ Deu ruim nesse evento.'); } return true; }
+  if (e.kind === 'fuga') return await resolverFuga(e, t, u, sender, resp, salvarShizuki);
   if (e.kind === 'fuga') {
     if (!presoMin(u)) { await resp('✅ Você já está livre.'); return true; }
     if (Number(t) === e.certa) {

@@ -4,7 +4,7 @@ import { vidaAtual, perderVida, blocoVida } from './hospital.js';
 const key = j => String(j || '').split('@')[0].split(':')[0].replace(/[^0-9]/g, '');
 const R = n => 'R$ ' + Number(n || 0).toLocaleString('pt-BR');
 const estado = new Map();
-const CD = 3 * 60000;
+const CD = 5000;
 const enviar = (sock, from, msg, sender, txt) => sock.sendMessage(from, { text: txt, mentions: [sender] }, { quoted: msg });
 const custoSuborno = u => Math.min(5000, Math.max(200, Math.floor((u.reais || 0) * 0.1)));
 const custoAdv = u => Math.min(8000, Math.max(300, Math.floor((u.reais || 0) * 0.15)));
@@ -85,7 +85,7 @@ export async function tratarCadeia(sock, msg, from, sender, text, stanzaId, { sh
   salvarShizuki(sender, u);
   estado.delete(key(sender));
   if (livre) linhas.push('┃', '┃ 🔓 *Pena cumprida! Você está livre.*');
-  else linhas.push('┃', '┃ 💡 Use *!cadeia* de novo em 3 min.');
+  else linhas.push('┃', '┃ 💡 Use *!cadeia* de novo em 5s.');
   await resp(caixa(u, linhas));
   return true;
 }

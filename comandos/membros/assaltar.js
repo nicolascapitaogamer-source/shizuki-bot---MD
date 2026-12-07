@@ -1,4 +1,4 @@
-import { crimeFinal, presoMin, caixaProcurado } from '../../sistemas/crime_policia.js';
+import { crimeFinal, presoMin, caixaProcurado, caixaPreso } from '../../sistemas/crime_policia.js';
 import { abrirDinamica } from '../../sistemas/pos_crime.js';
 import { vidaAtual } from '../../sistemas/hospital.js';
 
@@ -11,7 +11,7 @@ export default {
     const u = shizukiUser(sender);
     const pm = presoMin(u);
     if (vidaAtual(u) <= 0) return resp('💀 Você está desmaiado! Vá ao hospital: *!consulta* ou *!internar*');
-    if (pm) return resp(`⛓️ Você está preso! Faltam *${pm} min*.\n💡 !fianca | !fugir`);
+    if (pm) return resp(caixaPreso(u));
     const cd = checarCooldown(u.ultimoAssaltar, 30 * 60 * 1000);
     if (!cd.ok) return resp(`⏰ Aguarde *${cd.minutos} min*!`);
     const locais = [
