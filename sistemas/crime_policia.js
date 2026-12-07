@@ -1,5 +1,6 @@
 import fs from 'fs';
-const PENAS = { roubo: 15, assalto: 25, sequestro: 40 };
+import { perderVida } from './hospital.js';
+const PENAS = { roubo: 20, assalto: 35, sequestro: 60 };
 const NOME = { roubo: 'Roubo', assalto: 'Assalto', sequestro: 'Sequestro' };
 const SOBE = { roubo: 12, assalto: 18, sequestro: 25 };
 const POLICIAIS = ['Sgt. Tanaka', 'Cb. Oliveira', 'Ten. Matsuda', 'Sd. Ferreira', 'Insp. Kobayashi', 'Cb. Santos'];
@@ -47,18 +48,25 @@ function sortearPolicial() {
   const prof = r < 0.4 ? 'baixo' : r < 0.75 ? 'medio' : 'alto';
   return { prof, nome: POLICIAIS[Math.floor(Math.random() * POLICIAIS.length)] };
 }
+function calcPena(u, tipo, fator) {
+  const reinc = (u.histPrisao || []).filter(x => Date.now() - x < 21600000).length;
+  const mult = (1 + procuradoAtual(u) / 100) * (1 + 0.3 * reinc);
+  return Math.min(240, Math.max(5, Math.round(PENAS[tipo] * fator * mult)));
+}
 function prender(u, tipo, fator) {
-  const min = Math.max(5, Math.round(PENAS[tipo] * fator));
+  const min = calcPena(u, tipo, fator);
+  u.histPrisao = (u.histPrisao || []).filter(x => Date.now() - x < 21600000).concat(Date.now());
   u.preso = { ate: Date.now() + min * 60000, fianca: min * 60, tipo };
   return min;
 }
 
 export async function crimeFinal({ sock, from, msg, sender, u, salvarShizuki, tipo, sucesso, ganho = 0 }) {
   subirProcurado(u, SOBE[tipo]);
+  if (!sucesso) perderVida(u, 5 + Math.floor(Math.random() * 8));
   const chance = sucesso ? Math.min(90, 25 + procuradoAtual(u) * 0.4) : 100;
   if (Math.random() * 100 >= chance) { salvarShizuki(sender, u); return false; }
   const pol = sortearPolicial();
-  const pena = Math.max(5, Math.round(PENAS[tipo] * 0.6));
+  const pena = calcPena(u, tipo, 0.6);
   const suborno = Math.max(100, Math.floor((u.reais || 0) * 0.3));
   salvarShizuki(sender, u);
   const txt = `╭━━━〔 🚨 𝐏𝐎𝐋𝐈́𝐂𝐈𝐀! 🚨 〕━━━╮
@@ -121,8 +129,8 @@ export async function tratarOcorrencia(sock, msg, from, sender, text, stanzaId, 
       u.preso = null; subirProcurado(u, 10); salvarShizuki(sender, u);
       await resp('🏃💨 *Fuga perfeita!* Você escapou da cadeia.\n🔎 Seu procurado subiu.');
     } else {
-      u.preso.ate += 15 * 60000; u.preso.fianca += 900; salvarShizuki(sender, u);
-      await resp(`🚨 *Pegaram você na fuga!*\n⛓️ +15 min de pena (faltam *${presoMin(u)} min*).`);
+      u.preso.ate += 15 * 60000; u.preso.fianca += 900; perderVida(u, 15); salvarShizuki(sender, u);
+      await resp(`🚨 *Pegaram você na fuga!*\n⛓️ +15 min de pena (faltam *${presoMin(u)} min*).\n❤️ *-15 de vida*`);
     }
     return true;
   }

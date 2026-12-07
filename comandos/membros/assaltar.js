@@ -1,4 +1,5 @@
 import { crimeFinal, presoMin, caixaProcurado } from '../../sistemas/crime_policia.js';
+import { vidaAtual } from '../../sistemas/hospital.js';
 
 export default {
   nomes: ["assaltar"],
@@ -8,6 +9,7 @@ export default {
     const resp = t => sock.sendMessage(from, { text: t, mentions: [sender] }, { quoted: msg });
     const u = shizukiUser(sender);
     const pm = presoMin(u);
+    if (vidaAtual(u) <= 0) return resp('💀 Você está desmaiado! Vá ao hospital: *!consulta* ou *!internar*');
     if (pm) return resp(`⛓️ Você está preso! Faltam *${pm} min*.\n💡 !fianca | !fugir`);
     const cd = checarCooldown(u.ultimoAssaltar, 30 * 60 * 1000);
     if (!cd.ok) return resp(`⏰ Aguarde *${cd.minutos} min*!`);
