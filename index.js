@@ -3849,24 +3849,37 @@ globalThis.__bannerOk || (globalThis.__bannerOk = true, ui.banner({ dono: __NUM_
     version,
     logger: pino({ level: 'silent' }),
     auth: state,
-    browser: ['Ubuntu', 'Chrome', '20.0.04']
+    browser: ['Ubuntu', 'Chrome', '20.0.04'],
+    cachedGroupMetadata: async (jid) => { const m = globalThis.__groupCache && globalThis.__groupCache.get(jid); return (m && m.participants && m.participants.length) ? m : undefined; }
   });
   // === CACHE E ESCUDO ANTIBOT ===
-  // Cache pra não pedir groupMetadata toda hora
+  // Cache de metadados de grupo (reaproveita buscas em andamento)
   globalThis.__groupCache = new Map();
+  globalThis.__groupPend = new Map();
   globalThis.__getGroupMetadata = async function(jid) {
     if (!jid || !jid.endsWith('@g.us')) return { participants: [] };
     const cached = globalThis.__groupCache.get(jid);
     if (cached) return cached;
-    try {
-      const metadata = await sock.groupMetadata(jid);
-      globalThis.__groupCache.set(jid, metadata);
-      setTimeout(() => globalThis.__groupCache.delete(jid), 5 * 60 * 1000); // 5 min
-      return metadata;
-    } catch (e) {
-      return { participants: [] };
-    }
+    if (globalThis.__groupPend.has(jid)) return globalThis.__groupPend.get(jid);
+    const p = (async () => {
+      try {
+        const metadata = await sock.groupMetadata(jid);
+        globalThis.__groupCache.set(jid, metadata);
+        setTimeout(() => globalThis.__groupCache.delete(jid), 5 * 60 * 1000);
+        return metadata;
+      } catch (e) {
+        const vazio = { participants: [] };
+        globalThis.__groupCache.set(jid, vazio);
+        setTimeout(() => globalThis.__groupCache.delete(jid), 30 * 1000);
+        return vazio;
+      } finally {
+        globalThis.__groupPend.delete(jid);
+      }
+    })();
+    globalThis.__groupPend.set(jid, p);
+    return p;
   };
+  sock.ev.on('groups.update', (arr) => { try { for (const g of arr) globalThis.__groupCache.delete(g.id); } catch (e) {} });
 
   sock.ev.on('group-participants.update', (u) => { try { globalThis.__groupCache.delete(u.id); } catch (e) {} });
   // Escudo: impede que o bot feche por qualquer erro não tratado
@@ -4368,7 +4381,7 @@ try { await sock.groupParticipantsUpdate(fromAntibot, [senderAntibot], "remove")
       // --- RESOLVE LID -> JID REAL (fix admin em grupos LID) ---
       if (isGroup && sender && sender.endsWith('@lid')) {
         try {
-          const _metaLid = await sock.groupMetadata(from);
+          const _metaLid = await globalThis.__getGroupMetadata(from);
           if (_metaLid?.participants) {
             const _p = _metaLid.participants.find(p => p.id === sender || p.lid === sender || p.jid === sender);
             if (_p?.jid) sender = _p.jid;
