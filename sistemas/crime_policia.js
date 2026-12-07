@@ -83,6 +83,7 @@ export async function abrirFuga(sock, from, msg, sender, u, salvarShizuki) {
 
 export async function tratarOcorrencia(sock, msg, from, sender, text, stanzaId, { shizukiUser, salvarShizuki }) {
   const e = estado.get(key(sender));
+  if (/^[123]$/.test(String(text || '').trim())) console.log('[rua-dbg]', key(sender), 'estado:', e ? e.kind + '/' + e.ev : 'NENHUM', '| stanza:', stanzaId, '| esperado:', e && e.msgId);
   if (!e || !stanzaId || stanzaId !== e.msgId) return false;
   const t = String(text || '').trim();
   const ok = e.kind === 'policia' ? /^[12]$/.test(t) : /^[123]$/.test(t);
