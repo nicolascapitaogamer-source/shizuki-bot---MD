@@ -12,6 +12,7 @@ import { tratarMenuShizuki } from './sistemas/menu_shizuki.js';
 import { tratarOcorrencia, sortearRua } from './sistemas/crime_policia.js';
 import { tratarHospital } from './sistemas/hospital.js';
 import { tratarCadeia } from './sistemas/cadeia.js';
+import { tratarPos } from './sistemas/pos_crime.js';
 import { registrarMsgGrupo } from './sistemas/stats_grupo.js';
 import { processarComandoEscola } from './escola_pokemon/escola_comandos.js';
 import { processarRespostaProva } from './escola_pokemon/escola_prova.js';
@@ -4792,6 +4793,7 @@ try { await sock.groupParticipantsUpdate(fromAntibot, [senderAntibot], "remove")
       if (isGroup && await tratarOcorrencia(sock, msg, from, sender, text, stanzaId, { shizukiUser, salvarShizuki })) continue;
       if (isGroup && await tratarHospital(sock, msg, from, sender, text, stanzaId, { shizukiUser, salvarShizuki })) continue;
       if (isGroup && await tratarCadeia(sock, msg, from, sender, text, stanzaId, { shizukiUser, salvarShizuki })) continue;
+      if (isGroup && await tratarPos(sock, msg, from, sender, text, stanzaId, { shizukiUser, salvarShizuki })) continue;
       if (isGroup) await sortearRua(sock, msg, from, sender, text, PREFIXO, { shizukiUser, salvarShizuki });
       if (isGroup && stanzaId) {
         try {

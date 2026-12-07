@@ -7,6 +7,7 @@ const estado = new Map();
 const CD = 3 * 60000;
 const enviar = (sock, from, msg, sender, txt) => sock.sendMessage(from, { text: txt, mentions: [sender] }, { quoted: msg });
 const custoSuborno = u => Math.min(5000, Math.max(200, Math.floor((u.reais || 0) * 0.1)));
+const custoAdv = u => Math.min(8000, Math.max(300, Math.floor((u.reais || 0) * 0.15)));
 
 function mexer(u, min) {
   u.preso.ate += min * 60000;
@@ -33,6 +34,10 @@ export async function cmdCadeia({ sock, from, msg, sender, u }) {
     '┃ 3️⃣ 👊 *Brigar no pátio*',
     '┃     45%: ➖ 10 min, -8 vida',
     '┃     falha: ➕ 10 min, -20 vida',
+    '┃ 4️⃣ 🗣️ *Delatar um preso*',
+    '┃     60%: ➖ 15 min • falha: ➕ 10 min, -10 vida',
+    '┃ 5️⃣ ⚖️ *Chamar o advogado* (' + R(custoAdv(u)) + ')',
+    '┃     70%: ➖ 20 min • falha: perde a grana',
     '┃',
     '┃ ⏳ _Você tem 5 minutos._'
   ]);
@@ -44,7 +49,7 @@ export async function tratarCadeia(sock, msg, from, sender, text, stanzaId, { sh
   const e = estado.get(key(sender));
   if (!e || !stanzaId || stanzaId !== e.msgId) return false;
   const t = String(text || '').trim();
-  if (!/^[123]$/.test(t)) return false;
+  if (!/^[1-5]$/.test(t)) return false;
   const resp = x => enviar(sock, from, msg, sender, x);
   if (Date.now() > e.exp) { estado.delete(key(sender)); await resp('⌛ Essa chance expirou.'); return true; }
   const u = shizukiUser(sender);
@@ -62,10 +67,19 @@ export async function tratarCadeia(sock, msg, from, sender, text, stanzaId, { sh
     u.reais -= custo;
     if (Math.random() < 0.5) { livre = mexer(u, -12); linhas = ['┃ 💵 O guarda aceitou *' + R(custo) + '*!', '┃ ➖ *12 min* de pena']; }
     else { livre = mexer(u, 8); linhas = ['┃ 🚨 O guarda pegou o dinheiro e te dedurou!', '┃ ➕ *8 min* de pena • perdeu ' + R(custo)]; }
-  } else {
+  } else if (t === '3') {
     if (vidaAtual(u) < 15) { await resp('🤕 Você está fraco demais pra brigar. Tente outra opção.'); return true; }
     if (Math.random() < 0.45) { perderVida(u, 8); livre = mexer(u, -10); linhas = ['┃ 👊 Você ganhou a briga e virou respeitado!', '┃ ➖ *10 min* de pena • ❤️ -8 de vida']; }
     else { perderVida(u, 20); livre = mexer(u, 10); linhas = ['┃ 🩸 Você apanhou feio dos outros presos!', '┃ ➕ *10 min* de pena • ❤️ -20 de vida']; }
+  } else if (t === '4') {
+    if (Math.random() < 0.6) { livre = mexer(u, -15); linhas = ['┃ 🗣️ Você entregou um esquema dos presos.', '┃ ➖ *15 min* de pena']; }
+    else { perderVida(u, 10); livre = mexer(u, 10); linhas = ['┃ 🔪 Os presos descobriram o delator!', '┃ ➕ *10 min* de pena • ❤️ -10 de vida']; }
+  } else {
+    const custo = custoAdv(u);
+    if ((u.reais || 0) < custo) { await resp('💸 O advogado cobra *' + R(custo) + '* e você não tem.'); return true; }
+    u.reais -= custo;
+    if (Math.random() < 0.7) { livre = mexer(u, -20); linhas = ['┃ ⚖️ O advogado conseguiu um recurso!', '┃ ➖ *20 min* de pena • pagou ' + R(custo)]; }
+    else { linhas = ['┃ 📄 O recurso foi negado.', '┃ 💸 Você perdeu ' + R(custo)]; }
   }
   u.cadeiaCd = Date.now();
   salvarShizuki(sender, u);

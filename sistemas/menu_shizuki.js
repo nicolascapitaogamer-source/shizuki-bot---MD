@@ -36,14 +36,15 @@ function secoes(p) {
       `┃ 🎊 *!ativareventos* | *!desativareventos*`
     ].map(l => l.replace(/!/g, p))),
     '2': secao('🚨 𝐂𝐑𝐈𝐌𝐄 & 𝐏𝐎𝐋𝐈́𝐂𝐈𝐀', [
-      `┃ 🕶️ *!roubar*`,
-      `┃ 🔫 *!assaltar*`,
-      `┃ 🚗 *!sequestrar*`,
+      `┃ 🕶️ *!roubar* - Roubar alguém`,
+      `┃ 🔫 *!assaltar* - Assaltar um local`,
+      `┃ 🚗 *!sequestrar* - Sequestrar alguém`,
       `┃`,
       `┃ ⛓️ *Prisão:*`,
-      `┃ *!cadeia* - Encurtar a pena`,
-      `┃ *!fianca* | *!pagarfianca*`,
-      `┃ *!fugir*`,
+      `┃ 🧱 *!cadeia* - Encurtar a pena`,
+      `┃ 💵 *!fianca* - Pagar a sua fiança`,
+      `┃ 🤝 *!pagarfianca* - Pagar a de alguém`,
+      `┃ 🏃 *!fugir* - Tentar fugir`,
       `┃`,
       `┃ 👮 *Polícia:* blitz, cerco e operações`,
       `┃ 🚧 *Eventos de rua:* assaltos e ajuda à polícia`

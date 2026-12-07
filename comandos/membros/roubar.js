@@ -1,4 +1,5 @@
 import { crimeFinal, presoMin, caixaProcurado } from '../../sistemas/crime_policia.js';
+import { abrirDinamica } from '../../sistemas/pos_crime.js';
 import { vidaAtual } from '../../sistemas/hospital.js';
 
 export default {
@@ -31,6 +32,6 @@ export default {
       await resp(`╭━━━〔 💰 𝐑𝐎𝐔𝐁𝐎! 〕━━━╮\n┃\n┃ 🕶️ Você roubou *${formatarReais(ganho)}*\n┃    de @${alvo.split('@')[0]}!\n┃\n╰━━━━━━━━━━━━━━━━━╯`, [alvo]);
     }
     const pegou = await crimeFinal({ sock, from, msg, sender, u, salvarShizuki, tipo: 'roubo', sucesso, ganho });
-    if (!pegou) await resp(caixaProcurado(u));
+    if (!pegou) { if (sucesso) await abrirDinamica(sock, from, msg, sender, u, 'roubo', ganho, { alvo }); else await resp(caixaProcurado(u)); }
   }
 };

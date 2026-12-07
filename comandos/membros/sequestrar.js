@@ -1,4 +1,5 @@
 import { crimeFinal, presoMin, caixaProcurado } from '../../sistemas/crime_policia.js';
+import { abrirDinamica } from '../../sistemas/pos_crime.js';
 import { vidaAtual } from '../../sistemas/hospital.js';
 
 export default {
@@ -30,6 +31,6 @@ export default {
       await resp(`╭━━━〔 😈 𝐒𝐄𝐐𝐔𝐄𝐒𝐓𝐑𝐎! 〕━━━╮\n┃\n┃ 🚗 Você sequestrou @${alvo.split('@')[0]}!\n┃ 💰 Resgate: *${formatarReais(ganho)}*\n┃\n╰━━━━━━━━━━━━━━━━━━╯`, [alvo]);
     }
     const pegou = await crimeFinal({ sock, from, msg, sender, u, salvarShizuki, tipo: 'sequestro', sucesso, ganho });
-    if (!pegou) await resp(caixaProcurado(u));
+    if (!pegou) { if (sucesso) await abrirDinamica(sock, from, msg, sender, u, 'sequestro', ganho, { alvo }); else await resp(caixaProcurado(u)); }
   }
 };
