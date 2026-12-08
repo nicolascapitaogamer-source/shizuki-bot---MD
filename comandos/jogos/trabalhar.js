@@ -31,6 +31,7 @@ export default {
             u.ultimoTrabalho = Date.now();
             u.totalGanho = (u.totalGanho || 0) + sal.total;
             u.totalTrabalhos = (u.totalTrabalhos || 0) + 1; // PACOTE 2 TRABALHOS
+            u.intelecto = Math.min(100, (u.intelecto || 0) + 1);
             salvarShizuki(sender, u);
 
             let textoBonus = '';

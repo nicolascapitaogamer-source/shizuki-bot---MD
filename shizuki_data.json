@@ -89,6 +89,33 @@
       "salarioMax": 2500,
       "notaMinima": 100,
       "nivel": 5
+    },
+    {
+      "id": "bombeiro",
+      "nome": "Bombeiro",
+      "emoji": "🚒",
+      "salarioMin": 320,
+      "salarioMax": 500,
+      "notaMinima": 75,
+      "nivel": 3
+    },
+    {
+      "id": "policial",
+      "nome": "Policial",
+      "emoji": "🚓",
+      "salarioMin": 300,
+      "salarioMax": 480,
+      "notaMinima": 75,
+      "nivel": 3
+    },
+    {
+      "id": "paramedico",
+      "nome": "Paramédico",
+      "emoji": "🚑",
+      "salarioMin": 650,
+      "salarioMax": 1000,
+      "notaMinima": 85,
+      "nivel": 4
     }
   ],
   "perguntas": {
