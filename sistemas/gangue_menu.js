@@ -40,7 +40,7 @@ const PLANOS = [
   { n: 'Refém na porta', e: '🎭', base: 22000, ch: 35, proc: 18, vida: 12 }
 ];
 
-const NOMES = { bololos: ['Zé Bololo', 'Tonhão', 'Dona Cuca', 'Mestre Pão'], maligna: ['Sombra', 'Víbora', 'Cinza', 'Dama Negra'], dkc: ['Cabo Rato', 'Sgt. Kaos', 'Gancho', 'Dente de Ouro'], quieto: ['Mudo', 'Sussurro', 'Vulto', 'Calado'], sakura: ['Hana', 'Kuro', 'Tsubaki', 'Neko'] };
+const NOMES = { bololos: ['Zé Bololo', 'Tonhão', 'Dona Cuca', 'Mestre Pão', 'Biscoito', 'Chantilly'], maligna: ['Sombra', 'Víbora', 'Cinza', 'Dama Negra', 'Corvo', 'Veneno'], dkc: ['Cabo Rato', 'Sgt. Kaos', 'Gancho', 'Dente de Ouro', 'Tenente Zero', 'Cassetete'], quieto: ['Mudo', 'Sussurro', 'Vulto', 'Calado', 'Eco', 'Breu'], sakura: ['Hana', 'Kuro', 'Tsubaki', 'Neko', 'Kage', 'Sora'] };
 const TIERS = [
   { t: 'Capanga', e: '🔰', ch: 4, cut: 0.04, fala: 'cobriu a porta.' },
   { t: 'Atirador', e: '🔫', ch: 7, cut: 0.06, fala: 'segurou os guardas.' },
@@ -49,10 +49,13 @@ const TIERS = [
 ];
 function sortearNpcs(id) {
   const tot = (BASE[id]?.npc || 0) + (ler()[id]?.extra || 0);
-  const qtd = Math.max(1, Math.min(4, 1 + Math.floor(tot / 12)));
+  const qtd = Math.max(1, Math.min(5, tot));
   const max = tot >= 40 ? 3 : tot >= 25 ? 2 : tot >= 12 ? 1 : 0;
+  const pesos = [55, 25, 13, 7].slice(0, max + 1);
+  const soma = pesos.reduce((a, b) => a + b, 0);
+  const tier = () => { let r = Math.random() * soma; for (let k = 0; k < pesos.length; k++) { r -= pesos[k]; if (r < 0) return TIERS[k]; } return TIERS[0]; };
   const pool = [...(NOMES[id] || ['Capanga'])].sort(() => Math.random() - 0.5);
-  return Array.from({ length: qtd }, (_, i) => { const T = TIERS[Math.floor(Math.random() * (max + 1))]; return { nome: pool[i % pool.length], e: T.e, t: T.t, ch: T.ch, cut: T.cut, fala: T.fala }; });
+  return Array.from({ length: qtd }, (_, i) => { const T = tier(); return { nome: pool[i % pool.length], e: T.e, t: T.t, ch: T.ch, cut: T.cut, fala: T.fala }; });
 }
 const linhasNpc = ns => ['', '🤝 *Reforço NPC:*', ...ns.map(x => '   ' + x.e + ' ' + x.nome + ' (' + x.t + ')')];
 const chanceBanco = (p, n, ns) => Math.min(90, p.ch + 8 * n + ns.reduce((a, x) => a + x.ch, 0));
@@ -88,21 +91,21 @@ export async function abrirInvasao(sock, from, msg, sender, u, users) {
   await enviar(sock, from, msg, box('⚔️ 𝐈𝐍𝐕𝐀𝐒𝐀̃𝐎', l), [], { tipo: 'invasao', dono: key(sender), alvos: alvos.map(a => a.id) });
 }
 
+const lobbyTxt = (f, sender, npcs) => box('🏦 𝐁𝐀𝐍𝐂𝐎 • 𝐄𝐐𝐔𝐈𝐏𝐄', [f.emoji + ' *' + f.nome + '* monta um assalto!', '👤 Organizador: @' + num(sender), ...linhasNpc(npcs), '', ...INTRO,
+  ...ops([['🚀', 'Começar o plano', 'vai com o reforço NPC'], ['🔄', 'Trocar reforço', 'custa R$ 1.000 • sorteia outros NPCs'], ['❌', 'Cancelar', 'desiste do assalto']]), ...RODAPE]);
+
 export async function abrirBanco(sock, from, msg, sender, u) {
   const er = pre(u); if (er) return falar(sock, from, msg, er);
   if (u.gangue.cargo < 1) return falar(sock, from, msg, '🔰 Só *Soldado* ou acima organiza um assalto. Faça missões pra subir.');
-  let npcs;
   const m = falta(u.ultimoBanco, 10 * MIN);
   if (m) return falar(sock, from, msg, '⏰ O banco está em alerta. Aguarde *' + m + ' min*.');
-  const f = fac(u.gangue.id);
-  const l = [f.emoji + ' *' + f.nome + '* monta um assalto!', '👤 Organizador: @' + num(sender), '👥 Equipe: *1/5*', ...linhasNpc(npcs = sortearNpcs(u.gangue.id)), '', ...INTRO,
-    ...ops([['🙋', 'Entrar na equipe', 'só membros da ' + f.nome], ['🚀', 'Começar o plano', 'só quem abriu'], ['❌', 'Cancelar', 'só quem abriu']]), ...RODAPE];
-  await enviar(sock, from, msg, box('🏦 𝐁𝐀𝐍𝐂𝐎 • 𝐄𝐐𝐔𝐈𝐏𝐄', l), [sender], { tipo: 'banco_lobby', dono: key(sender), gid: u.gangue.id, equipe: [sender], npcs });
+  const f = fac(u.gangue.id), npcs = sortearNpcs(u.gangue.id);
+  await enviar(sock, from, msg, lobbyTxt(f, sender, npcs), [sender], { tipo: 'banco_lobby', dono: key(sender), gid: u.gangue.id, equipe: [sender], npcs });
 }
 
 async function abrirPlano(sock, from, msg, e) {
   const n = e.equipe.length;
-  const l = ['👥 Equipe: *' + n + '* ' + (n > 1 ? 'jogadores' : 'jogador'), ...linhasNpc(e.npcs), '', ...INTRO,
+  const l = ['🕶️ Você + *' + e.npcs.length + '* NPCs', ...linhasNpc(e.npcs), '', ...INTRO,
     ...ops(PLANOS.map(p => [p.e, p.n, chanceBanco(p, n, e.npcs) + '% • butim ' + R(totalBanco(p, n, e.npcs))])), ...RODAPE];
   await enviar(sock, from, msg, box('🏦 𝐏𝐋𝐀𝐍𝐎 𝐃𝐎 𝐀𝐒𝐒𝐀𝐋𝐓𝐎', l), e.equipe, { tipo: 'banco_plano', dono: e.dono, gid: e.gid, equipe: e.equipe, npcs: e.npcs });
 }
@@ -203,19 +206,15 @@ export async function tratarGangue(sock, msg, from, sender, text, stanzaId, { sh
     }
 
     if (e.tipo === 'banco_lobby') {
-      const dono = sk === e.dono;
-      if (t === '1') {
-        if (e.equipe.some(j => key(j) === sk)) { await fala('😅 Você já está na equipe.'); return true; }
-        if (e.equipe.length >= 5) { await fala('🚫 Equipe cheia (5/5).'); return true; }
-        if (g.id !== e.gid) { await fala('🏴 Só membros da *' + fac(e.gid).nome + '* entram.'); return true; }
-        const er = pre(u); if (er) { await fala(er); return true; }
-        const mm = falta(u.ultimoBanco, 10 * MIN);
-        if (mm) { await fala('⏰ Você ainda está em alerta. Aguarde *' + mm + ' min*.'); return true; }
-        e.equipe.push(sender);
-        await fala('✅ @' + num(sender) + ' entrou na equipe! 👥 *' + e.equipe.length + '/5*', e.equipe);
+      if (sk !== e.dono) { await fala('⚠️ Só quem abriu decide isso.'); return true; }
+      if (t === '2') {
+        if ((u.reais || 0) < 1000) { await fala('💸 Trocar o reforço custa *R$ 1.000*.'); return true; }
+        u.reais -= 1000; salvarShizuki(sender, u);
+        estados.delete(stanzaId);
+        const npcs = sortearNpcs(e.gid);
+        await enviar(sock, from, msg, lobbyTxt(f, sender, npcs), [sender], { tipo: 'banco_lobby', dono: e.dono, gid: e.gid, equipe: e.equipe, npcs });
         return true;
       }
-      if (!dono) { await fala('⚠️ Só quem abriu decide isso.'); return true; }
       estados.delete(stanzaId);
       if (t === '3') { await fala('❌ Assalto cancelado.'); return true; }
       await abrirPlano(sock, from, msg, e);
