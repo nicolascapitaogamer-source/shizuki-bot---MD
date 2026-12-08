@@ -1374,6 +1374,12 @@ const FILE_PROVA = './shizuki_prova.json';
 let SHIZUKI_DATA = null;
 try {
   SHIZUKI_DATA = JSON.parse(fs.readFileSync('./shizuki_data.json', 'utf-8'));
+  const __VAGAS_EXTRA = [
+    { id: 'bombeiro', nome: 'Bombeiro', emoji: '🚒', salarioMin: 320, salarioMax: 500, notaMinima: 75, nivel: 3 },
+    { id: 'policial', nome: 'Policial', emoji: '🚓', salarioMin: 300, salarioMax: 480, notaMinima: 75, nivel: 3 },
+    { id: 'paramedico', nome: 'Paramédico', emoji: '🚑', salarioMin: 650, salarioMax: 1000, notaMinima: 85, nivel: 4 }
+  ];
+  for (const v of __VAGAS_EXTRA) if (!SHIZUKI_DATA.empregos.some(e => e.id === v.id)) SHIZUKI_DATA.empregos.push(v);
 } catch (e) {
   console.error('❌ shizuki_data.json não encontrado!');
 }
