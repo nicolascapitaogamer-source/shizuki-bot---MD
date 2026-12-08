@@ -1,6 +1,6 @@
 import { presoMin, caixaPreso, procuradoAtual } from './crime_policia.js';
 import { perderVida, vidaAtual } from './hospital.js';
-import { FACCOES, CARGOS, ler, gravar, est, poder, ajustarExtra, recompensa, subirProc, checarPromocao, R } from './faccoes.js';
+import { FACCOES, CARGOS, ler, gravar, est, poder, ajustarExtra, recompensa, subirProc, checarPromocao, R, BASE } from './faccoes.js';
 
 const MIN = 60000;
 const NUM = ['1️⃣', '2️⃣', '3️⃣'];
@@ -40,6 +40,24 @@ const PLANOS = [
   { n: 'Refém na porta', e: '🎭', base: 22000, ch: 35, proc: 18, vida: 12 }
 ];
 
+const NOMES = { bololos: ['Zé Bololo', 'Tonhão', 'Dona Cuca', 'Mestre Pão'], maligna: ['Sombra', 'Víbora', 'Cinza', 'Dama Negra'], dkc: ['Cabo Rato', 'Sgt. Kaos', 'Gancho', 'Dente de Ouro'], quieto: ['Mudo', 'Sussurro', 'Vulto', 'Calado'], sakura: ['Hana', 'Kuro', 'Tsubaki', 'Neko'] };
+const TIERS = [
+  { t: 'Capanga', e: '🔰', ch: 4, cut: 0.04, fala: 'cobriu a porta.' },
+  { t: 'Atirador', e: '🔫', ch: 7, cut: 0.06, fala: 'segurou os guardas.' },
+  { t: 'Cérebro', e: '🧠', ch: 9, cut: 0.08, fala: 'derrubou o alarme.' },
+  { t: 'Braço Direito', e: '🗡️', ch: 12, cut: 0.1, fala: 'abriu o cofre na marra.' }
+];
+function sortearNpcs(id) {
+  const tot = (BASE[id]?.npc || 0) + (ler()[id]?.extra || 0);
+  const qtd = Math.max(1, Math.min(4, 1 + Math.floor(tot / 12)));
+  const max = tot >= 40 ? 3 : tot >= 25 ? 2 : tot >= 12 ? 1 : 0;
+  const pool = [...(NOMES[id] || ['Capanga'])].sort(() => Math.random() - 0.5);
+  return Array.from({ length: qtd }, (_, i) => { const T = TIERS[Math.floor(Math.random() * (max + 1))]; return { nome: pool[i % pool.length], e: T.e, t: T.t, ch: T.ch, cut: T.cut, fala: T.fala }; });
+}
+const linhasNpc = ns => ['', '🤝 *Reforço NPC:*', ...ns.map(x => '   ' + x.e + ' ' + x.nome + ' (' + x.t + ')')];
+const chanceBanco = (p, n, ns) => Math.min(90, p.ch + 8 * n + ns.reduce((a, x) => a + x.ch, 0));
+const totalBanco = (p, n, ns) => Math.floor(p.base * (1 + 0.25 * (n - 1) + 0.15 * ns.length));
+
 export async function abrirPainel(sock, from, msg, sender, u) {
   const er = pre(u); if (er) return falar(sock, from, msg, er);
   const g = u.gangue, f = fac(g.id), c = CARGOS[g.cargo], prox = CARGOS[g.cargo + 1];
@@ -73,19 +91,20 @@ export async function abrirInvasao(sock, from, msg, sender, u, users) {
 export async function abrirBanco(sock, from, msg, sender, u) {
   const er = pre(u); if (er) return falar(sock, from, msg, er);
   if (u.gangue.cargo < 1) return falar(sock, from, msg, '🔰 Só *Soldado* ou acima organiza um assalto. Faça missões pra subir.');
+  let npcs;
   const m = falta(u.ultimoBanco, 10 * MIN);
   if (m) return falar(sock, from, msg, '⏰ O banco está em alerta. Aguarde *' + m + ' min*.');
   const f = fac(u.gangue.id);
-  const l = [f.emoji + ' *' + f.nome + '* monta um assalto!', '👤 Organizador: @' + num(sender), '👥 Equipe: *1/5*', '', ...INTRO,
+  const l = [f.emoji + ' *' + f.nome + '* monta um assalto!', '👤 Organizador: @' + num(sender), '👥 Equipe: *1/5*', ...linhasNpc(npcs = sortearNpcs(u.gangue.id)), '', ...INTRO,
     ...ops([['🙋', 'Entrar na equipe', 'só membros da ' + f.nome], ['🚀', 'Começar o plano', 'só quem abriu'], ['❌', 'Cancelar', 'só quem abriu']]), ...RODAPE];
-  await enviar(sock, from, msg, box('🏦 𝐁𝐀𝐍𝐂𝐎 • 𝐄𝐐𝐔𝐈𝐏𝐄', l), [sender], { tipo: 'banco_lobby', dono: key(sender), gid: u.gangue.id, equipe: [sender] });
+  await enviar(sock, from, msg, box('🏦 𝐁𝐀𝐍𝐂𝐎 • 𝐄𝐐𝐔𝐈𝐏𝐄', l), [sender], { tipo: 'banco_lobby', dono: key(sender), gid: u.gangue.id, equipe: [sender], npcs });
 }
 
 async function abrirPlano(sock, from, msg, e) {
   const n = e.equipe.length;
-  const l = ['👥 Equipe: *' + n + '* ' + (n > 1 ? 'membros' : 'membro'), '', ...INTRO,
-    ...ops(PLANOS.map(p => [p.e, p.n, Math.min(85, p.ch + 8 * n) + '% • butim ' + R(Math.floor(p.base * (1 + 0.25 * (n - 1))))])), ...RODAPE];
-  await enviar(sock, from, msg, box('🏦 𝐏𝐋𝐀𝐍𝐎 𝐃𝐎 𝐀𝐒𝐒𝐀𝐋𝐓𝐎', l), e.equipe, { tipo: 'banco_plano', dono: e.dono, gid: e.gid, equipe: e.equipe });
+  const l = ['👥 Equipe: *' + n + '* ' + (n > 1 ? 'jogadores' : 'jogador'), ...linhasNpc(e.npcs), '', ...INTRO,
+    ...ops(PLANOS.map(p => [p.e, p.n, chanceBanco(p, n, e.npcs) + '% • butim ' + R(totalBanco(p, n, e.npcs))])), ...RODAPE];
+  await enviar(sock, from, msg, box('🏦 𝐏𝐋𝐀𝐍𝐎 𝐃𝐎 𝐀𝐒𝐒𝐀𝐋𝐓𝐎', l), e.equipe, { tipo: 'banco_plano', dono: e.dono, gid: e.gid, equipe: e.equipe, npcs: e.npcs });
 }
 
 export async function abrirParceiro(sock, from, msg, sender, u, alvo, ua) {
@@ -206,11 +225,11 @@ export async function tratarGangue(sock, msg, from, sender, text, stanzaId, { sh
     if (e.tipo === 'banco_plano') {
       estados.delete(stanzaId);
       const P = PLANOS[i], n = e.equipe.length;
-      const ok = Math.random() < Math.min(85, P.ch + 8 * n) / 100;
-      const total = Math.floor(P.base * (1 + 0.25 * (n - 1))), share = Math.floor(total / n);
+      const ok = Math.random() < chanceBanco(P, n, e.npcs) / 100;
+      const total = totalBanco(P, n, e.npcs), cut = Math.floor(total * e.npcs.reduce((a, x) => a + x.cut, 0)), share = Math.floor((total - cut) / n);
       const ef = est(db, e.gid), l = [];
       l.push(ok ? '✅ *O plano ' + P.n + ' funcionou!*' : '🚨 *O plano ' + P.n + ' deu errado!*', '');
-      if (ok) { ef.cofre += Math.floor(total * 0.1); l.push('💰 Butim total: *' + R(total) + '*', '👥 Cada um leva: *' + R(share) + '*', ''); }
+      if (ok) { ef.cofre += Math.floor(total * 0.1) + cut; l.push('💰 Butim total: *' + R(total) + '*', '🤝 Reforço NPC (vai pro cofre): *' + R(cut) + '*', '👥 Cada jogador leva: *' + R(share) + '*', ''); l.push(...e.npcs.map(x => x.e + ' ' + x.nome + ' ' + x.fala), ''); }
       for (const jid of e.equipe) {
         const uj = shizukiUser(jid);
         if (!uj.gangue) continue;
@@ -230,6 +249,8 @@ export async function tratarGangue(sock, msg, from, sender, text, stanzaId, { sh
         l.push(linha);
         salvarShizuki(jid, uj);
       }
+      gravar(db);
+      if (!ok) for (const x of e.npcs) { if (Math.random() < 0.3) { ajustarExtra(ef, e.gid, -1); l.push('🚔 ' + x.e + ' ' + x.nome + ' foi preso! -1 membro'); } else l.push(x.e + ' ' + x.nome + ' escapou.'); }
       gravar(db);
       await fala(box('🏦 𝐀𝐒𝐒𝐀𝐋𝐓𝐎 𝐀𝐎 𝐁𝐀𝐍𝐂𝐎', l), e.equipe);
       return true;
