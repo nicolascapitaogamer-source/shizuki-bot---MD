@@ -28,15 +28,14 @@ function secoes(p) {
       `┃ 💡 Lesão trava a regeneração da vida`
     ].map(l => l.replace(/!/g, p))),
     '1': secao('🏠 𝐕𝐈𝐃𝐀 & 𝐂𝐀𝐒𝐀𝐒', [
-      `┃ 👤 *!perfil* - Seu perfil`,
-      `┃ 🌆 *!shizukicity* - Resumo da cidade`,
-      `┃ 🏡 *!casas* - Ver casas à venda`,
-      `┃ 🏡 *!comprarcasa*`,
-      `┃ 🔑 *!alugarcasa*`,
-      `┃ 🏠 *!minhacasa*`,
-      `┃ 😴 *!dormir* - Recupera energia (10 min)`,
-      `┃ 🎉 *!balada* | *!aniversario DD/MM*`,
-      `┃ 🎊 *!ativareventos* | *!desativareventos*`
+      `┃ 👤 *!perfil*`,
+      `┃ 🌆 *!shizukicity*`,
+      `┃ 🏡 *!casas*`,
+      `┃ 🔑 *!minhacasa*`,
+      `┃ 😴 *!dormir*`,
+      `┃ 🎉 *!balada*`,
+      `┃ 🎂 *!aniversario*`,
+      `┃ 🎊 *!eventos*`
     ].map(l => l.replace(/!/g, p))),
     '2': secao('🚨 𝐂𝐑𝐈𝐌𝐄 & 𝐏𝐎𝐋𝐈́𝐂𝐈𝐀', [
       `┃ 🕶️ *!roubar* - Roubar alguém`,
