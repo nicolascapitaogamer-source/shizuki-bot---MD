@@ -1441,10 +1441,7 @@ function calcularSalario(emprego, u) {
   let bonus = 0;
   if (u.namorando) bonus += 0.10;   // +10% namoro
   if (u.familia) bonus += 0.05;
-  if (u.casa && u.casa.tipo) {
-    const bonusCasa = { barraco: 5, simples: 10, media: 15, mansao: 25, palacio: 40 };
-    bonus += (bonusCasa[u.casa.tipo] || 0) / 100;
-  }
+  { bonus += (globalThis.__bonusCasa ? globalThis.__bonusCasa(u, shizukiUser) : 0) / 100; }
   // BONUS VIP
   if (typeof eVIP === "function" && typeof sender !== "undefined" && eVIP(sender)) bonus += 0.25;     // +5% família
   return {
