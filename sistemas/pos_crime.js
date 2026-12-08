@@ -41,6 +41,38 @@ const DIN = {
   }
 };
 
+const EXTRA = {
+  carro: { titulo: '🚗 𝐅𝐔𝐑𝐓𝐎 • 𝐅𝐔𝐆𝐀', cena: '🚗 O carro está ligado e a rua vazia.',
+    ops: [['🏚️', 'Desmanche escondido', 'seguro • 🔎 -5%'], ['🔧', 'Trocar as placas', 'custa 12% • 🔎 -12%'], ['🏁', 'Correr pro rali', '50%: +55% • falha: perde tudo']],
+    s: ['🏚️ Você levou o carro pro desmanche e ninguém viu.', 5], p: [0.12, 12, '🔧 Você trocou as placas numa oficina.'],
+    g: [0.5, 0.55, 1, 10, '🏁 O carro valeu mais do que parecia!', '🚓 Capotou na fuga e a carga virou sucata!'] },
+  contrabando: { titulo: '📦 𝐂𝐎𝐍𝐓𝐑𝐀𝐁𝐀𝐍𝐃𝐎 • 𝐅𝐔𝐆𝐀', cena: '📦 A carga passou pela fronteira.',
+    ops: [['🌃', 'Esperar a noite', 'seguro • 🔎 -6%'], ['🚛', 'Subornar o fiscal', 'custa 15% • 🔎 -14%'], ['🛳️', 'Segunda remessa', '45%: +60% • falha: perde metade']],
+    s: ['🌃 Você esperou a noite e a carga sumiu de vista.', 6], p: [0.15, 14, '🚛 O fiscal fez vista grossa.'],
+    g: [0.45, 0.6, 0.5, 12, '🛳️ A segunda remessa chegou inteira!', '🚨 A remessa foi apreendida!'] },
+  hack: { titulo: '💻 𝐇𝐀𝐂𝐊𝐄𝐀𝐌𝐄𝐍𝐓𝐎 • 𝐅𝐔𝐆𝐀', cena: '💻 O sistema caiu e o dinheiro já foi transferido.',
+    ops: [['🔌', 'Apagar os rastros', 'seguro • 🔎 -6%'], ['🕶️', 'Usar VPN premium', 'custa 12% • 🔎 -12%'], ['🧠', 'Invadir de novo', '50%: +50% • falha: perde tudo']],
+    s: ['🔌 Você apagou os logs e sumiu da rede.', 6], p: [0.12, 12, '🕶️ A VPN escondeu o seu IP.'],
+    g: [0.5, 0.5, 1, 6, '🧠 A segunda invasão rendeu mais!', '🛡️ O firewall te rastreou!'] },
+  incendio: { titulo: '🔥 𝐈𝐍𝐂𝐄̂𝐍𝐃𝐈𝐎 • 𝐅𝐔𝐆𝐀', cena: '🔥 O prédio queimou e o contratante pagou.',
+    ops: [['🏃', 'Sumir na fumaça', 'seguro • 🔎 -6%'], ['⛽', 'Plantar um álibi', 'custa 15% • 🔎 -15%'], ['💥', 'Queimar o galpão ao lado', '45%: +60% • falha: perde metade']],
+    s: ['🏃 Você sumiu na fumaça.', 6], p: [0.15, 15, '⛽ O seu álibi foi perfeito.'],
+    g: [0.45, 0.6, 0.5, 15, '💥 O galpão rendeu um bônus!', '🚒 Os bombeiros chegaram e te viram!'] },
+  golpe: { titulo: '🎭 𝐆𝐎𝐋𝐏𝐄 • 𝐅𝐔𝐆𝐀', cena: '🎭 A vítima caiu na conversa e transferiu o dinheiro.',
+    ops: [['🙏', 'Fingir choro e sumir', 'seguro • 🔎 -4%'], ['📱', 'Trocar de número', 'custa 10% • 🔎 -10%'], ['💳', 'Aplicar um golpe maior', '50%: +50% • falha: perde tudo']],
+    s: ['🙏 Você fingiu choro e sumiu.', 4], p: [0.1, 10, '📱 Número novo, vida nova.'],
+    g: [0.5, 0.5, 1, 5, '💳 A vítima caiu de novo!', '📞 A vítima chamou a polícia!'] }
+};
+Object.assign(DIN, EXTRA);
+function resolverExtra(e, t, u) {
+  const x = EXTRA[e.tipo], g = e.ganho;
+  if (t === '1') { desce(u, x.s[1]); return { ok: true, l: [x.s[0]] }; }
+  if (t === '2') { const c = tirar(u, g * x.p[0]); desce(u, x.p[1]); return { ok: true, l: [x.p[2], '💸 Custo: *' + R(c) + '*'] }; }
+  if (Math.random() < x.g[0]) { const v = dar(u, Math.floor(g * x.g[1])); sobe(u, 10); return { ok: true, l: [x.g[4], '💰 Extra: *' + R(v) + '*'] }; }
+  const c = tirar(u, g * x.g[2]); perderVida(u, x.g[3]); sobe(u, 6);
+  return { ok: false, l: [x.g[5], '💸 Perdeu *' + R(c) + '*', '❤️ *-' + x.g[3] + ' de vida*'] };
+}
+
 export async function abrirDinamica(sock, from, msg, sender, u, tipo, ganho, extra = {}) {
   const d = DIN[tipo];
   if (!d) return;
@@ -53,6 +85,7 @@ export async function abrirDinamica(sock, from, msg, sender, u, tipo, ganho, ext
 }
 
 function resolver(e, t, u, shizukiUser, salvarShizuki) {
+  if (EXTRA[e.tipo]) return resolverExtra(e, t, u);
   const g = e.ganho;
   const r = Math.random();
   if (e.tipo === 'roubo') {

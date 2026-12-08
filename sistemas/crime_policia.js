@@ -1,8 +1,8 @@
 import fs from 'fs';
 import { perderVida, vidaAtual, blocoVida } from './hospital.js';
-const PENAS = { roubo: 20, assalto: 35, sequestro: 60 };
-const NOME = { roubo: 'Roubo', assalto: 'Assalto', sequestro: 'Sequestro' };
-const SOBE = { roubo: 12, assalto: 18, sequestro: 25 };
+const PENAS = { roubo: 20, assalto: 35, sequestro: 60, carro: 25, contrabando: 45, hack: 30, incendio: 70, golpe: 20 };
+const NOME = { roubo: 'Roubo', assalto: 'Assalto', sequestro: 'Sequestro', carro: 'Furto de carro', contrabando: 'Contrabando', hack: 'Hackeamento', incendio: 'Incêndio criminoso', golpe: 'Golpe' };
+const SOBE = { roubo: 12, assalto: 18, sequestro: 25, carro: 14, contrabando: 20, hack: 16, incendio: 28, golpe: 12 };
 const POLICIAIS = ['Sgt. Tanaka', 'Cb. Oliveira', 'Ten. Matsuda', 'Sd. Ferreira', 'Insp. Kobayashi', 'Cb. Santos'];
 const PROF = { baixo: '🟢 Baixo', medio: '🟡 Médio', alto: '🔴 Alto' };
 const estado = new Map();
@@ -53,7 +53,7 @@ function calcPena(u, tipo, fator) {
   const mult = (1 + procuradoAtual(u) / 100) * (1 + 0.3 * reinc);
   return Math.min(240, Math.max(5, Math.round(PENAS[tipo] * fator * mult)));
 }
-function prender(u, tipo, fator) {
+export function prender(u, tipo, fator) {
   const min = calcPena(u, tipo, fator);
   u.histPrisao = (u.histPrisao || []).filter(x => Date.now() - x < 21600000).concat(Date.now());
   u.preso = { ate: Date.now() + min * 60000, fianca: min * 60, tipo };

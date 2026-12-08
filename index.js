@@ -11,6 +11,7 @@ import { abrirMenuPokemon, tratarMenuPokemon } from './sistemas/menu_pokemon.js'
 import { tratarMenuShizuki } from './sistemas/menu_shizuki.js';
 import { tratarOcorrencia, sortearRua } from './sistemas/crime_policia.js';
 import { tratarGangue } from './sistemas/gangue_menu.js';
+import { tratarTribunal } from './sistemas/tribunal.js';
 import { tratarHospital } from './sistemas/hospital.js';
 import { tratarCadeia } from './sistemas/cadeia.js';
 import { tratarPos } from './sistemas/pos_crime.js';
@@ -4793,6 +4794,7 @@ try { await sock.groupParticipantsUpdate(fromAntibot, [senderAntibot], "remove")
       if (isGroup && await tratarMenuShizuki(sock, msg, from, sender, text, stanzaId)) continue;
       if (isGroup && await tratarOcorrencia(sock, msg, from, sender, text, stanzaId, { shizukiUser, salvarShizuki })) continue;
       if (isGroup && await tratarGangue(sock, msg, from, sender, text, stanzaId, { shizukiUser, salvarShizuki, carregarJSON, FILE_SHIZUKI })) continue;
+      if (isGroup && await tratarTribunal(sock, msg, from, sender, text, stanzaId, { shizukiUser, salvarShizuki })) continue;
       if (isGroup && await tratarHospital(sock, msg, from, sender, text, stanzaId, { shizukiUser, salvarShizuki })) continue;
       if (isGroup && await tratarCadeia(sock, msg, from, sender, text, stanzaId, { shizukiUser, salvarShizuki })) continue;
       if (isGroup && await tratarPos(sock, msg, from, sender, text, stanzaId, { shizukiUser, salvarShizuki })) continue;
@@ -5009,7 +5011,7 @@ if (JSON.stringify(msgAny).includes('tatus')) console.log('[AS-DBG] sender:', se
       }
 
 
-      const comandosValidos = ['trocar_dono', 'alinhar', 'gangues', 'gangue', 'invadir', 'sairgangue', 'rankgangues', 'missaogangue', 'bancogangue', 'aliado', 'recrutar', 'doargangue', 'doarpokemon', 'menucity', 'cadeia', 'hp', 'consulta', 'exame', 'curar', 'internar', 'fianca', 'fugir', 'pagarfianca', 'cidade', 'venderpoke', 'mercadopoke', 'comprarpoke', 'cancelarvenda', 'trocarpoke', 'aceitartroca', 'recusartroca', 'topmercado', 'menu', 'help', 'menugame', 'game', 'menuadm', 'adm', 
+      const comandosValidos = ['trocar_dono', 'furtarcarro', 'contrabando', 'hackear', 'incendio', 'golpe', 'alinhar', 'gangues', 'gangue', 'invadir', 'sairgangue', 'rankgangues', 'missaogangue', 'bancogangue', 'aliado', 'recrutar', 'doargangue', 'doarpokemon', 'menucity', 'cadeia', 'hp', 'consulta', 'exame', 'curar', 'internar', 'fianca', 'fugir', 'pagarfianca', 'cidade', 'venderpoke', 'mercadopoke', 'comprarpoke', 'cancelarvenda', 'trocarpoke', 'aceitartroca', 'recusartroca', 'topmercado', 'menu', 'help', 'menugame', 'game', 'menuadm', 'adm', 
         'addcomandovip', 'menuvip', 'vip', 'menudono', 'dono', 'nomebot', 'rmaudio', 'removeraudio', 
         'opengp', 'closegp', 'fotomenu', 'setmenu', 'fotobemvindo', 'setwelcome', 
         'fotoboasvindas', 'audiomenu', 'setaudiomenu', 'ping', 'criador', 'owner', 
