@@ -1,3 +1,4 @@
+import { abrirPainel } from '../../sistemas/gangue_menu.js';
 import { presoMin, caixaPreso, procuradoAtual, nivelProcurado } from '../../sistemas/crime_policia.js';
 import { vidaAtual } from '../../sistemas/hospital.js';
 import { FACCOES, CARGOS, ler, gravar, est, achar, membrosDe, totalMembros, poder, ajustarExtra, recompensa, subirProc, checarPromocao, caixa, R } from '../../sistemas/faccoes.js';
@@ -7,7 +8,7 @@ const rnd = (a, b) => a + Math.random() * (b - a);
 const num = j => String(j).split('@')[0];
 
 export default {
-  nomes: ['alinhar', 'gangues', 'gangue', 'invadir', 'sairgangue', 'rankgangues', 'missaogangue', 'recrutar', 'doargangue'],
+  nomes: ['alinhar', 'gangues', 'gangue', 'invadir', 'sairgangue', 'recrutar', 'doargangue'],
   async executar(__x) {
     const { shizukiUser, salvarShizuki, checarCooldown, carregarJSON, FILE_SHIZUKI, isGroup, sender, msg, sock, from } = Object.assign({}, __x.utils, __x);
     if (!isGroup) return;
@@ -56,6 +57,7 @@ export default {
       }
       const f = minha();
       if (!f) return resp('🏴 Você não tem facção.\nUse *!alinhar* pra tentar entrar ou *!gangues* pra conhecer.');
+      return abrirPainel(sock, from, msg, sender, u);
       const g = u.gangue, c = CARGOS[g.cargo], prox = CARGOS[g.cargo + 1];
       const [ne, nn] = nivelProcurado(procuradoAtual(u));
       return resp(caixa(f.emoji + ' 𝐒𝐔𝐀 𝐅𝐀𝐂𝐂̧𝐀̃𝐎', [
@@ -108,7 +110,7 @@ export default {
       const f = minha();
       if (!f) return resp('🏴 Você precisa de uma facção. Use *!alinhar*.');
       const b = bloqueio(); if (b) return resp(b);
-      const cd = checarCooldown(u.ultimaMissaoG, 30 * 60000);
+      const cd = checarCooldown(u.ultimaMissaoG, 5 * 60000);
       if (!cd.ok) return resp(`⏰ Aguarde *${tempo(cd.minutos)}* pra outra missão.`);
       u.ultimaMissaoG = Date.now();
       const g = u.gangue, mult = g.cargo + 1;
@@ -146,7 +148,7 @@ export default {
       const alvo = achar(args.join(' '));
       if (!alvo) return resp('⚠️ Diga a facção alvo.\n\nEx: !invadir dkc\nVeja *!gangues*.');
       if (alvo.id === f.id) return resp('😅 Não dá pra invadir a própria facção.');
-      const cd = checarCooldown(u.ultimoInvadir, 45 * 60000);
+      const cd = checarCooldown(u.ultimoInvadir, 10 * 60000);
       if (!cd.ok) return resp(`⏰ Aguarde *${tempo(cd.minutos)}* pra outra invasão.`);
       const ed = est(db, alvo.id), ea = est(db, f.id);
       if (ed.protegidoAte > Date.now()) return resp(`🛡️ A *${alvo.nome}* acabou de ser invadida e está de guarda alta. Tente em *${Math.ceil((ed.protegidoAte - Date.now()) / 60000)} min*.`);
@@ -180,7 +182,7 @@ export default {
       const bl = bloqueio(); if (bl) return resp(bl);
       const g = u.gangue;
       if (g.cargo < 1) return resp('🔰 Só *Soldado* ou acima pode recrutar. Faça *!missaogangue* pra subir.');
-      const cd = checarCooldown(u.ultimoRecrutar, 15 * 60000);
+      const cd = checarCooldown(u.ultimoRecrutar, 10 * 60000);
       if (!cd.ok) return resp(`⏰ Aguarde *${tempo(cd.minutos)}* pra recrutar de novo.`);
       const n = Math.max(1, Math.min(parseInt(args[0]) || 1, 10));
       const custo = 3000 * n;
