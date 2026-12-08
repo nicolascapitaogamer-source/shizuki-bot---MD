@@ -52,7 +52,7 @@ function secoes(p) {
       `┃ 🗡️ *!missaogangue* | *!invadir*`,
       `┃ 🏆 *!rankgangues* | *!sairgangue*`,
       `┃ 👥 *!recrutar* | *!doargangue*`,
-      `┃ 🏦 *!bancogangue* | *!parceiro*`,
+      `┃ 🏦 *!bancogangue* | *!aliado*`,
       `┃`,
       `┃ 👮 *Polícia:* blitz, cerco e operações`,
       `┃ 🚧 *Eventos de rua:* assaltos e ajuda à polícia`

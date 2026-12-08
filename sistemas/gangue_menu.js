@@ -46,7 +46,7 @@ export async function abrirPainel(sock, from, msg, sender, u) {
   const l = [f.emoji + ' *' + f.nome + '*', c.emoji + ' Cargo: *' + c.nome + '*', '⭐ Pontos: *' + g.pts + '*' + (prox ? ' (próx.: ' + prox.pts + ')' : ''),
     '🌟 Fama: *' + (g.fama || 0) + '*', '🔎 Procurado: *' + procuradoAtual(u) + '%*', '🎯 Recompensa: *' + R(recompensa(u)) + '*', '',
     ...INTRO, ...ops([['🗡️', 'Missões', 'sobe cargo e fama'], ['🏦', 'Assalto a banco', 'em equipe com a facção'], ['⚔️', 'Invadir rival', 'rouba o cofre dela']]),
-    '', '💬 *!parceiro @pessoa* | *!rankgangues*', ...RODAPE.slice(1)];
+    '', '💬 *!aliado @pessoa* | *!rankgangues*', ...RODAPE.slice(1)];
   await enviar(sock, from, msg, box(f.emoji + ' 𝐏𝐀𝐈𝐍𝐄𝐋', l), [], { tipo: 'painel', dono: key(sender) });
 }
 
@@ -90,7 +90,7 @@ async function abrirPlano(sock, from, msg, e) {
 
 export async function abrirParceiro(sock, from, msg, sender, u, alvo, ua) {
   const er = pre(u); if (er) return falar(sock, from, msg, er);
-  if (!alvo) return falar(sock, from, msg, '⚠️ Marque a pessoa!\n\nEx: !parceiro @pessoa');
+  if (!alvo) return falar(sock, from, msg, '⚠️ Marque a pessoa!\n\nEx: !aliado @pessoa');
   if (key(alvo) === key(sender)) return falar(sock, from, msg, '😅 Marque outro membro da facção.');
   if (!ua.gangue || ua.gangue.id !== u.gangue.id) return falar(sock, from, msg, '🏴 Essa pessoa não é da sua facção.');
   const c = CARGOS[ua.gangue.cargo];

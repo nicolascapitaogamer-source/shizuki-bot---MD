@@ -2,7 +2,7 @@ import { FACCOES, CARGOS, ler, est, poder, totalMembros, recompensa, R } from '.
 import { abrirMissoes, abrirBanco, abrirParceiro } from '../../sistemas/gangue_menu.js';
 
 export default {
-  nomes: ['missaogangue', 'bancogangue', 'parceiro', 'rankgangues'],
+  nomes: ['missaogangue', 'bancogangue', 'aliado', 'rankgangues'],
   async executar(__x) {
     const { shizukiUser, carregarJSON, FILE_SHIZUKI, isGroup, sender, msg, sock, from } = Object.assign({}, __x.utils, __x);
     if (!isGroup) return;
@@ -10,7 +10,7 @@ export default {
     const u = shizukiUser(sender);
     if (cmd === 'missaogangue') return abrirMissoes(sock, from, msg, sender, u);
     if (cmd === 'bancogangue') return abrirBanco(sock, from, msg, sender, u);
-    if (cmd === 'parceiro') {
+    if (cmd === 'aliado') {
       const ctx = msg.message?.extendedTextMessage?.contextInfo;
       const alvo = ctx?.mentionedJid?.[0] || ctx?.participant;
       return abrirParceiro(sock, from, msg, sender, u, alvo, alvo ? shizukiUser(alvo) : null);
