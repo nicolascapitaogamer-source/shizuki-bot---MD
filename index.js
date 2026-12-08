@@ -13,6 +13,7 @@ import { tratarOcorrencia, sortearRua } from './sistemas/crime_policia.js';
 import { tratarGangue } from './sistemas/gangue_menu.js';
 import { tratarTribunal } from './sistemas/tribunal.js';
 import { tratarProva } from './sistemas/prova.js';
+import { tratarExpediente } from './sistemas/expediente.js';
 import { tratarHospital } from './sistemas/hospital.js';
 import { tratarCadeia } from './sistemas/cadeia.js';
 import { tratarPos } from './sistemas/pos_crime.js';
@@ -1562,16 +1563,17 @@ function textoShizukiCity(u, jid, pushName) {
          `╰━━━━━━━━━━━━━━━━━━━━━━━━╯`;
 }
 
+const INT_LISTA = { 1: 0, 2: 10, 3: 25, 4: 45, 5: 70 };
 function textoListaEmpregos() {
-  const niveis = { 1: '🟢 Fácil', 2: '🟡 Médio', 3: '🟠 Difícil', 4: '🔴 Muito Difícil', 5: '💀 Lendário' };
-  let texto = `╭━━━〔 💼 𝐄𝐌𝐏𝐑𝐄𝐆𝐎𝐒 💼 〕━━━╮\n┃\n`;
-  SHIZUKI_DATA.empregos.forEach(e => {
-    const nota = e.notaMinima === 0 ? 'Sem prova' : `Nota: ${e.notaMinima}%`;
-    texto += `┃ ${e.emoji} *${e.nome}*\n`;
-    texto += `┃    💵 ${formatarReais(e.salarioMin)} - ${formatarReais(e.salarioMax)}\n`;
-    texto += `┃    📝 ${nota} | ${niveis[e.nivel] || ''}\n┃\n`;
+  const niveis = { 1: '🟢 Fácil', 2: '🟡 Médio', 3: '🟠 Difícil', 4: '🔴 Muito difícil', 5: '💀 Lendário' };
+  const lista = [...SHIZUKI_DATA.empregos].sort((a, b) => a.nivel - b.nivel || a.salarioMin - b.salarioMin);
+  let texto = '╭━━━〔 💼 𝐄𝐌𝐏𝐑𝐄𝐆𝐎𝐒 💼 〕━━━╮\n┃\n';
+  lista.forEach(e => {
+    texto += '┃ ' + e.emoji + ' *' + e.nome + '* • ' + (niveis[e.nivel] || '') + '\n';
+    texto += '┃    💵 ' + formatarReais(e.salarioMin) + ' - ' + formatarReais(e.salarioMax) + '\n';
+    texto += '┃    🧠 Intelecto: ' + (INT_LISTA[e.nivel] ?? 0) + ' • ' + (e.notaMinima ? '📝 Prova 5/7' : '📝 Sem prova') + '\n┃\n';
   });
-  texto += `╰━━━━━━━━━━━━━━━━━━━━━━━━╯\n\n💡 Use: *!fazerprova <nome do emprego>*\nEx: *!fazerprova programador*`;
+  texto += '┃ 💡 Cada *!trabalhar* aumenta o intelecto.\n┃\n╰━━━━━━━━━━━━━━━━━━━━━━━━╯\n\n📝 Escolha a vaga: *!fazerprova*';
   return texto;
 }
 
@@ -4797,6 +4799,7 @@ try { await sock.groupParticipantsUpdate(fromAntibot, [senderAntibot], "remove")
       if (isGroup && await tratarGangue(sock, msg, from, sender, text, stanzaId, { shizukiUser, salvarShizuki, carregarJSON, FILE_SHIZUKI })) continue;
       if (isGroup && await tratarTribunal(sock, msg, from, sender, text, stanzaId, { shizukiUser, salvarShizuki })) continue;
       if (isGroup && await tratarProva(sock, msg, from, sender, text, stanzaId, { shizukiUser, salvarShizuki, acharEmprego })) continue;
+      if (isGroup && await tratarExpediente(sock, msg, from, sender, text, stanzaId, { shizukiUser, salvarShizuki })) continue;
       if (isGroup && await tratarHospital(sock, msg, from, sender, text, stanzaId, { shizukiUser, salvarShizuki })) continue;
       if (isGroup && await tratarCadeia(sock, msg, from, sender, text, stanzaId, { shizukiUser, salvarShizuki })) continue;
       if (isGroup && await tratarPos(sock, msg, from, sender, text, stanzaId, { shizukiUser, salvarShizuki })) continue;
