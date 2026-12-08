@@ -15,6 +15,9 @@ function secao(titulo, linhas) {
 
 function secoes(p) {
   return {
+    '10': secao('📰 𝐒𝐇𝐈𝐙𝐔𝐊𝐈 𝐍𝐄𝐖𝐒', [
+      `┃ 📰 *!vernoticias*`
+    ].map(l => l.replace(/!/g, p))),
     '9': secao('🏥 𝐇𝐎𝐒𝐏𝐈𝐓𝐀𝐋', [
       `┃ ❤️ *!hp* - Ver sua vida`,
       `┃ 🩺 *!consulta* - Triagem e tratamento`,
@@ -131,6 +134,7 @@ function principal(sender, u) {
 ┃ 7️⃣ 🎰 *Cassino & Jogos*
 ┃ 8️⃣ 🏆 *Rankings*
 ┃ 9️⃣ 🏥 *Hospital*
+┃ 🔟 📰 *Shizuki News*
 ┃
 ╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯`;
 }
@@ -144,7 +148,7 @@ export async function tratarMenuShizuki(sock, msg, from, sender, text, stanzaId)
   const e = estado.get(chave(sender));
   if (!e || !stanzaId || stanzaId !== e.msgId) return false;
   const t = String(text || '').trim();
-  if (!/^[0-9]$/.test(t)) return false;
+  if (!/^(10|[0-9])$/.test(t)) return false;
 
   if (t === '0') {
     const env = await sock.sendMessage(from, { text: principal(sender, e.u), mentions: [sender] }, { quoted: msg });
