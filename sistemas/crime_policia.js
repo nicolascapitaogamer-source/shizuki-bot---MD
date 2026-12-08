@@ -254,9 +254,9 @@ export async function tratarOcorrencia(sock, msg, from, sender, text, stanzaId, 
 }
 
 // ═══ EVENTOS DE RUA ═══
-const RUA_CHANCE = 0.35;
+const RUA_CHANCE = 0.15;
 const RUA_CD_USER = 4 * 60000;
-const RUA_CD_GRUPO = 2 * 60000;
+const RUA_CD_GRUPO = 5 * 60000;
 const cdUserRua = new Map();
 const cdGrupoRua = new Map();
 const pick = a => a[Math.floor(Math.random() * a.length)];
