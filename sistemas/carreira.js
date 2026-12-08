@@ -245,7 +245,7 @@ const EVO_CH = { 2: 0.9, 3: 0.75, 4: 0.55, 5: 0.35 };
 const FAMA = [[0, '🌱 Desconhecida'], [5, '🏘️ Local'], [15, '📰 Conhecida'], [35, '🌟 Famosa'], [70, '👑 Lendária']];
 const CARGOS = [['🎯', 'Vendedor'], ['📊', 'Contador'], ['👔', 'Gerente'], ['🎨', 'Designer'], ['🛡️', 'Segurança']];
 const PERK = { Vendedor: '📣 +marketing', Contador: '🧾 -fiscalização', Gerente: '💸 evolui mais barato', Designer: '🎪 +eventos', 'Segurança': '🛡️ +lucro seguro' };
-const NOMES = ['Bia', 'Caio', 'Duda', 'Léo', 'Nina', 'Tito', 'Lara', 'Rafa', 'Mel', 'Zeca', 'Pietra', 'Gui', 'Jade', 'Otto', 'Kira', 'Davi', 'Sofia', 'Bento', 'Yuri', 'Alice', 'Theo', 'Luna', 'Kaique', 'Vitória'];
+const NOMES = ['Bia', 'Caio', 'Duda', 'Léo', 'Nina', 'Tito', 'Lara', 'Rafa', 'Mel', 'Zeca', 'Pietra', 'Gui', 'Jade', 'Otto', 'Kira', 'Davi', 'Sofia', 'Bento', 'Yuri', 'Alice', 'Theo', 'Luna', 'Kaique', 'Vitória', 'Enzo', 'Clara', 'Heitor', 'Manu', 'Bruno', 'Elisa', 'Samuel', 'Aurora', 'Nico', 'Maya', 'Murilo', 'Isis', 'Dante', 'Lívia', 'Cauã', 'Helena', 'Ravi', 'Cecília', 'Igor', 'Bela'];
 const EVENTOS = [
   { e: '🎈', n: 'Festa de inauguração', c: 600, fama: 1, ch: 0.85, cx: 2 },
   { e: '🎤', n: 'Influencer na empresa', c: 1800, fama: 2, ch: 0.65, cx: 4 },
@@ -292,7 +292,7 @@ const fm = (C, e, ft) => {
 const gerar = e => {
   const usados = new Set(e.staff.map(x => x.nome)), t = tierFama(e.rep), out = [];
   let g = 0;
-  while (out.length < 3 && g++ < 60) {
+  while (out.length < 20 && g++ < 500) {
     const nome = NOMES[rnd(0, NOMES.length - 1)];
     if (usados.has(nome)) continue;
     usados.add(nome);
@@ -310,6 +310,15 @@ const eq = (e, a) => {
   else l.push('😶 Ninguém trabalha aqui ainda. Contrate!');
   l.push('', NUM[0] + ' 👤 *Contratar*', NUM[1] + ' ⬆️ *Evoluir funcionário*', NUM[2] + ' 🚪 *Dispensar*');
   return { t: T.empresa, ask: true, passo: 'equipe', l };
+};
+const cand = (u, e, cands, pag, a) => {
+  const tot = Math.max(1, Math.ceil(cands.length / 3)), p = Math.max(0, Math.min(tot - 1, pag));
+  const l = [...av(a), '👤 *Candidatos* (do melhor ao pior)', '📄 Página *' + (p + 1) + '/' + tot + '* • 👥 ' + cands.length + ' no mercado', '💰 Saldo: *' + R(u.reais) + '*', ''];
+  cands.slice(p * 3, p * 3 + 3).forEach((c, i) => l.push(NUM[i] + ' #' + (p * 3 + i + 1) + ' ' + ESTR(c.est) + ' ' + c.emoji + ' *' + c.nome + '* • ' + c.cargo, '    💵 ' + R(HIRE[c.est]) + ' • 📈 +' + Math.round(BON[c.est] * 100) + '% • ' + PERK[c.cargo]));
+  l.push('');
+  if (p < tot - 1) l.push('4️⃣ ➡️ *Próxima página*');
+  if (p > 0) l.push('5️⃣ ⬅️ *Página anterior*');
+  return { t: T.empresa, ask: true, passo: 'contratar', dados: { cands, pag: p }, l };
 };
 const fin = (u, e, a) => ({ t: T.empresa, ask: true, passo: 'fin', l: [...av(a), '💰 *Finanças de ' + e.nome + '*',
   '💼 Caixa: ' + barra(pendente(e), capCx(e)) + ' *' + R(pendente(e)) + '*', '💰 Saldo: *' + R(u.reais) + '*',
@@ -411,7 +420,7 @@ A.empresa = (u, C, S, n) => {
   if (p === 'equipe') {
     if (n === 1) {
       if (e.staff.length >= vagas(e)) return eq(e, '🚫 Equipe cheia! Expanda a empresa pra abrir vagas.');
-      const cands = gerar(e);
+      return cand(u, e, gerar(e), 0);
       return { t, ask: true, passo: 'contratar', dados: { cands }, l: ['👤 *Candidatos* (do melhor ao pior)', '💰 Saldo: *' + R(u.reais) + '*', '',
         ...cands.flatMap((c, i) => [NUM[i] + ' ' + ESTR(c.est) + ' ' + c.emoji + ' *' + c.nome + '* • ' + c.cargo, '    💵 ' + R(HIRE[c.est]) + ' • 📈 +' + Math.round(BON[c.est] * 100) + '% • ' + PERK[c.cargo]])] };
     }
@@ -428,7 +437,9 @@ A.empresa = (u, C, S, n) => {
   }
 
   if (p === 'contratar') {
-    const c = (S.dados.cands || [])[n - 1];
+    const cs = S.dados.cands || [];
+    if (n > 3) return cand(u, e, cs, (S.dados.pag || 0) + (n === 4 ? 1 : -1));
+    const c = cs[(S.dados.pag || 0) * 3 + n - 1];
     if (!c) return eq(e);
     if (e.staff.length >= vagas(e)) return eq(e, '🚫 Equipe cheia!');
     if (e.staff.some(x => x.nome === c.nome)) return eq(e, '❌ Esse candidato já foi contratado.');
@@ -522,7 +533,8 @@ export async function tratarCarreira(sock, msg, from, sender, text, stanzaId, { 
   const S = estados.get(stanzaId);
   if (!S || key(sender) !== S.dono) return false;
   const t = String(text || '').trim();
-  if (!/^[123]$/.test(t)) return false;
+  if (!/^[1-5]$/.test(t)) return false;
+  if (Number(t) > 3 && !(S.dados && S.dados.cands)) return false;
   const C = { sock, from, msg, sender, shizukiUser, salvarShizuki, D: SHIZUKI_DATA, args: S.dados && S.dados.nome ? [S.dados.nome] : [] };
   try {
     estados.delete(stanzaId);
