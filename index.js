@@ -2144,10 +2144,14 @@ function obterSaudacaoEHora() {
 const POKE_SPAWN_INTERVALO = 2 * 60 * 1000; // 2 minutos
 const POKE_SPAWN_DURACAO = 3 * 60 * 1000;   // 3 minutos pra capturar
 
+globalThis.__pokeGruposMortos = globalThis.__pokeGruposMortos || new Map();
+globalThis.__comTimeout = globalThis.__comTimeout || ((p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout-envio')), ms))]));
+
 if (!globalThis.__pokeSpawnTimer) {
   globalThis.__pokeSpawnTimer = setInterval(async () => {
     try {
-      const sock = globalThis.__sockAtual;
+      const sockBase = globalThis.__sockAtual;
+      const sock = sockBase ? { sendMessage: (j, c, o) => globalThis.__comTimeout(sockBase.sendMessage(j, c, o), 15000) } : null;
       if (!sock) return;
 
       const db = pokeSpawnDB();
@@ -2156,6 +2160,8 @@ if (!globalThis.__pokeSpawnTimer) {
       for (const grupo of Object.keys(db)) {
         const info = db[grupo];
         if (!info || !info.ativo) continue;
+        const __ate = globalThis.__pokeGruposMortos.get(grupo);
+        if (__ate && agora < __ate) continue;
 
         // Se tem um spawn ativo e já passou de 3min, remove
         if (info.atual && agora - info.criadoEm > POKE_SPAWN_DURACAO) {
@@ -2199,7 +2205,15 @@ if (!globalThis.__pokeSpawnTimer) {
               await sock.sendMessage(grupo, { text: texto });
             }
           } catch (e) {
-            console.error('Erro ao enviar spawn:', e);
+            const __msg = String((e && (e.message || e)) || '');
+            const __cod = (e && e.output && e.output.statusCode) || (e && e.data);
+            if (/forbidden|not-authorized|item-not-found|403|404/i.test(__msg) || __cod === 403 || __cod === 404) {
+              globalThis.__pokeGruposMortos.set(grupo, Date.now() + 6 * 3600000);
+              try { delete info.atual; salvarPokeSpawn(db); } catch (_) {}
+              console.log('[spawn] grupo sem acesso, pausado 6h:', grupo);
+            } else {
+              console.error('Erro ao enviar spawn:', e);
+            }
           }
         }
       }
