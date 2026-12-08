@@ -11,7 +11,8 @@ const box = (t, l) => '╭━━━〔 ' + t + ' 〕━━━╮\n┃\n' + l.map
 const INTRO = ['Marque esta mensagem e', 'responda só o número:', ''];
 const NIVEL = { 1: '🟢 Fácil', 2: '🟡 Médio', 3: '🟠 Difícil', 4: '🔴 Muito difícil', 5: '💀 Lendário' };
 export const INT_MIN = { 1: 0, 2: 10, 3: 25, 4: 45, 5: 70 };
-export const intMin = e => INT_MIN[e.nivel] ?? 0;
+export const intMin = e => e.int ?? INT_MIN[e.nivel] ?? 0;
+const needDe = e => e.need ?? NEED;
 const barra = v => { const n = Math.min(10, Math.floor(v / 10)); return '🟦'.repeat(n) + '⬜'.repeat(10 - n); };
 const falar = (sock, from, msg, t, m = []) => sock.sendMessage(from, { text: t, mentions: m }, { quoted: msg });
 
@@ -143,7 +144,7 @@ async function enviar(sock, from, msg, texto, mentions, dados, ms) {
 async function perguntar(sock, from, msg, sender, S, aviso) {
   const q = S.perguntas[S.i], emp = S.emp;
   const bar = S.hist.join('') + '⬜'.repeat(TOTAL - S.hist.length);
-  const l = [emp.emoji + ' *' + emp.nome + '* • Pergunta *' + (S.i + 1) + '/' + TOTAL + '*', bar, '✅ ' + S.acertos + ' • ❌ ' + S.erros + ' (3 erros reprova)', ''];
+  const l = [emp.emoji + ' *' + emp.nome + '* • Pergunta *' + (S.i + 1) + '/' + TOTAL + '*', bar, '✅ ' + S.acertos + ' • ❌ ' + S.erros + ' (' + (TOTAL - needDe(emp) + 1) + ' erro(s) reprova)', ''];
   if (aviso) l.push(aviso, '');
   l.push('❓ ' + q.p, '', ...INTRO, ...q.alts.map((a, i) => NUM[i] + ' ' + a), '', '⏳ _Você tem 3 minutos._');
   await enviar(sock, from, msg, box('📝 𝐏𝐑𝐎𝐕𝐀', l), [sender], S, 3 * MIN);
@@ -154,7 +155,7 @@ export async function abrirLista(sock, from, msg, sender, u, SD, pagina) {
   const paginas = Math.ceil(vagas.length / 3);
   const pg = Math.min(Math.max(1, pagina || 1), paginas);
   const lote = vagas.slice((pg - 1) * 3, pg * 3);
-  const ops = lote.flatMap((e, i) => [NUM[i] + ' ' + e.emoji + ' *' + e.nome + '*', '    ' + NIVEL[e.nivel] + ' • 🧠 exige ' + intMin(e) + ' • 💵 ' + R(e.salarioMin) + '-' + R(e.salarioMax)]);
+  const ops = lote.flatMap((e, i) => [NUM[i] + ' ' + e.emoji + ' *' + e.nome + '*', '    ' + NIVEL[e.nivel] + ' • 🧠 exige ' + intMin(e) + ' • 📝 ' + needDe(e) + '/7 • 💵 ' + R(e.salarioMin) + '-' + R(e.salarioMax)]);
   const tem = u.intelecto || 0;
   const l = ['🧠 Seu intelecto: *' + tem + '/100*', barra(tem), '📄 Página *' + pg + '/' + paginas + '*', '', ...INTRO, ...ops, '', '💡 *!fazerprova ' + (pg % paginas + 1) + '* → outras vagas', '🗑️ Sem prova: *!fazerprova gari* ou *reciclador*', '', '⏳ _Você tem 5 minutos._'];
   await enviar(sock, from, msg, box('📝 𝐏𝐑𝐎𝐕𝐀𝐒 𝐃𝐄 𝐄𝐌𝐏𝐑𝐄𝐆𝐎', l), [], { tipo: 'lista', dono: key(sender), ids: lote.map(e => e.id) }, 5 * MIN);
@@ -182,7 +183,7 @@ export async function escolher(sock, from, msg, sender, u, emp, salvarShizuki) {
   if (!(BANCO[emp.id] || []).length) return fala('⚠️ Essa vaga ainda não tem banco de perguntas.');
   const S = { tipo: 'q', dono: key(sender), emp, perguntas: montar(emp), i: 0, acertos: 0, erros: 0, hist: [] };
   ativos.set(S.dono, Date.now());
-  await perguntar(sock, from, msg, sender, S, '🎯 Acerte no mínimo *' + NEED + ' de ' + TOTAL + '*. Boa sorte!');
+  await perguntar(sock, from, msg, sender, S, '🎯 Acerte no mínimo *' + needDe(emp) + ' de ' + TOTAL + '*. Boa sorte!');
 }
 
 export async function tratarProva(sock, msg, from, sender, text, stanzaId, { shizukiUser, salvarShizuki, acharEmprego }) {
@@ -214,15 +215,15 @@ export async function tratarProva(sock, msg, from, sender, text, stanzaId, { shi
     if (ok) e.acertos++; else e.erros++;
     const aviso = ok ? '✅ *Acertou!*' : '❌ *Errou!* Era: ' + q.alts[q.certa];
     e.i++;
-    if (e.erros < 3 && e.i < TOTAL) { await perguntar(sock, from, msg, sender, e, aviso); return true; }
+    if (e.erros < TOTAL - needDe(e.emp) + 1 && e.i < TOTAL) { await perguntar(sock, from, msg, sender, e, aviso); return true; }
     ativos.delete(e.dono);
     const emp = e.emp, bar = e.hist.join('') + '⬜'.repeat(TOTAL - e.hist.length);
-    if (e.acertos >= NEED) {
+    if (e.acertos >= needDe(e.emp)) {
       u.emprego = emp.id; u.cargoDesde = Date.now(); u.ultimaProva = 0; salvarShizuki(sender, u);
       await fala(box('🎉 𝐀𝐏𝐑𝐎𝐕𝐀𝐃𝐎!', [aviso, bar, '', emp.emoji + ' Cargo: *' + emp.nome + '*', '✅ Acertos: *' + e.acertos + '/' + TOTAL + '*', '💵 Salário: ' + R(emp.salarioMin) + ' - ' + R(emp.salarioMax), '', '💡 Use *!trabalhar* pra começar.']));
     } else {
       u.ultimaProva = Date.now(); salvarShizuki(sender, u);
-      await fala(box('😢 𝐑𝐄𝐏𝐑𝐎𝐕𝐀𝐃𝐎', [aviso, bar, '', emp.emoji + ' Cargo: *' + emp.nome + '*', '❌ Acertos: *' + e.acertos + '/' + TOTAL + '* (mínimo ' + NEED + ')', '', '⏰ Tente de novo em *5 min*.', '💡 Trabalhe pra evoluir o intelecto.']));
+      await fala(box('😢 𝐑𝐄𝐏𝐑𝐎𝐕𝐀𝐃𝐎', [aviso, bar, '', emp.emoji + ' Cargo: *' + emp.nome + '*', '❌ Acertos: *' + e.acertos + '/' + TOTAL + '* (mínimo ' + needDe(emp) + ')', '', '⏰ Tente de novo em *5 min*.', '💡 Trabalhe pra evoluir o intelecto.']));
     }
   } catch (err) {
     console.log('[prova]', err.stack);

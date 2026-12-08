@@ -1380,6 +1380,8 @@ try {
     { id: 'paramedico', nome: 'Paramédico', emoji: '🚑', salarioMin: 650, salarioMax: 1000, notaMinima: 85, nivel: 4 }
   ];
   for (const v of __VAGAS_EXTRA) if (!SHIZUKI_DATA.empregos.some(e => e.id === v.id)) SHIZUKI_DATA.empregos.push(v);
+  const __AJ = { reciclador: [1, 25, 60, 0, 0], gari: [1, 50, 110, 0, 0], atendente: [2, 120, 220, 15, 5], motorista: [2, 220, 380, 20, 5], cozinheiro: [2, 260, 420, 20, 5], veterinario: [3, 550, 850, 35, 5], advogado: [3, 750, 1150, 40, 6], programador: [4, 1300, 2100, 55, 6], medico: [4, 1700, 2700, 60, 6], bombeiro: [5, 1500, 2400, 65, 6], policial: [5, 1400, 2300, 65, 6], paramedico: [5, 1900, 3000, 75, 6], ceo: [5, 3500, 6000, 90, 7] };
+  for (const e of SHIZUKI_DATA.empregos) { const a = __AJ[e.id]; if (a) { e.nivel = a[0]; e.salarioMin = a[1]; e.salarioMax = a[2]; e.int = a[3]; e.need = a[4]; e.notaMinima = a[4] ? Math.round(a[4] / 7 * 100) : 0; } }
 } catch (e) {
   console.error('❌ shizuki_data.json não encontrado!');
 }
@@ -1570,16 +1572,22 @@ function textoShizukiCity(u, jid, pushName) {
 }
 
 const INT_LISTA = { 1: 0, 2: 10, 3: 25, 4: 45, 5: 70 };
-function textoListaEmpregos() {
+function textoListaEmpregos(u) {
   const niveis = { 1: '🟢 Fácil', 2: '🟡 Médio', 3: '🟠 Difícil', 4: '🔴 Muito difícil', 5: '💀 Lendário' };
   const lista = [...SHIZUKI_DATA.empregos].sort((a, b) => a.nivel - b.nivel || a.salarioMin - b.salarioMin);
+  const tem = u ? (u.intelecto || 0) : null;
   let texto = '╭━━━〔 💼 𝐄𝐌𝐏𝐑𝐄𝐆𝐎𝐒 💼 〕━━━╮\n┃\n';
+  if (tem !== null) {
+    const n = Math.min(10, Math.floor(tem / 10));
+    texto += '┃ 🧠 *Seu intelecto:* ' + tem + '/100\n┃ ' + '🟦'.repeat(n) + '⬜'.repeat(10 - n) + '\n┃\n';
+  }
   lista.forEach(e => {
-    texto += '┃ ' + e.emoji + ' *' + e.nome + '* • ' + (niveis[e.nivel] || '') + '\n';
+    const int = e.int ?? INT_LISTA[e.nivel] ?? 0;
+    texto += '┃ ' + e.emoji + ' *' + e.nome + '* • ' + (niveis[e.nivel] || '') + (tem !== null && tem < int ? ' 🔒' : '') + '\n';
     texto += '┃    💵 ' + formatarReais(e.salarioMin) + ' - ' + formatarReais(e.salarioMax) + '\n';
-    texto += '┃    🧠 Intelecto: ' + (INT_LISTA[e.nivel] ?? 0) + ' • ' + (e.notaMinima ? '📝 Prova 5/7' : '📝 Sem prova') + '\n┃\n';
+    texto += '┃    🧠 Intelecto: ' + int + ' • ' + (e.notaMinima ? '📝 Prova ' + (e.need || 5) + '/7' : '📝 Sem prova') + '\n┃\n';
   });
-  texto += '┃ 💡 Cada *!trabalhar* aumenta o intelecto.\n┃\n╰━━━━━━━━━━━━━━━━━━━━━━━━╯\n\n📝 Escolha a vaga: *!fazerprova*';
+  texto += '┃ 🔒 = intelecto insuficiente\n┃ 💡 Cada *!trabalhar* aumenta o intelecto.\n┃\n╰━━━━━━━━━━━━━━━━━━━━━━━━╯\n\n📝 Escolha a vaga: *!fazerprova*';
   return texto;
 }
 

@@ -12,13 +12,14 @@ export default {
     if (!u.emprego) return resp('❌ Você está desempregado!\n\nUse *!fazerprova* pra escolher uma vaga.');
     const emprego = acharEmprego(u.emprego);
     if (!emprego) return resp('❌ Emprego inválido! Use *!fazerprova*.');
-    if (u.energia < 20) return resp('😴 Você está exausto!\n\nUse *!dormir* pra recuperar energia.');
+    const custoE = 10 + (emprego.nivel || 1) * 5;
+    if (u.energia < custoE) return resp('😴 Você está exausto!\n\nUse *!dormir* pra recuperar energia.');
     const cdMs = (typeof eVIP === 'function' && eVIP(sender)) ? 5 * 60 * 1000 : SHIZUKI_DATA.cooldownTrabalho;
     const cd = checarCooldown(u.ultimoTrabalho, cdMs);
     if (!cd.ok) return resp('⏰ Calma! Você já trabalhou.\n\nAguarde *' + cd.minutos + ' minuto(s)*.');
     const sal = calcularSalario(emprego, u);
     desgastarVeiculo(u, sender, 2);
-    u.energia -= 20;
+    u.energia -= custoE;
     u.ultimoTrabalho = Date.now();
     salvarShizuki(sender, u);
     return abrirExpediente(sock, from, msg, sender, emprego, sal);
