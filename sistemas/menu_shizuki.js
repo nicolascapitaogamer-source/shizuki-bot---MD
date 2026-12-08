@@ -59,8 +59,6 @@ function secoes(p) {
       `┃ 👥 *!recrutar* | *!doargangue*`,
       `┃ 🏦 *!bancogangue* | *!aliado*`,
       `┃`,
-      `┃ 👮 *Polícia:* blitz, cerco e operações`,
-      `┃ 🚧 *Eventos de rua:* assaltos e ajuda à polícia`
     ].map(l => l.replace(/!/g, p))),
     '3': secao('💼 𝐄𝐌𝐏𝐑𝐄𝐆𝐎𝐒 & 𝐂𝐀𝐑𝐑𝐄𝐈𝐑𝐀', [
       `┃ 📋 *!empregos* - Lista de vagas`,
