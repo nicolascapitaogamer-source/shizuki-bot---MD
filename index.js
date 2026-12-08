@@ -15,6 +15,7 @@ import { tratarTribunal } from './sistemas/tribunal.js';
 import { tratarProva } from './sistemas/prova.js';
 import { tratarExpediente } from './sistemas/expediente.js';
 import { tratarCarreira } from './sistemas/carreira.js';
+import { tratarVida } from './sistemas/vida.js';
 import { tratarNoticias } from './sistemas/noticias.js';
 import { tratarHospital } from './sistemas/hospital.js';
 import { tratarCadeia } from './sistemas/cadeia.js';
@@ -4832,6 +4833,7 @@ try { await sock.groupParticipantsUpdate(fromAntibot, [senderAntibot], "remove")
       if (isGroup && await tratarExpediente(sock, msg, from, sender, text, stanzaId, { shizukiUser, salvarShizuki })) continue;
       if (typeof INT_LISTA !== 'undefined') globalThis.__INT_LISTA = INT_LISTA;
       if (isGroup && await tratarCarreira(sock, msg, from, sender, text, stanzaId, { shizukiUser, salvarShizuki, SHIZUKI_DATA })) continue;
+      if (isGroup && await tratarVida(sock, msg, from, sender, text, stanzaId, { shizukiUser, salvarShizuki, SHIZUKI_DATA })) continue;
       if (isGroup && await tratarNoticias(sock, msg, from, sender, text, stanzaId, { shizukiUser })) continue;
       if (isGroup && await tratarHospital(sock, msg, from, sender, text, stanzaId, { shizukiUser, salvarShizuki })) continue;
       if (isGroup && await tratarCadeia(sock, msg, from, sender, text, stanzaId, { shizukiUser, salvarShizuki })) continue;
