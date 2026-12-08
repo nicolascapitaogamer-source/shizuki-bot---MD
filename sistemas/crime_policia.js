@@ -1,5 +1,6 @@
 import fs from 'fs';
 import { perderVida, vidaAtual, blocoVida } from './hospital.js';
+import { abrirTribunal } from './tribunal.js';
 const PENAS = { roubo: 20, assalto: 35, sequestro: 60, carro: 25, contrabando: 45, hack: 30, incendio: 70, golpe: 20 };
 const NOME = { roubo: 'Roubo', assalto: 'Assalto', sequestro: 'Sequestro', carro: 'Furto de carro', contrabando: 'Contrabando', hack: 'Hackeamento', incendio: 'Incêndio criminoso', golpe: 'Golpe' };
 const SOBE = { roubo: 12, assalto: 18, sequestro: 25, carro: 14, contrabando: 20, hack: 16, incendio: 28, golpe: 12 };
@@ -243,16 +244,12 @@ export async function tratarOcorrencia(sock, msg, from, sender, text, stanzaId, 
       await resp(caixaOcorr('💵 𝐒𝐔𝐁𝐎𝐑𝐍𝐎', ['✅ *Suborno aceito!*', '👮 ' + e.pol.nome + ' fingiu que não viu nada.', '💸 Você pagou *' + R(custo) + '*'], u));
       return true;
     }
-    u.reais = Math.max(0, (u.reais || 0) - e.ganho);
-    const min = prender(u, e.tipo, 1);
-    salvarShizuki(sender, u);
-    await resp(caixaOcorr('🚔 𝐒𝐔𝐁𝐎𝐑𝐍𝐎 𝐑𝐄𝐂𝐔𝐒𝐀𝐃𝐎', ['❌ ' + e.pol.nome + ' te algemou.', '⛓️ Pena de *' + min + ' min*', '💼 Dinheiro do crime confiscado'], u));
+    await resp('🚔 ' + e.pol.nome + ' recusou o suborno e te levou ao fórum.');
+    await abrirTribunal(sock, from, msg, sender, u, e.tipo, e.ganho);
     return true;
   }
-  u.reais = Math.max(0, (u.reais || 0) - e.ganho);
-  const min = prender(u, e.tipo, 0.6);
-  salvarShizuki(sender, u);
-  await resp(caixaOcorr('🙋 𝐑𝐄𝐍𝐃𝐈𝐂̧𝐀̃𝐎', ['✅ *Você se rendeu.*', '📉 Pena reduzida: *' + min + ' min*', '💼 Dinheiro do crime confiscado'], u));
+  await resp('🙋 Você se rendeu e a polícia te levou ao fórum.');
+  await abrirTribunal(sock, from, msg, sender, u, e.tipo, e.ganho);
   return true;
 }
 
