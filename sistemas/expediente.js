@@ -1,5 +1,6 @@
 import { perderVida } from './hospital.js';
 import { JOBS2 } from './cenas_extra.js';
+import { EV_TRAB } from './eventos_trabalho.js';
 
 const MIN = 60000;
 const NUM = ['1️⃣', '2️⃣', '3️⃣'];
@@ -78,6 +79,7 @@ export async function abrirExpediente(sock, from, msg, sender, emp, sal) {
   const base = JOBS[emp.id] || JOBS2[emp.id] || GEN(emp.nome);
   const lv = emp.nivel || 1;
   const cenas = mix(base.e).slice(0, PASSOS[lv] || 3).map(x => ({ c: x.c, o: mix(x.o) }));
+  if (Math.random() < 0.35) { const ev = EV_TRAB[Math.floor(Math.random() * EV_TRAB.length)]; cenas.splice(Math.floor(Math.random() * (cenas.length + 1)), 0, { c: ev.c, o: mix(ev.o) }); }
   const S = { dono: key(sender), emp, t: base.t, cenas, sal, i: 0, score: 0, falhas: 0, hist: [], lv, ms: (TEMPO[lv] || 5) * MIN };
   await etapa(sock, from, msg, sender, S, '🕗 Seu expediente começou!');
 }
@@ -102,7 +104,8 @@ export async function tratarExpediente(sock, msg, from, sender, text, stanzaId, 
     const aviso = (pts === 2 ? '✅ ' : pts === 1 ? '🟡 ' : '❌ ') + txt;
     if (S.i < S.cenas.length) { await etapa(sock, from, msg, sender, S, aviso); return true; }
     const ratio = S.score / (S.cenas.length * 2);
-    const mult = Math.max(0.15, ratio * 1.5 - 0.1);
+    const __u0 = shizukiUser(sender), __b0 = (__u0.burn && Date.now() - (__u0.burn.t || 0) < 2 * 3600000) ? (__u0.burn.n || 0) : 0;
+    const mult = Math.max(0.15, ratio * 1.5 - 0.1) * (1 + Math.min(100, __u0.rep || 0) / 100 * 0.2) * (__b0 >= 8 ? 0.5 : __b0 >= 5 ? 0.7 : 1);
     const pago = Math.floor(S.sal.total * mult);
     const u = shizukiUser(sender);
     u.reais = (u.reais || 0) + pago;
@@ -110,12 +113,15 @@ export async function tratarExpediente(sock, msg, from, sender, text, stanzaId, 
     u.totalTrabalhos = (u.totalTrabalhos || 0) + 1;
     const ganhoInt = ratio >= 0.8 ? 2 : ratio >= 0.5 ? 1 : 0;
     u.intelecto = Math.min(100, (u.intelecto || 0) + ganhoInt);
+    u.rep = Math.max(0, Math.min(100, (u.rep || 0) + (ratio >= 0.8 ? 2 : ratio >= 0.5 ? 1 : ratio < 0.3 ? -2 : 0)));
+    u.burn = { n: __b0 + 1, t: Date.now() };
     let dano = 0;
     if (PERIGO.includes(S.emp.id) && S.falhas) { dano = 6 * S.falhas; perderVida(u, dano); }
     salvarShizuki(sender, u);
     const nota = ratio >= 0.8 ? '🏆 Turno excelente!' : ratio >= 0.5 ? '👍 Turno razoável.' : '😬 Turno péssimo.';
     const l = [aviso, '', S.hist.join(''), nota, '⭐ Desempenho: *' + S.score + '/' + (S.cenas.length * 2) + '*', '💵 Base: *' + R(S.sal.base) + '* • x' + mult.toFixed(2), '💰 Recebeu: *' + R(pago) + '*', '🧠 Intelecto +' + ganhoInt + ' (*' + u.intelecto + '/100*)'];
     if (dano) l.push('❤️ *-' + dano + ' de vida* (erros em serviço)');
+    l.push('🏅 Reputação: *' + u.rep + '/100*' + (u.burn.n >= 6 ? ' • 💤 *cansado: salário reduzido, descanse!*' : u.burn.n >= 4 ? ' • 😮‍💨 começando a cansar' : ''));
     l.push('💰 Saldo: *' + R(u.reais) + '*', '', '⏰ Próximo turno em 10 min.');
     await fala(box('💵 𝐅𝐈𝐌 𝐃𝐎 𝐓𝐔𝐑𝐍𝐎', l));
   } catch (err) {

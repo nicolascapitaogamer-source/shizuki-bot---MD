@@ -1,0 +1,9 @@
+export const EV_TRAB = [
+  { c: '🎲 IMPREVISTO: o chefe passa e olha seu trabalho.', o: [['😎', 'Mostrar o que fez com orgulho', 2, 'O chefe elogiou na frente de todos!'], ['🙂', 'Continuar trabalhando', 1, 'Ele assentiu e seguiu.'], ['🙈', 'Fingir que está ocupado', 0, 'Ele percebeu e anotou.']] },
+  { c: '🎲 IMPREVISTO: um colega joga o serviço dele pra você.', o: [['🗣️', 'Recusar com educação', 2, 'Ele entendeu e fez o dele.'], ['🤝', 'Ajudar só uma parte', 1, 'Dividiram o serviço.'], ['😮‍💨', 'Aceitar tudo calado', 0, 'Você se sobrecarregou.']] },
+  { c: '🎲 IMPREVISTO: reunião longa e sem pauta no meio do turno.', o: [['📋', 'Propor pauta e resumir', 2, 'A reunião acabou mais rápido.'], ['🤐', 'Ficar quieto até acabar', 1, 'Perdeu tempo, mas sem problema.'], ['📱', 'Ficar no celular', 0, 'Te viram distraído.']] },
+  { c: '🎲 IMPREVISTO: pedem hora extra de última hora.', o: [['⏰', 'Aceitar combinando o pagamento', 2, 'Hora extra paga direitinho.'], ['🤷', 'Aceitar sem combinar nada', 1, 'Ficou até tarde sem acerto.'], ['🚪', 'Sair no horário sem avisar', 0, 'Deixaram uma anotação sobre você.']] },
+  { c: '🎲 IMPREVISTO: te culpam por um erro que não foi seu.', o: [['📑', 'Mostrar os registros com calma', 2, 'Provou que não foi você.'], ['🗣️', 'Explicar e pedir revisão', 1, 'Ficou em aberto.'], ['😤', 'Brigar na frente de todos', 0, 'A situação piorou.']] },
+  { c: '🎲 IMPREVISTO: um cliente importante aparece sem avisar.', o: [['🤝', 'Atender bem e chamar a chefia', 2, 'O cliente saiu satisfeito!'], ['🙂', 'Atender do jeito normal', 1, 'Tudo certo, sem destaque.'], ['😬', 'Pedir pra voltar outro dia', 0, 'O cliente foi embora irritado.']] },
+  { c: '🎲 IMPREVISTO: acaba a energia no local por alguns minutos.', o: [['🔦', 'Organizar o pessoal e usar o que tem', 2, 'Ninguém parou de produzir.'], ['⏳', 'Esperar a luz voltar', 1, 'Perdeu uns minutos.'], ['🏃', 'Aproveitar pra sumir um pouco', 0, 'Sentiram sua falta.']] }
+];

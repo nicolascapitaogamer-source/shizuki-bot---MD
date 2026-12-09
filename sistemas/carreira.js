@@ -53,7 +53,7 @@ const CURSOS = [
   { e: '🎓', n: 'Curso técnico', custo: 1200, int: 2, en: 15 },
   { e: '🏆', n: 'Especialização', custo: 4000, int: 4, en: 30 }
 ];
-const chancePromo = u => Math.min(0.85, 0.2 + Math.min(0.2, (u.totalTrabalhos || 0) / 200) + (cr(u).promoBonus || 0) + (u.intelecto || 0) / 100 * 0.15);
+const chancePromo = u => Math.min(0.85, 0.2 + Math.min(0.2, (u.totalTrabalhos || 0) / 200) + (cr(u).promoBonus || 0) + (u.intelecto || 0) / 100 * 0.15 + Math.min(100, u.rep || 0) / 100 * 0.1);
 
 M.promo = (u, C, a) => {
   const t = T.promo, e = emprego(u, C);
