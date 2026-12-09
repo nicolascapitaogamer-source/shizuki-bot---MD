@@ -1,4 +1,4 @@
-import { cursoCmd } from '../../sistemas/trabalho3.js';
+import { cursoCmd } from '../../sistemas/cursos.js';
 export default {
   nomes: ["curso"],
   async executar(__x) {

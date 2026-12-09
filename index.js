@@ -22,6 +22,7 @@ import { tratarVida2 } from './sistemas/vida2.js';
 import { tratarPets } from './sistemas/pets.js';
 import { tratarIntelecto } from './sistemas/intelecto.js';
 import { tratarTrabalho3 } from './sistemas/trabalho3.js';
+import { tratarCursos } from './sistemas/cursos.js';
 import { tratarNoticias } from './sistemas/noticias.js';
 import { tratarHospital } from './sistemas/hospital.js';
 import { tratarCadeia } from './sistemas/cadeia.js';
@@ -4843,6 +4844,7 @@ try { await sock.groupParticipantsUpdate(fromAntibot, [senderAntibot], "remove")
       if (isGroup && await tratarPets(sock, msg, from, sender, text, stanzaId, { shizukiUser, salvarShizuki })) continue;
       if (isGroup && await tratarIntelecto(sock, msg, from, sender, text, stanzaId, { shizukiUser, salvarShizuki })) continue;
       if (isGroup && await tratarTrabalho3(sock, msg, from, sender, text, stanzaId, { shizukiUser, salvarShizuki })) continue;
+      if (isGroup && await tratarCursos(sock, msg, from, sender, text, stanzaId, { shizukiUser, salvarShizuki })) continue;
       if (isGroup && await tratarNoticias(sock, msg, from, sender, text, stanzaId, { shizukiUser })) continue;
       if (isGroup && await tratarHospital(sock, msg, from, sender, text, stanzaId, { shizukiUser, salvarShizuki })) continue;
       if (isGroup && await tratarCadeia(sock, msg, from, sender, text, stanzaId, { shizukiUser, salvarShizuki })) continue;
