@@ -11,7 +11,7 @@ const fel = (u, d) => { u.felicidade = Math.max(0, Math.min(100, (u.felicidade ?
 const semEn = (u, n) => (u.energia || 0) <= 100 && (u.energia || 0) < n;
 const presoMin = u => { try { return globalThis.__presoMin ? globalThis.__presoMin(u) : 0; } catch (e) { return 0; } };
 const A = av => (av ? [av, ''] : []);
-const PETE = { hamster: '🐹', coelho: '🐇', gato: '🐈', cachorro: '🐕', furao: '🦡', papagaio: '🦜', cobra: '🐍' };
+const PETE = { hamster: '🐹', coelho: '🐇', gato: '🐈', tartaruga: '🐢', cachorro: '🐕', furao: '🦡', papagaio: '🦜', cobra: '🐍', cavalo: '🐎', lobo: '🐺', tigre: '🐅', georgie: '🐒' };
 
 const FR = {
   balada: { a: t => '╭🪩━〔 ' + t + ' 〕━🪩╮', s: '┃ ', b: '╰━━━━━━━━━━━━━━━━━━━━━━━━╯' },

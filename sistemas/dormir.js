@@ -1,4 +1,5 @@
 import { resolverCasa, efeitosCasa as fx } from './vida.js';
+import { petSeg, depressaoAtiva } from './pets.js';
 const MIN = 60000;
 const CD = 10 * MIN;
 const estados = new Map();
@@ -14,7 +15,7 @@ const TIT = '😴 𝐃𝐎𝐑𝐌𝐈𝐑';
 
 function menu(u, av) {
   const k = casaOk(u), conf = k ? (k.conforto || 0) : 0;
-  const risco = k ? Math.max(0, 12 - 4 * conf - Math.round(fx(k).seg * 100)) : 30;
+  const risco = k ? Math.max(0, 12 - 4 * conf - Math.round((fx(k).seg + petSeg(u)) * 100)) : 30;
   const l = [];
   if (av) l.push(av, '');
   l.push('⚡ Energia: ' + barra(u.energia) + ' *' + Math.min(100, u.energia || 0) + '/100*');
@@ -32,7 +33,7 @@ function dormirOp(u, op) {
   const k = casaOk(u), conf = k ? (k.conforto || 0) : 0;
   const ganho = [35, 70, 999][op - 1] + (op < 3 ? conf * 5 + fx(k).en : 0);
   const antes = u.energia || 0;
-  if (antes < 100) u.energia = Math.min(100, antes + ganho);
+  if (antes < 100) u.energia = Math.min(100, antes + (depressaoAtiva(u) && op < 3 ? Math.floor(ganho / 2) : ganho));
   u.ultimoSono = Date.now();
   const nome = ['😪 Soneca', '😴 Sono normal', '🛌 Sono profundo'][op - 1];
   const l = ['💤 Zzz...'];
@@ -42,7 +43,7 @@ function dormirOp(u, op) {
     else if (r < 0.35 + fx(k).sonho) { u.felicidade = Math.max(0, (u.felicidade || 50) - 5); l.push('😱 Pesadelo horrível... Felicidade *-5*.'); }
   }
   if (op === 3) {
-    const ch = k ? Math.max(0, 0.12 - 0.04 * conf - fx(k).seg) : 0.30;
+    const ch = k ? Math.max(0, 0.12 - 0.04 * conf - fx(k).seg - petSeg(u)) : 0.30;
     if (Math.random() < ch && (u.reais || 0) > 0) {
       const perda = Math.min(u.reais, 500, Math.max(50, Math.floor(u.reais * 0.05)));
       u.reais -= perda;
