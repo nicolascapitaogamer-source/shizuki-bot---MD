@@ -1,9 +1,28 @@
-import { vida2Cmd } from '../../sistemas/vida2.js';
+// Gerado de index.js (case 'aniversario', linha 7357)
 export default {
   nomes: ["aniversario","meuaniversario"],
   async executar(__x) {
-    const X = Object.assign({}, __x.utils, __x);
-    if (!X.isGroup) { await X.sock.sendMessage(X.from, { text: 'Esse comando só funciona em grupo.' }, { quoted: X.msg }); return; }
-    await vida2Cmd('niver', { sock: X.sock, from: X.from, msg: X.msg, sender: X.sender, shizukiUser: X.shizukiUser, salvarShizuki: X.salvarShizuki, args: X.args || [] });
+    const { shizukiUser, salvarShizuki, args, sock, from, msg, sender, isGroup } = Object.assign({}, __x.utils, __x);
+    {
+{
+            const data = (args[0] || '').trim();
+            if (!/^\d{1,2}\/\d{1,2}$/.test(data)) {
+              await sock.sendMessage(from, { text: '⚠️ Use: `!aniversario DD/MM`\nEx: `!aniversario 25/12`' }, { quoted: msg });
+              return
+            }
+            const u = shizukiUser(sender);
+            u.aniversario = data;
+            u.aniversarioGrupos = u.aniversarioGrupos || [];
+            if (isGroup && !u.aniversarioGrupos.includes(from)) {
+              u.aniversarioGrupos.push(from);
+            }
+            salvarShizuki(sender, u);
+            await sock.sendMessage(from, {
+              text: `🎂 *Aniversário salvo!*\n\n📅 Você faz aniversário em *${data}*\n👥 Grupos registrados: *${u.aniversarioGrupos.length}*\n\n💜 O bot vai avisar nesses grupos no dia!`,
+              mentions: [sender]
+            }, { quoted: msg });
+          }
+          return
+    }
   }
 };
