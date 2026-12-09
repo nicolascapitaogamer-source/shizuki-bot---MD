@@ -92,6 +92,7 @@ function secoes(p) {
       `┃ 🎯 *!metas*`,
       `┃ 💸 *!bonus*`,
       `┃ 📊 *!aumento*`,
+      `┃ 🚀 *!empreender*`,
       `┃ 🏢 *!empresa*`,
       `┃`,
       `┃ 🚧 *Em breve:* mais cargos e níveis`
