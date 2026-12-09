@@ -18,7 +18,7 @@ const CASAS = [
   { id: 'castelo', nome: 'Castelo', emoji: '🏯', preco: 30000, aluguel: 3000, bonus: 32, desc: 'Muralha, ponte e fosso.' },
   { id: 'palacio', nome: 'Palácio', emoji: '🏰', preco: 50000, aluguel: 5000, bonus: 40, desc: 'Só os maiores da cidade moram aqui.' }
 ];
-const DECOR = [
+export const DECOR = [
   { id: 'jardim', e: '🌳', n: 'Jardim', preco: 800, fx: 'sonhos +5%', sonho: 0.05 },
   { id: 'jogos', e: '🎮', n: 'Sala de jogos', preco: 1500, fx: 'visual da casa' },
   { id: 'piscina', e: '🏊', n: 'Piscina', preco: 4000, fx: 'visual da casa' },
