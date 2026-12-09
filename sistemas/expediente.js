@@ -1,6 +1,7 @@
 import { perderVida } from './hospital.js';
 import { JOBS2 } from './cenas_extra.js';
 import { EV_TRAB } from './eventos_trabalho.js';
+import { petTrab } from './pets.js';
 
 const MIN = 60000;
 const NUM = ['1️⃣', '2️⃣', '3️⃣'];
@@ -105,11 +106,12 @@ export async function tratarExpediente(sock, msg, from, sender, text, stanzaId, 
     if (S.i < S.cenas.length) { await etapa(sock, from, msg, sender, S, aviso); return true; }
     const ratio = S.score / (S.cenas.length * 2);
     const __u0 = shizukiUser(sender), __b0 = (__u0.burn && Date.now() - (__u0.burn.t || 0) < 2 * 3600000) ? (__u0.burn.n || 0) : 0;
-    const mult = Math.max(0.15, ratio * 1.5 - 0.1) * (1 + Math.min(100, __u0.rep || 0) / 100 * 0.2) * (__b0 >= 8 ? 0.5 : __b0 >= 5 ? 0.7 : 1);
+    const mult = Math.max(0.15, ratio * 1.5 - 0.1) * (1 + Math.min(100, __u0.rep || 0) / 100 * 0.2) * (1 + (__u0.aumento || 0)) * (1 + petTrab(__u0, S.emp.id)) * (__b0 >= 8 ? 0.5 : __b0 >= 5 ? 0.7 : 1);
     const pago = Math.floor(S.sal.total * mult);
     const u = shizukiUser(sender);
     u.reais = (u.reais || 0) + pago;
     u.totalGanho = (u.totalGanho || 0) + pago;
+    if (!u.bn) u.bn = { base: (u.totalGanho || 0) - pago, base13: (u.totalGanho || 0) - pago, ult: 0, ano13: 0 };
     u.totalTrabalhos = (u.totalTrabalhos || 0) + 1;
     const ganhoInt = ratio >= 0.8 ? 2 : ratio >= 0.5 ? 1 : 0;
     u.intelecto = Math.min(100, (u.intelecto || 0) + ganhoInt);
@@ -121,6 +123,7 @@ export async function tratarExpediente(sock, msg, from, sender, text, stanzaId, 
     const nota = ratio >= 0.8 ? '🏆 Turno excelente!' : ratio >= 0.5 ? '👍 Turno razoável.' : '😬 Turno péssimo.';
     const l = [aviso, '', S.hist.join(''), nota, '⭐ Desempenho: *' + S.score + '/' + (S.cenas.length * 2) + '*', '💵 Base: *' + R(S.sal.base) + '* • x' + mult.toFixed(2), '💰 Recebeu: *' + R(pago) + '*', '🧠 Intelecto +' + ganhoInt + ' (*' + u.intelecto + '/100*)'];
     if (dano) l.push('❤️ *-' + dano + ' de vida* (erros em serviço)');
+    if (petTrab(u, S.emp.id) > 0) l.push('🐾 Seu pet ajudou: *+' + Math.round(petTrab(u, S.emp.id) * 100) + '%* no salário');
     l.push('🏅 Reputação: *' + u.rep + '/100*' + (u.burn.n >= 6 ? ' • 💤 *cansado: salário reduzido, descanse!*' : u.burn.n >= 4 ? ' • 😮‍💨 começando a cansar' : ''));
     l.push('💰 Saldo: *' + R(u.reais) + '*', '', '⏰ Próximo turno em 10 min.');
     await fala(box('💵 𝐅𝐈𝐌 𝐃𝐎 𝐓𝐔𝐑𝐍𝐎', l));

@@ -1,4 +1,5 @@
 import { abrirExpediente } from '../../sistemas/expediente.js';
+import { checarBurnout } from '../../sistemas/trabalho3.js';
 
 export default {
   nomes: ['trabalhar'],
@@ -12,6 +13,7 @@ export default {
     if (!u.emprego) return resp('❌ Você está desempregado!\n\nUse *!fazerprova* pra escolher uma vaga.');
     const emprego = acharEmprego(u.emprego);
     if (!emprego) return resp('❌ Emprego inválido! Use *!fazerprova*.');
+    { const __bn = checarBurnout(u, salvarShizuki, sender); if (__bn) return resp(__bn); }
     const custoE = 10 + (emprego.nivel || 1) * 5;
     if (u.energia < custoE) return resp('😴 Você está exausto!\n\nUse *!dormir* pra recuperar energia.');
     const cdMs = (typeof eVIP === 'function' && eVIP(sender)) ? 5 * 60 * 1000 : SHIZUKI_DATA.cooldownTrabalho;

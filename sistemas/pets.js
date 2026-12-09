@@ -87,6 +87,23 @@ export function petSeg(u) {
   } catch (e) { return 0; }
 }
 export const depressaoAtiva = u => !!(u && u.depressao && Date.now() < u.depressao.curaEm);
+export function petTrab(u, emp) {
+  try {
+    if (!u || !u.pet) return 0;
+    const d = getP(u.pet.tipo); if (!d) return 0;
+    const s = proj(u.pet, true);
+    if (s.idade >= s.vida || s.zero >= 36 || s.triste) return 0;
+    let b = 0.03 + 0.005 * ((u.pet.nivel || 1) - 1);
+    const t = u.pet.tipo;
+    if (emp === 'veterinario') b += 0.07;
+    if (emp === 'policial' && (t === 'cachorro' || t === 'lobo')) b += 0.08;
+    if (emp === 'bombeiro' && t === 'cachorro') b += 0.08;
+    if (emp === 'paramedico' && (t === 'cachorro' || t === 'gato')) b += 0.05;
+    if (t === 'georgie') b += 0.08;
+    if (s.idoso) b *= 0.5;
+    return Math.min(0.2, b);
+  } catch (e) { return 0; }
+}
 
 function rendaAcum(p, def, s) {
   if (s.triste) return 0;

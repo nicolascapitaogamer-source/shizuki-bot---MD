@@ -88,6 +88,10 @@ function secoes(p) {
       `┃ 🚪 *!demitir*`,
       `┃ 🧓 *!aposentar*`,
       `┃ 🧠 *!intelecto*`,
+      `┃ 🎓 *!curso*`,
+      `┃ 🎯 *!metas*`,
+      `┃ 💸 *!bonus*`,
+      `┃ 📊 *!aumento*`,
       `┃ 🏢 *!empresa*`,
       `┃`,
       `┃ 🚧 *Em breve:* mais cargos e níveis`
