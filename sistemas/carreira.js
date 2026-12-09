@@ -173,6 +173,7 @@ A.demitir = (u, C, S, n) => {
 };
 
 // ───────────── 🧓 APOSENTADORIA ─────────────
+const mulApos = u => 1 + Math.min(0.5, Object.keys(u.diplomas || {}).length * 0.05 + Math.min(100, u.rep || 0) / 100 * 0.25);
 M.aposentar = (u, C, a) => {
   const t = T.aposentar;
   if (u.aposentado) return { t, l: [...av(a), '❌ Você já está aposentado!'] };
@@ -183,7 +184,7 @@ M.aposentar = (u, C, a) => {
     NUM[0] + ' ⏩ *Antecipada*', '    🎁 Bônus: ' + R(tr * 10),
     NUM[1] + ' 🏅 *Integral*' + (tr < 50 ? ' 🔒' : ''), '    📋 50 trabalhos • 🎁 ' + R(Math.min(20000, tr * 40)),
     NUM[2] + ' 🎓 *Mentor*' + (tr < 100 || it < 70 ? ' 🔒' : ''), '    📋 100 trabalhos + intelecto 70 • 🎁 ' + R(Math.min(50000, tr * 80)), '',
-    '💸 Pensão: *R$ 300/dia*'] };
+    '📈 Bônus extra: *+' + Math.round((mulApos(u) - 1) * 100) + '%* (diplomas e reputação)', '💸 Pensão: *R$ 300/dia*'] };
 };
 A.aposentar = (u, C, S, n) => {
   const t = T.aposentar;
@@ -193,7 +194,7 @@ A.aposentar = (u, C, S, n) => {
   if (n === 1) { nome = '⏩ Antecipada'; bonus = tr * 10; }
   else if (n === 2) { if (tr < 50) return M.aposentar(u, C, '🔒 A integral exige *50* trabalhos (você: ' + tr + ').'); nome = '🏅 Integral'; bonus = Math.min(20000, tr * 40); }
   else { if (tr < 100 || it < 70) return M.aposentar(u, C, '🔒 Mentor exige *100* trabalhos e intelecto *70*.'); nome = '🎓 Mentor'; bonus = Math.min(50000, tr * 80); }
-  u.aposentado = true; u.emprego = null; u.ultimaAposentadoria = Date.now(); u.reais = (u.reais || 0) + bonus; noticiar('emprego', C.sender, '🧓 {a} se aposentou (' + nome + ') com bônus de ' + R(bonus) + '.');
+  bonus = Math.floor(bonus * mulApos(u)); u.aposentado = true; u.emprego = null; u.ultimaAposentadoria = Date.now(); u.reais = (u.reais || 0) + bonus; noticiar('emprego', C.sender, '🧓 {a} se aposentou (' + nome + ') com bônus de ' + R(bonus) + '.');
   return { t, l: ['🎉 *Aposentado(a)!*', '', '📜 Modalidade: *' + nome + '*', '🎁 Bônus de despedida: *' + R(bonus) + '*', '💸 Pensão: *R$ 300/dia*', '💰 Saldo: *' + R(u.reais) + '*', '', '🕊️ Descanse, guerreiro(a)!'] };
 };
 
