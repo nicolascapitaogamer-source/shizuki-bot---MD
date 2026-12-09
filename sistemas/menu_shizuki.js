@@ -87,6 +87,7 @@ function secoes(p) {
       `┃ 🏖️ *!ferias*`,
       `┃ 🚪 *!demitir*`,
       `┃ 🧓 *!aposentar*`,
+      `┃ 🧠 *!intelecto*`,
       `┃ 🏢 *!empresa*`,
       `┃`,
       `┃ 🚧 *Em breve:* mais cargos e níveis`

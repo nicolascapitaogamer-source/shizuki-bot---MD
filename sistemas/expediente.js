@@ -1,4 +1,5 @@
 import { perderVida } from './hospital.js';
+import { JOBS2 } from './cenas_extra.js';
 
 const MIN = 60000;
 const NUM = ['1️⃣', '2️⃣', '3️⃣'];
@@ -74,7 +75,7 @@ async function etapa(sock, from, msg, sender, S, aviso) {
 }
 
 export async function abrirExpediente(sock, from, msg, sender, emp, sal) {
-  const base = JOBS[emp.id] || GEN(emp.nome);
+  const base = JOBS[emp.id] || JOBS2[emp.id] || GEN(emp.nome);
   const lv = emp.nivel || 1;
   const cenas = mix(base.e).slice(0, PASSOS[lv] || 3).map(x => ({ c: x.c, o: mix(x.o) }));
   const S = { dono: key(sender), emp, t: base.t, cenas, sal, i: 0, score: 0, falhas: 0, hist: [], lv, ms: (TEMPO[lv] || 5) * MIN };
