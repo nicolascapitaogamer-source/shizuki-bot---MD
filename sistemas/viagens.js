@@ -35,7 +35,6 @@ async function enviar(G, nome, d, aviso) {
 }
 
 export async function viagensCmd(G) {
-  if (viagemAtual(G)) return enviar(G, 'curtir', { fam: [] });
   const u = G.shizukiUser(G.sender);
   const marcados = G.msg.message.extendedTextMessage?.contextInfo?.mentionedJid || [];
   const todos = new Map([u.casado, ...marcados].filter(j => typeof j === 'string').map(j => [key(j), j]));
@@ -61,7 +60,7 @@ export async function tratarViagens(sock, msg, from, sender, text, stanzaId, dep
     else if (n <= 3) {
       const u = G.shizukiUser(sender), x = DEST[d.i], total = custo(u, x, CLASSES[n - 1][1], d.fam.length + 1);
       const espera = Math.ceil(((u.cooldownViagem || 0) - Date.now()) / 60000);
-      if (espera > 0) prox = ['passagem', d, '🧳 Desfaça as malas! Volte em ' + espera + ' min.'];
+      if (espera > 0 && u.viagem) prox = ['passagem', d, '🧳 Você já tem viagem! Curta em *!viajar*. Nova passagem em ' + espera + ' min.'];
       else if (u.reais < total) prox = ['passagem', d, '💸 Faltam ' + R(total - u.reais)];
       else {
         estados.delete(stanzaId);
@@ -76,7 +75,7 @@ export async function tratarViagens(sock, msg, from, sender, text, stanzaId, dep
           G.salvarShizuki(j, c);
         }
         const quem = [sender, ...d.fam].map(j => '@' + key(j)).join(' ');
-        await sock.sendMessage(from, { text: x.e + ' *BOA VIAGEM!*\n\n' + quem + '\n📍 ' + x.nome + '\n🥂 ' + CLASSES[n - 1][0] + '\n💰 ' + R(total) + '\n🛂 Passaporte carimbado!\n\n🎒 Digite *!viagens* pra curtir!', mentions: [sender, ...d.fam] }, { quoted: msg });
+        await sock.sendMessage(from, { text: x.e + ' *BOA VIAGEM!*\n\n' + quem + '\n📍 ' + x.nome + '\n🥂 ' + CLASSES[n - 1][0] + '\n💰 ' + R(total) + '\n🛂 Passaporte carimbado!\n\n🎒 Digite *!viajar* pra curtir!', mentions: [sender, ...d.fam] }, { quoted: msg });
         return true;
       }
     }
@@ -167,4 +166,9 @@ async function curtir(G, n, stanzaId) {
   }
   await enviar(G, 'curtir', { fam: [] }, aviso);
   return true;
+}
+
+export async function viajarCmd(G) {
+  if (viagemAtual(G)) return enviar(G, 'curtir', { fam: [] });
+  await G.sock.sendMessage(G.from, { text: '🧳 Você não está viajando agora.\n\n✈️ Compre sua passagem em *!viagens*' }, { quoted: G.msg });
 }
