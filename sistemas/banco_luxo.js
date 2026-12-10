@@ -81,31 +81,31 @@ function arrumar(u, id) {
 }
 
 function tela(nome, d, u, G) {
-  if (nome === 'banco') return ['🏦━━━『 𝐁𝐀𝐍𝐂𝐎 』━━━🏦', '▏', '▏💵 Carteira: *' + R(u.reais) + '*', '▏🔐 Guardado: *' + R(u.banco) + '*', '▏', '▏*1* ➜ Depositar tudo', '▏*2* ➜ Sacar tudo', '▏*3* ➜ Mais opções', '▏', '🏦━━━━━━━━━━━━━━🏦'];
-  if (nome === 'mais') return ['💳━━━『 𝐒𝐄𝐑𝐕𝐈𝐂̧𝐎𝐒 』━━━💳', '▏', '▏🧾 Dívidas: *' + R((u.dividas || []).reduce((s, x) => s + x.valor, 0)) + '*', '▏', '▏*1* ➜ Transferir ou emprestar', '▏*2* ➜ Pagar dívida', '▏*3* ➜ Voltar', '▏', '💳━━━━━━━━━━━━━━💳'];
-  if (nome === 'ajuda') return ['💸━━━『 𝐄𝐍𝐕𝐈𝐀𝐑 』━━━💸', '▏', '▏Digite marcando a pessoa:', '▏*!transferir @pessoa 100*', '▏*!emprestar @pessoa 100*', '▏', '▏*1* ➜ Voltar'];
+  if (nome === 'banco') return ['🏦━━━『 𝐁𝐀𝐍𝐂𝐎 』━━━🏦', '▏', '▏💵 Carteira: *' + R(u.reais) + '*', '▏🔐 Guardado: *' + R(u.banco) + '*', '▏', '▏1️⃣ Depositar tudo', '▏2️⃣ Sacar tudo', '▏3️⃣ Mais opções', '▏', '🏦━━━━━━━━━━━━━━🏦'];
+  if (nome === 'mais') return ['💳━━━『 𝐒𝐄𝐑𝐕𝐈𝐂̧𝐎𝐒 』━━━💳', '▏', '▏🧾 Dívidas: *' + R((u.dividas || []).reduce((s, x) => s + x.valor, 0)) + '*', '▏', '▏1️⃣ Transferir ou emprestar', '▏2️⃣ Pagar dívida', '▏3️⃣ Voltar', '▏', '💳━━━━━━━━━━━━━━💳'];
+  if (nome === 'ajuda') return ['💸━━━『 𝐄𝐍𝐕𝐈𝐀𝐑 』━━━💸', '▏', '▏Digite marcando a pessoa:', '▏*!transferir @pessoa 100*', '▏*!emprestar @pessoa 100*', '▏', '▏1️⃣ Voltar'];
   if (nome === 'invest') {
     acumular(u);
-    return ['📈 ▁▂▃▅▇ 𝐈𝐍𝐕𝐄𝐒𝐓 ▇▅▃▂▁', '┊', '┊ 💼 Aplicado: *' + R(u.investido) + '*', '┊ 🌱 Lucro: *' + R(u.rendPend) + '*', '┊ 💵 Carteira: *' + R(u.reais) + '*', '┊ ⏳ Rende 1% ao dia', '┊', '┊ *1* ▸ Investir R$ 500', '┊ *2* ▸ Investir R$ 5.000', '┊ *3* ▸ Resgatar tudo', '┊', '┊ _Outro valor: !investir 1000_'];
+    return ['📈 ▁▂▃▅▇ 𝐈𝐍𝐕𝐄𝐒𝐓 ▇▅▃▂▁', '┊', '┊ 💼 Aplicado: *' + R(u.investido) + '*', '┊ 🌱 Lucro: *' + R(u.rendPend) + '*', '┊ 💵 Carteira: *' + R(u.reais) + '*', '┊ ⏳ Rende 1% ao dia', '┊', '┊ 1️⃣ Investir R$ 500', '┊ 2️⃣ Investir R$ 5.000', '┊ 3️⃣ Resgatar tudo', '┊', '┊ _Outro valor: !investir 1000_'];
   }
-  if (nome === 'shop') return ['🛍️ ┈┈ 𝐒𝐇𝐈𝐙𝐔𝐊𝐈 𝐒𝐇𝐎𝐏 ┈┈ 🛍️', '┆', '┆ 💵 *' + R(u.reais) + '*', '┆', '┆ *1* 🚘 Veículos', '┆ *2* 🏝️ Ilhas', '┆ *3* 💎 Luxo e eletrônicos', '┆', '🛍️ ┈┈┈┈┈┈┈┈┈┈┈┈┈┈ 🛍️'];
+  if (nome === 'shop') return ['🛍️ ┈┈ 𝐒𝐇𝐈𝐙𝐔𝐊𝐈 𝐒𝐇𝐎𝐏 ┈┈ 🛍️', '┆', '┆ 💵 *' + R(u.reais) + '*', '┆', '┆ 1️⃣ 🚘 Veículos', '┆ 2️⃣ 🏝️ Ilhas', '┆ 3️⃣ 💎 Luxo e eletrônicos', '┆', '🛍️ ┈┈┈┈┈┈┈┈┈┈┈┈┈┈ 🛍️'];
   if (nome === 'lista') {
     const l = ITENS.filter(x => x.cat === d.cat), tot = Math.ceil(l.length / 3);
     d.p = (d.p + tot) % tot;
-    return ['🛒 ┈ ' + CATS[d.cat] + ' ┈ ' + (d.p + 1) + '/' + tot, '┆', ...l.slice(d.p * 3, d.p * 3 + 3).map((x, n) => '┆ *' + (n + 1) + '* ' + x.emoji + ' ' + x.nome + ' · ' + (meu(u, x.id) ? '✅ _vender_' : R(x.preco))), '┆', '┆ *4* ▶️ Próxima  *5* ◀️ Anterior', '┆ *0* 🔙 Voltar'];
+    return ['🛒 ┈ ' + CATS[d.cat] + ' ┈ ' + (d.p + 1) + '/' + tot, '┆', ...l.slice(d.p * 3, d.p * 3 + 3).map((x, n) => '┆ ' + (n + 1) + '️⃣ ' + x.emoji + ' ' + x.nome + ' · ' + (meu(u, x.id) ? '✅ _vender_' : R(x.preco))), '┆', '┆ 4️⃣ ▶️ Próxima  5️⃣ ◀️ Anterior', '┆ 0️⃣ 🔙 Voltar'];
   }
   if (nome === 'conf') {
     const it = item(d.id), tem = meu(u, d.id);
-    return ['🧾 ┈┈ 𝐂𝐀𝐈𝐗𝐀 ┈┈ 🧾', '┆', '┆ ' + it.emoji + ' *' + it.nome + '*', '┆ ' + (tem ? '💰 Venda: ' + R(venda(u, d.id)) : '🏷️ Preço: ' + R(it.preco)), '┆', '┆ *1* ✅ ' + (tem ? 'Vender' : 'Comprar'), '┆ *2* 🔙 Voltar'];
+    return ['🧾 ┈┈ 𝐂𝐀𝐈𝐗𝐀 ┈┈ 🧾', '┆', '┆ ' + it.emoji + ' *' + it.nome + '*', '┆ ' + (tem ? '💰 Venda: ' + R(venda(u, d.id)) : '🏷️ Preço: ' + R(it.preco)), '┆', '┆ 1️⃣ ✅ ' + (tem ? 'Vender' : 'Comprar'), '┆ 2️⃣ 🔙 Voltar'];
   }
   if (nome === 'garagem') {
     const l = garagem(u);
-    if (!l.length) return ['🏁▀▄▀▄『 𝐆𝐀𝐑𝐀𝐆𝐄𝐌 』▄▀▄▀🏁', '┃', '┃ 📭 Garagem vazia.', '┃ *1* 🛒 Ver veículos'];
+    if (!l.length) return ['🏁▀▄▀▄『 𝐆𝐀𝐑𝐀𝐆𝐄𝐌 』▄▀▄▀🏁', '┃', '┃ 📭 Garagem vazia.', '┃ 1️⃣ 🛒 Ver veículos'];
     d.i = (d.i || 0) % l.length;
     const x = l[d.i], it = item(idDe(x)), v = vida(x), c = Math.round(v / 20);
-    return ['🏁▀▄▀▄『 𝐆𝐀𝐑𝐀𝐆𝐄𝐌 』▄▀▄▀🏁', '┃ ' + (d.i + 1) + ' de ' + l.length, '┃', '┃ ' + it.emoji + ' *' + it.nome + '*', '┃ ' + '▰'.repeat(c) + '▱'.repeat(5 - c) + ' ' + v + '%', '┃', '┃ *1* 🔧 Arrumar (' + R(conserto(x)) + ')', '┃ *2* 💰 Vender', '┃ *3* ⏭️ Próximo veículo', '┃', '🏁▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄🏁'];
+    return ['🏁▀▄▀▄『 𝐆𝐀𝐑𝐀𝐆𝐄𝐌 』▄▀▄▀🏁', '┃ ' + (d.i + 1) + ' de ' + l.length, '┃', '┃ ' + it.emoji + ' *' + it.nome + '*', '┃ ' + '▰'.repeat(c) + '▱'.repeat(5 - c) + ' ' + v + '%', '┃', '┃ 1️⃣ 🔧 Arrumar (' + R(conserto(x)) + ')', '┃ 2️⃣ 💰 Vender', '┃ 3️⃣ ⏭️ Próximo veículo', '┃', '🏁▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄🏁'];
   }
-  return ['🤝━━『 𝐄𝐌𝐏𝐑𝐄́𝐒𝐓𝐈𝐌𝐎 』━━🤝', '▏', '▏' + at(d.de) + ' quer emprestar', '▏*' + R(d.valor) + '* pra ' + at(d.para), '▏🧾 Devolver: *' + R(d.valor * 1.1) + '*', '▏', '▏*1* ✅ Aceitar', '▏*2* ❌ Recusar'];
+  return ['🤝━━『 𝐄𝐌𝐏𝐑𝐄́𝐒𝐓𝐈𝐌𝐎 』━━🤝', '▏', '▏' + at(d.de) + ' quer emprestar', '▏*' + R(d.valor) + '* pra ' + at(d.para), '▏🧾 Devolver: *' + R(d.valor * 1.1) + '*', '▏', '▏1️⃣ ✅ Aceitar', '▏2️⃣ ❌ Recusar'];
 }
 
 async function enviar(G, nome, d = {}, aviso, dono = G.sender) {
