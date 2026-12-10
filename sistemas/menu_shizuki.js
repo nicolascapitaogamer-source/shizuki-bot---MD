@@ -99,11 +99,9 @@ function secoes(p) {
     ].map(l => l.replace(/!/g, p))),
     '4': secao('🏦 𝐁𝐀𝐍𝐂𝐎 & 𝐋𝐔𝐗𝐎', [
       `┃ 🏦 *!banco*`,
-      `┃ 💸 *!transferir*`,
-      `┃ 🤝 *!emprestar*`,
-      `┃ 📈 *!investir* | *!resgatar*`,
-      `┃ 🛒 *!comprarloja* | *!vender*`,
-      `┃ 🚘 *!meusveiculos* | *!arrumar*`,
+      `┃ 📈 *!investir*`,
+      `┃ 🛒 *!comprarloja*`,
+      `┃ 🚘 *!meusveiculos*`,
       `┃`,
       `┃ 🚧 *Em breve:* mais carros e viagens de luxo`
     ].map(l => l.replace(/!/g, p))),
