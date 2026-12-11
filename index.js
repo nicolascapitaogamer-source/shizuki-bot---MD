@@ -276,14 +276,14 @@ async function montarMarca(sock, from, isGroup, pushName) {
   const autor = '╭ 👤 ' + pushName + '\n├ 👑 Criador: ' + __CRIADOR + '\n├ 🛠 Dono: ' + __DONO + '\n╰ 👥 ' + grupo;
   return [pack, autor];
 }
-function criarSticker(buffer, isVideo, pack, author) {
+function criarSticker(buffer, isVideo, pack, author, quadrada) {
   return new Promise((resolve, reject) => {
     const id = Date.now() + '_' + Math.floor(Math.random() * 1000);
     const entrada = `./tmp_${id}.${isVideo ? 'mp4' : 'jpg'}`;
     const saida = `./tmp_${id}.webp`;
     fs.writeFileSync(entrada, buffer);
 
-    let filtro = 'scale=512:512:force_original_aspect_ratio=decrease,format=rgba,pad=512:512:(ow-iw)/2:(oh-ih)/2:color=black@0';
+    let filtro = quadrada ? 'scale=512:512:force_original_aspect_ratio=increase,crop=512:512,format=rgba' : 'scale=512:512:force_original_aspect_ratio=decrease,format=rgba,pad=512:512:(ow-iw)/2:(oh-ih)/2:color=black@0';
     const argsFF = ['-y', '-i', entrada];
     if (isVideo) {
       filtro = 'fps=12,' + filtro;

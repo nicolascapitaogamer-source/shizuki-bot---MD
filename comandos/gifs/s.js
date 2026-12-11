@@ -27,7 +27,7 @@ export default {
                 bufferS = Buffer.concat([bufferS, chunk]);
               }
 
-              const figurinha = await criarSticker(bufferS, !!vidS, ...(await montarMarca(sock, from, isGroup, pushName)));
+              const figurinha = await criarSticker(bufferS, !!vidS, ...(await montarMarca(sock, from, isGroup, pushName)).slice(0, 2), true);
               await sock.sendMessage(from, { text: `@${sender.split('@')[0]} ${sortearFrase()}`, mentions: [sender] }, { quoted: msg });
               await sock.sendMessage(from, { sticker: figurinha }, { quoted: msg });
             } catch (err) {
