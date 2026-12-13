@@ -109,6 +109,7 @@ function telaInsta(nome, d, G) {
   if (nome === 'postar') return ['✍️ ┈ 𝐏𝐎𝐒𝐓𝐀𝐑 ┈ ✍️', '┆', '┆ ' + N(1) + ' 📝 Escrever', '┆ ' + N(2) + ' 🌴 Flex de viagem', '┆ ' + N(3) + ' 💎 Flex de patrimônio', '┆ ' + N(0) + ' 🔙 Voltar'];
   if (nome === 'postartxt') return ['📝 ┈ 𝐍𝐎𝐕𝐎 𝐏𝐎𝐒𝐓 ┈ 📝', '┆', '┆ ✍️ Responda esta mensagem com', '┆ o texto (até 200 caracteres).'];
   if (nome === 'fofoca') return ['🔥 ┈ 𝐅𝐎𝐅𝐎𝐂𝐀 ┈ 🔥', '┆', '┆ 🗣️ Responda esta mensagem', '┆ *marcando a pessoa* e contando', '┆ a fofoca.', '┆ Ex: @fulano furou a fila', '┆', '┆ 💸 Custa R$ 100'];
+  if (nome === 'usuario') return ['🏷️ ┈ 𝐍𝐎𝐕𝐎 @ ┈ 🏷️', '┆', '┆ ✍️ Responda esta mensagem com', '┆ o novo usuário (3 a 16 letras,', '┆ números, ponto ou _).', '┆ ⏳ Só 1 troca a cada 24 h.'];
   if (nome === 'bio') return ['✏️ ┈ 𝐁𝐈𝐎 ┈ ✏️', '┆', '┆ ✍️ Responda esta mensagem com', '┆ a sua nova bio (até 60 letras).'];
   if (nome === 'achar') {
     const lista = Object.entries(db.contas).filter(([x]) => x !== k).sort((a, b) => seguidores(db, b[0]) - seguidores(db, a[0]));
@@ -117,7 +118,7 @@ function telaInsta(nome, d, G) {
     return ['🔎 ┈ 𝐃𝐄𝐒𝐂𝐎𝐁𝐑𝐈𝐑 ' + (P.p + 1) + '/' + P.tot + ' ┈ 🔎', '┆', ...corpo, '┆', '┆ _Número = seguir ou deixar de seguir_', '┆ ' + N(4) + ' ▶️  ' + N(5) + ' ◀️  ' + N(0) + ' 🔙'];
   }
   const w = (c.patro || 0) + 3 * H - Date.now();
-  return ['👤 ┈ 𝐏𝐄𝐑𝐅𝐈𝐋 ┈ 👤', '┆', '┆ *@' + c.user + '*', '┆ 💬 ' + (c.bio || '_sem bio_'), '┆ 👥 ' + seguidores(db, k) + ' · ❤️ ' + curtidas(db, k) + ' · 🔥 fama ' + (c.fama || 0), '┆ 💼 Patrocínio: ' + (w > 0 ? 'em ' + Math.ceil(w / MIN) + ' min' : '✅ pronto'), '┆', '┆ ' + N(1) + ' 💼 Receber patrocínio', '┆ ' + N(2) + ' ✏️ Mudar bio', '┆ ' + N(3) + ' 🔙 Voltar'];
+  return ['👤 ┈ 𝐏𝐄𝐑𝐅𝐈𝐋 ┈ 👤', '┆', '┆ *@' + c.user + '*', '┆ 💬 ' + (c.bio || '_sem bio_'), '┆ 👥 ' + seguidores(db, k) + ' · ❤️ ' + curtidas(db, k) + ' · 🔥 fama ' + (c.fama || 0), '┆ 💼 Patrocínio: ' + (w > 0 ? 'em ' + Math.ceil(w / MIN) + ' min' : '✅ pronto'), '┆', '┆ ' + N(1) + ' 💼 Receber patrocínio', '┆ ' + N(2) + ' ✏️ Mudar bio', '┆ ' + N(3) + ' 🔙 Voltar', '┆ ' + N(4) + ' 🏷️ Mudar @usuário'];
 }
 async function agirInsta(nome, n, d, G) {
   const db = lerDB(), k = key(G.sender), c = db.contas[k];
@@ -191,6 +192,7 @@ async function agirInsta(nome, n, d, G) {
     return ['achar', { p: P.p }, salva((seg ? '➖ Deixou de seguir @' : '➕ Agora você segue @') + alvo[1].user)];
   }
   if (nome === 'perfil') {
+    if (n === 4) return ['usuario', {}];
     if (n === 3) return ['home', {}];
     if (n === 2) return ['bio', {}];
     if (n === 1) {
@@ -202,6 +204,15 @@ async function agirInsta(nome, n, d, G) {
       return ['perfil', {}, salva('💼 Patrocínio recebido: +' + R(pay))];
     }
     return null;
+  }
+  if (nome === 'usuario') {
+    const w = (c.ultU || 0) + 24 * H - Date.now();
+    if (w > 0) return ['perfil', {}, '⏳ Você só pode trocar o @ de novo em ' + Math.ceil(w / MIN) + ' min.'];
+    const user = String(n).toLowerCase().replace(/^@/, '').trim();
+    if (!/^[a-z0-9._]{3,16}$/.test(user)) return ['usuario', {}, '⚠️ Usuário inválido.'];
+    if (Object.values(db.contas).some(x => x.user === user)) return ['usuario', {}, '😕 Esse usuário já existe.'];
+    c.user = user; c.ultU = Date.now();
+    return ['perfil', {}, salva('🏷️ Agora você é @' + user)];
   }
   if (nome === 'bio') { c.bio = limpa(n).slice(0, 60); return ['perfil', {}, salva('✏️ Bio atualizada!')]; }
   return null;
@@ -297,7 +308,7 @@ function agirMuseu(nome, n, d, G) {
 
 // ═══ MOTOR ═══
 const MOD = { ilha: { tela: telaIlha, agir: agirIlha }, insta: { tela: telaInsta, agir: agirInsta }, museu: { tela: telaMuseu, agir: agirMuseu } };
-const LIVRE = new Set(['criar', 'postartxt', 'fofoca', 'bio']);
+const LIVRE = new Set(['criar', 'postartxt', 'fofoca', 'bio', 'usuario']);
 
 async function enviar(G, mod, nome, d = {}, aviso) {
   const l = MOD[mod].tela(nome, d, G);
