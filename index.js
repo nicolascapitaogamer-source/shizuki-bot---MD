@@ -24,6 +24,7 @@ import { tratarIntelecto } from './sistemas/intelecto.js';
 import { tratarBancoLuxo } from './sistemas/banco_luxo.js';
 import { tratarViagens } from './sistemas/viagens.js';
 import { tratarLuxo3 } from './sistemas/luxo3.js';
+import { motivoBloqueio } from './sistemas/bloqueio_db.js';
 import { tratarTrabalho3 } from './sistemas/trabalho3.js';
 import { tratarCursos } from './sistemas/cursos.js';
 import { tratarEmpreender } from './sistemas/empreender.js';
@@ -5039,6 +5040,11 @@ if (JSON.stringify(msgAny).includes('tatus')) console.log('[AS-DBG] sender:', se
             await sock.sendMessage(from, { text: '⛔ Este grupo não tem aluguel ativo. Fale com o dono para alugar o bot: https://wa.me/' + __NUM_DONO + '' }, { quoted: msg });
             continue;
           }
+        }
+        const bloqGlobal = motivoBloqueio(canonicoCmd(command));
+        if (bloqGlobal) {
+          await sock.sendMessage(from, { text: '🚫 O comando *!' + command + '* está bloqueado no momento.\n📝 Motivo: ' + bloqGlobal.motivo }, { quoted: msg });
+          continue;
         }
         const bloqueadosG = carregarJSON(FILE_BLOCK)[from];
         if (isGroup && Array.isArray(bloqueadosG) && bloqueadosG.includes(canonicoCmd(command))) {
