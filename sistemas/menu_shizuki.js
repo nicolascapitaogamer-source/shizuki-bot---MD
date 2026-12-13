@@ -103,7 +103,10 @@ function secoes(p) {
       `┃ 🛒 *!comprarloja*`,
       `┃ 🚘 *!meusveiculos*`,
       `┃ ✈️ *!viagens*`,
-      `┃ 🌴 *!viajar*`
+      `┃ 🌴 *!viajar*`,
+      `┃ 🏝️ *!minhailha*`,
+      `┃ 📸 *!shizugram*`,
+      `┃ 🏛️ *!museu*`
     ].map(l => l.replace(/!/g, p))),
     '5': secao('🌾 𝐅𝐀𝐙𝐄𝐍𝐃𝐀 & 𝐏𝐄𝐒𝐂𝐀', [
       `┃ 🎣 *!pescar*`,

@@ -6,7 +6,7 @@ const R = n => 'R$ ' + Math.floor(n || 0).toLocaleString('pt-BR');
 const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '').toLowerCase();
 
 const I = (id, emoji, nome, preco, cat) => ({ id, emoji, nome, preco, cat });
-const ITENS = [
+export const ITENS = [
   I('bicicleta','🚲','Bike Elétrica',2500,'v'),
   I('patinete','🛴','Patinete Turbo',4000,'v'),
   I('moto','🏍️','Moto Esportiva',18000,'v'),
