@@ -1,3 +1,4 @@
+import { lerBloq } from './bloqueio_db.js';
 import { getPrefixo } from '../prefixo.js';
 
 const estado = new Map();
@@ -161,6 +162,11 @@ function principal(sender, u) {
 ╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯`;
 }
 
+export function comandosDaSecao(n) {
+  const t = secoes('!')[String(n)];
+  return t ? [...new Set([...t.matchAll(/!([a-z0-9]+)/gi)].map(m => m[1].toLowerCase()))] : null;
+}
+
 export async function abrirMenuShizuki(sock, from, msg, sender, u) {
   const env = await sock.sendMessage(from, { text: principal(sender, u), mentions: [sender] }, { quoted: msg });
   estado.set(chave(sender), { secao: 'principal', msgId: env.key.id, u });
@@ -182,8 +188,10 @@ export async function tratarMenuShizuki(sock, msg, from, sender, text, stanzaId)
     estado.set(chave(sender), { secao: 'principal', msgId: env.key.id, u: e.u });
     return true;
   }
-  const txt = secoes(getPrefixo(from))[t];
+  let txt = secoes(getPrefixo(from))[t];
   if (!txt) return false;
+  const bs = lerBloq().secoes[t];
+  if (bs) txt = txt.replace('┃\n', () => '┃\n┃ 🚫 *SEÇÃO BLOQUEADA*\n┃ 📝 ' + bs.motivo + '\n┃\n');
   const env = await sock.sendMessage(from, { text: txt }, { quoted: msg });
   estado.set(chave(sender), { secao: t, msgId: env.key.id, u: e.u });
   return true;

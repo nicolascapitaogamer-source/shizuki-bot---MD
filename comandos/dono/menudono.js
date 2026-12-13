@@ -20,6 +20,10 @@ export default {
               '┃ 🌸◗ ' + prefixoAtual + 'rmaudio\n' +
               '┃ 🌸◗ ' + prefixoAtual + 'blockcmdg [comando]\n' +
               '┃ 🌸◗ ' + prefixoAtual + 'unblockcmdg [comando]\n' +
+              '┃ 🌸◗ ' + prefixoAtual + 'bloquear [cmd ou secao N] [motivo]\n' +
+              '┃ 🌸◗ ' + prefixoAtual + 'desbloquear [cmd ou secao N]\n' +
+              '┃ 🌸◗ ' + prefixoAtual + 'bloqueados\n' +
+              '┃ 🌸◗ ' + prefixoAtual + 'anunciar [texto]\n' +
               '┃ 🌸◗ ' + prefixoAtual + 'addpokecoin [qtd] @pessoa\n' +
               '┃ 🌸◗ ' + prefixoAtual + 'channel [link]\n' +
               '┃ 🌸◗ ' + prefixoAtual + 'addcomandovip <comando>\n' +
