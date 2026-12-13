@@ -37,11 +37,11 @@ export default {
         if (audio.ok) break;
         tent++;
         console.error('[play] tentativa ' + tent + ' falhou:', JSON.stringify({ erro: audio.erro, status: audio.status, msg: audio.msg }));
-        if (tent < 3) await new Promise(r => setTimeout(r, 3000));
+        if (tent < 3) await new Promise(r => setTimeout(r, audio.status === 504 ? 10000 : 3000));
       }
       if (!audio.ok) {
         const motivo = audio.status ? 'a API respondeu erro ' + audio.status : audio.msg ? 'a API não respondeu a tempo' : 'a API devolveu um áudio vazio';
-        return dizer('❌ Não consegui baixar o áudio (' + motivo + ').\n💡 Tente de novo ou use o nome do cantor junto.');
+        return dizer(audio.status === 504 ? '⏳ A API de músicas está lenta agora.\n💡 Tente de novo em 1 minuto. Se for a mesma música, a segunda vez costuma ir mais rápido.' : '❌ Não consegui baixar o áudio (' + motivo + ').\n💡 Tente de novo ou use o nome do cantor junto.');
       }
       await sock.sendMessage(from, { audio: audio.buffer, mimetype: 'audio/mpeg', fileName: 'musica.mp3' }, { quoted: msg });
     } catch (e) {
