@@ -30,8 +30,19 @@ export default {
         await sock.sendMessage(from, { image: { url: item.thumb }, caption: capa }, { quoted: msg });
       } catch (e) { await dizer(capa); }
 
-      const audio = await apiBronxys.playAudio(q);
-      if (!audio.ok) return dizer('❌ Não consegui baixar o áudio.');
+      let audio, tent = 0;
+      const nomes = [q, (item.titulo || q)];
+      while (tent < 3) {
+        audio = await apiBronxys.playAudio(nomes[tent === 2 ? 1 : 0]);
+        if (audio.ok) break;
+        tent++;
+        console.error('[play] tentativa ' + tent + ' falhou:', JSON.stringify({ erro: audio.erro, status: audio.status, msg: audio.msg }));
+        if (tent < 3) await new Promise(r => setTimeout(r, 3000));
+      }
+      if (!audio.ok) {
+        const motivo = audio.status ? 'a API respondeu erro ' + audio.status : audio.msg ? 'a API não respondeu a tempo' : 'a API devolveu um áudio vazio';
+        return dizer('❌ Não consegui baixar o áudio (' + motivo + ').\n💡 Tente de novo ou use o nome do cantor junto.');
+      }
       await sock.sendMessage(from, { audio: audio.buffer, mimetype: 'audio/mpeg', fileName: 'musica.mp3' }, { quoted: msg });
     } catch (e) {
       console.error('Erro play:', e.message);
