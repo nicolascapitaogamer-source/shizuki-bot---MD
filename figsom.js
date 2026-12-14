@@ -230,6 +230,7 @@ function criarComando(modo) {
             if (!audioMsg) {
               const prep = await prepareWAMessageMedia({ audio, mimetype: 'audio/ogg; codecs=opus' }, { upload: sock.waUploadToServer });
               audioMsg = prep?.audioMessage;
+              if (audioMsg) { audioMsg.seconds = Math.max(1, Math.round(fonte.seconds || 1)); audioMsg.ptt = true; }
               if (!audioMsg) throw new Error('não consegui preparar o áudio extraído do vídeo.');
             }
             await enviarFigComAudio(sock, chat, webp, audioMsg, animado);
