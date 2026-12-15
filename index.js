@@ -4152,14 +4152,12 @@ ui.conectado({ numero: (sock.user?.id || '').split(':')[0].split('@')[0], dono: 
     }
   });
 
-  setInterval(async () => {
+  if (globalThis.__intAgenda) clearInterval(globalThis.__intAgenda);
+  globalThis.__intAgenda = setInterval(async () => {
     try {
       const agora = new Date();
-      const horaAtualStr = agora.toLocaleTimeString('pt-BR', { 
-        timeZone: 'America/Sao_Paulo', 
-        hour: '2-digit', 
-        minute: '2-digit' 
-      });
+      const _pp = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(agora);
+      const horaAtualStr = _pp.find(x => x.type === 'hour').value + ':' + _pp.find(x => x.type === 'minute').value;
 
       let agendamentos = carregarJSON(FILE_SCHEDULES);
       let alterado = false;
@@ -4167,7 +4165,9 @@ ui.conectado({ numero: (sock.user?.id || '').split(':')[0].split('@')[0], dono: 
       const diaAtualStr = agora.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
       for (const key of Object.keys(agendamentos)) {
         const item = agendamentos[key];
-        if (item.horario === horaAtualStr && item.ultimoDisparo !== diaAtualStr) {
+        const _mi = String(item.horario || '').match(/^(\d{1,2}):(\d{2})$/);
+        const _df = _mi ? (Number(horaAtualStr.slice(0, 2)) * 60 + Number(horaAtualStr.slice(3, 5))) - (Number(_mi[1]) * 60 + Number(_mi[2])) : -1;
+        if (_df >= 0 && _df <= 2 && item.ultimoDisparo !== diaAtualStr) {
           try {
             if (item.tipo === 'open') {
               await sock.groupSettingUpdate(item.groupId, 'not_announcement');
@@ -4182,11 +4182,15 @@ ui.conectado({ numero: (sock.user?.id || '').split(':')[0].split('@')[0], dono: 
                 mentions: [item.adm]
               });
             }
+            item.ultimoDisparo = diaAtualStr;
+            item.tentativas = 0;
+            alterado = true;
           } catch (e) {
-            console.error('Erro ao executar agendamento de grupo:', e);
+            console.error('Erro ao executar agendamento de grupo:', item.groupId, e?.message || e);
+            item.tentativas = (item.tentativas || 0) + 1;
+            if (item.tentativas >= 3) { item.ultimoDisparo = diaAtualStr; item.tentativas = 0; }
+            alterado = true;
           }
-          item.ultimoDisparo = diaAtualStr;
-          alterado = true;
         }
       }
 
