@@ -5,7 +5,7 @@ export default {
     const { sock, from, msg } = Object.assign({}, __x.utils, __x);
     {
 {
-            const mf = await import('../.././figsom.js');
+            const mf = await import('../../sistemas/figsom_audio.js');
             await mf.executar({ sock, from, msg });
           }
           return
