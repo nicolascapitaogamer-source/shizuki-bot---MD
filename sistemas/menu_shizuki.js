@@ -101,6 +101,7 @@ function secoes(p) {
     '4': secao('🏦 𝐁𝐀𝐍𝐂𝐎 & 𝐋𝐔𝐗𝐎', [
       `┃ 🏦 *!banco*`,
       `┃ 📈 *!investir*`,
+      `┃ 📊 *!carteira*`,
       `┃ 🛒 *!comprarloja*`,
       `┃ 🚘 *!meusveiculos*`,
       `┃ ✈️ *!viagens*`,

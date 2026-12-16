@@ -1,5 +1,6 @@
 const estados = new Map();
 const DIA = 86400000;
+const TAXA = 0.03, LIMITE_INV = 10000000;
 const key = j => String(j || '').split('@')[0].split(':')[0];
 const at = j => '@' + key(j);
 const R = n => 'R$ ' + Math.floor(n || 0).toLocaleString('pt-BR');
@@ -68,7 +69,7 @@ function render(u) {
 }
 function acumular(u) {
   const agora = Date.now();
-  if (u.investido > 0) u.rendPend = (u.rendPend || 0) + u.investido * 0.01 * (agora - (u.ultimoRendimento || agora)) / DIA;
+  if (u.investido > 0) u.rendPend = (u.rendPend || 0) + u.investido * TAXA * (agora - (u.ultimoRendimento || agora)) / DIA;
   u.ultimoRendimento = agora;
 }
 function banco(u, acao, v) {
@@ -85,14 +86,15 @@ function banco(u, acao, v) {
 function investir(u, v) {
   if (!v || v < 100) return '⚠️ Mínimo: R$ 100';
   if (v > u.reais) return '💸 Saldo insuficiente!';
-  acumular(u); u.reais -= v; u.investido = (u.investido || 0) + v;
+  if ((u.investido || 0) + v > LIMITE_INV) return '🛑 Limite de ' + R(LIMITE_INV) + ' investidos.';
+  acumular(u); if (!(u.investido > 0)) u.investDesde = Date.now(); u.reais -= v; u.investido = (u.investido || 0) + v;
   return '✅ Investido: *' + R(v) + '*';
 }
 function resgatar(u) {
   if (!(u.investido > 0)) return '❌ Você não tem investimento.';
   acumular(u);
   const lucro = Math.floor(u.rendPend || 0), total = u.investido + lucro;
-  u.reais += total; u.investido = 0; u.rendPend = 0;
+  u.reais += total; u.rendTotal = (u.rendTotal || 0) + lucro; u.investido = 0; u.rendPend = 0; u.investDesde = 0;
   return '💰 Resgatado: *' + R(total) + '* (lucro ' + R(lucro) + ')';
 }
 function comprar(u, id) {
@@ -123,9 +125,14 @@ function tela(nome, d, u, G) {
   if (nome === 'banco') return ['🏦━━━『 𝐁𝐀𝐍𝐂𝐎 』━━━🏦', '▏', '▏💵 Carteira: *' + R(u.reais) + '*', '▏🔐 Guardado: *' + R(u.banco) + '*', '▏', '▏1️⃣ Depositar tudo', '▏2️⃣ Sacar tudo', '▏3️⃣ Mais opções', '▏', '🏦━━━━━━━━━━━━━━🏦'];
   if (nome === 'mais') return ['💳━━━『 𝐒𝐄𝐑𝐕𝐈𝐂̧𝐎𝐒 』━━━💳', '▏', '▏🧾 Dívidas: *' + R((u.dividas || []).reduce((s, x) => s + x.valor, 0)) + '*', '▏', '▏1️⃣ Transferir ou emprestar', '▏2️⃣ Pagar dívida', '▏3️⃣ Voltar', '▏', '💳━━━━━━━━━━━━━━💳'];
   if (nome === 'ajuda') return ['💸━━━『 𝐄𝐍𝐕𝐈𝐀𝐑 』━━━💸', '▏', '▏Digite marcando a pessoa:', '▏*!transferir @pessoa 100*', '▏*!emprestar @pessoa 100*', '▏', '▏1️⃣ Voltar'];
+  if (nome === 'carteira') {
+    acumular(u);
+    const dias = u.investDesde ? Math.floor((Date.now() - u.investDesde) / DIA) : 0;
+    return ['📊 ┈ 𝐂𝐀𝐑𝐓𝐄𝐈𝐑𝐀 ┈ 📊', '┆', '┆ 💼 Investido: *' + R(u.investido) + '*', '┆ 🌱 Rendeu até agora: *' + R(u.rendPend) + '*', '┆ 🏆 Total já ganho: *' + R(u.rendTotal) + '*', '┆ 📈 Taxa: *3% ao dia*', '┆ 💰 Rende por dia: *' + R((u.investido || 0) * TAXA) + '*', '┆ 📅 Investindo há *' + dias + '* dia(s)', '┆', '┆ ' + N(1) + ' 💰 Resgatar tudo', '┆ ' + N(2) + ' ➕ Investir R$ 5.000', '┆ ' + N(3) + ' 🔙 Voltar'];
+  }
   if (nome === 'invest') {
     acumular(u);
-    return ['📈 ▁▂▃▅▇ 𝐈𝐍𝐕𝐄𝐒𝐓 ▇▅▃▂▁', '┊', '┊ 💼 Aplicado: *' + R(u.investido) + '*', '┊ 🌱 Lucro: *' + R(u.rendPend) + '*', '┊ 💵 Carteira: *' + R(u.reais) + '*', '┊ ⏳ Rende 1% ao dia', '┊', '┊ 1️⃣ Investir R$ 500', '┊ 2️⃣ Investir R$ 5.000', '┊ 3️⃣ Resgatar tudo', '┊', '┊ _Outro valor: !investir 1000_'];
+    return ['📈 ▁▂▃▅▇ 𝐈𝐍𝐕𝐄𝐒𝐓 ▇▅▃▂▁', '┊', '┊ 💼 Aplicado: *' + R(u.investido) + '*', '┊ 🌱 Lucro: *' + R(u.rendPend) + '*', '┊ 💵 Carteira: *' + R(u.reais) + '*', '┊ ⏳ Rende 3% ao dia', '┊', '┊ 1️⃣ Investir R$ 500', '┊ 2️⃣ Investir R$ 5.000', '┊ 3️⃣ Resgatar tudo', '┊', '┊ _Outro valor: !investir 1000_'];
   }
   if (nome === 'shop') return ['🛍️ ┈┈ 𝐒𝐇𝐈𝐙𝐔𝐊𝐈 𝐒𝐇𝐎𝐏 ┈┈ 🛍️', '┆', '┆ 💵 *' + R(u.reais) + '*', '┆', '┆ 1️⃣ 🚘 Veículos', '┆ 2️⃣ 🏝️ Ilhas', '┆ 3️⃣ 💎 Luxo e eletrônicos', '┆', '🛍️ ┈┈┈┈┈┈┈┈┈┈┈┈┈┈ 🛍️'];
   if (nome === 'lista') {
@@ -181,6 +188,11 @@ function agir(nome, n, d, u, G) {
     }
   }
   if (nome === 'ajuda' && n === 1) return ['banco', {}];
+  if (nome === 'carteira') {
+    if (n === 1) return ['carteira', {}, salva(resgatar(u))];
+    if (n === 2) return ['carteira', {}, salva(investir(u, 5000))];
+    if (n === 3) return ['invest', {}];
+  }
   if (nome === 'invest') {
     if (n === 1 || n === 2) return ['invest', {}, salva(investir(u, n === 1 ? 500 : 5000))];
     if (n === 3) return ['invest', {}, salva(resgatar(u))];
@@ -251,6 +263,7 @@ export async function bancoCmd(X, cmd) {
     return enviar(G, 'banco', {}, acao && salva(banco(u, acao, v)));
   }
   if (cmd === 'investir') return enviar(G, 'invest', {}, a[0] && salva(investir(u, parseInt(a[0], 10))));
+  if (cmd === 'carteira') return enviar(G, 'carteira');
   if (cmd === 'resgatar') return enviar(G, 'invest', {}, salva(resgatar(u)));
   if (cmd === 'loja') {
     const it = achar(txt);
