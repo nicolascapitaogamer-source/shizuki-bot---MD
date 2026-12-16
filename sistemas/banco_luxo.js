@@ -1,6 +1,7 @@
 const estados = new Map();
 const DIA = 86400000;
 const TAXA = 0.03, LIMITE_INV = 10000000;
+const N = n => n + '\uFE0F\u20E3';
 const key = j => String(j || '').split('@')[0].split(':')[0];
 const at = j => '@' + key(j);
 const R = n => 'R$ ' + Math.floor(n || 0).toLocaleString('pt-BR');
