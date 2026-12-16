@@ -1981,6 +1981,15 @@ function antiLinkAtivo(from) {
   return db[from] && db[from].ativo;
 }
 
+function antiLinkModo(from) {
+  const db = modDB(FILE_ANTILINK);
+  return (db[from] && db[from].modo) || 'todos';
+}
+
+function contemLinkGp(texto) {
+  return !!texto && /(chat\.whatsapp\.com\/\S+|whatsapp\.com\/channel\/\S+)/i.test(texto);
+}
+
 function antiFloodAtivo(from) {
   const db = modDB(FILE_ANTIFLOOD);
   return db[from] && db[from].ativo;
@@ -4758,7 +4767,7 @@ try { await sock.groupParticipantsUpdate(fromAntibot, [senderAntibot], "remove")
       }
 
       // MODERACAO — ANTI-LINK
-      if (isGroup && antiLinkAtivo(from) && contemLink(text)) {
+      if (isGroup && antiLinkAtivo(from) && (antiLinkModo(from) === 'gp' ? contemLinkGp(text) : contemLink(text))) {
         let ehAdmAl = false;
         try {
           const gmAl = await globalThis.__getGroupMetadata(from);
