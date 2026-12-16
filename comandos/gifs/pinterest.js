@@ -2,7 +2,7 @@
 export default {
   nomes: ["pinterest"],
   async executar(__x) {
-    const { args, sock, from, sender, msg, config } = Object.assign({}, __x.utils, __x);
+    const { args, sock, from, sender, msg, config, apiBronxys } = Object.assign({}, __x.utils, __x);
     {
 {
             const busca = args.join(' ').trim();
@@ -12,8 +12,12 @@ export default {
             }
             await sock.sendMessage(from, { text: '🔍 Buscando imagens de *' + busca + '*...' }, { quoted: msg });
             try {
-              const res = await fetch('https://api.bronxyshost.com.br/api-bronxys/pinterest?nome=' + encodeURIComponent(busca) + '&apikey=' + (config.apiKey || 'SUA_KEY_AQUI'));
+              const chaveP = apiBronxys?.getApiKey?.() || config.apiKey;
+              if (!chaveP) { await sock.sendMessage(from, { text: '🔑 API não configurada! O dono precisa usar *!apitoken SUA_CHAVE*.' }, { quoted: msg }); return }
+              const res = await fetch('https://api.bronxyshost.com.br/api-bronxys/pinterest?nome=' + encodeURIComponent(busca) + '&apikey=' + chaveP, { signal: AbortSignal.timeout(30000) });
+              if (!res.ok) { console.error('[pinterest] HTTP', res.status); await sock.sendMessage(from, { text: '⚠️ A API de imagens respondeu erro ' + res.status + '. Tente de novo em instantes.' }, { quoted: msg }); return }
               const data = await res.json();
+              if (!Array.isArray(data)) console.error('[pinterest] resposta inesperada:', JSON.stringify(data).slice(0, 200));
               if (!Array.isArray(data) || data.length === 0) throw new Error('Nenhuma imagem encontrada');
               const img = data[Math.floor(Math.random() * data.length)];
               const url = typeof img === 'string' ? img : (img.url || img.link);
