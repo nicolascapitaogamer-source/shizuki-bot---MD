@@ -57,7 +57,7 @@ export default {
         for (const u of urls) {
           try {
             const buf = await baixarImg(u);
-            const legenda = '╭─────────────────────╮\n   📌 𝐏𝐈𝐍𝐓𝐄𝐑𝐄𝐒𝐓 📌\n╰─────────────────────╯\n\n🔍 Busca: *' + busca + '*\n💜 _Aqui está sua inspiração!_\n\n╰━━━━━━━━━━━━━━━━━━⬣';
+            const legenda = '📌━━━『 𝐏𝐈𝐍𝐓𝐄𝐑𝐄𝐒𝐓 』━━━📌\n┃\n┃ 🔍 Busca: *' + busca + '*\n┃ 🖼️ Fonte: ' + nome + '\n┃\n┃ 💜 _Aqui está sua inspiração!_\n┃ 🔁 Mande de novo pra ver outra\n┃\n┗━━━━━━━━━━━━━━━━━📌';
             await sock.sendMessage(from, { image: buf, caption: legenda, mentions: [sender] }, { quoted: msg });
             console.log('[pinterest] ok via ' + nome);
             return;

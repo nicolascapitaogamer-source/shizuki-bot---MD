@@ -12,18 +12,31 @@ export default {
       if (!item) return dizer('❌ Música não encontrada.');
       if (String(item.tempo || '').length >= 7) return dizer('⏰ Esse conteúdo é muito longo.');
 
+      console.log('[play] campos da API:', Object.keys(item).join(','));
+      const pegar = (...k) => { for (const x of k) if (item[x] !== undefined && item[x] !== null && item[x] !== '') return item[x]; return null; };
+      const num = v => v === null ? null : (typeof v === 'number' || /^\d+$/.test(String(v))) ? Number(v).toLocaleString('pt-BR') : String(v);
+      const canal = pegar('canal', 'channel', 'autor', 'author', 'cantor', 'artista');
+      const views = num(pegar('views', 'visualizacoes', 'visualizações', 'view', 'viewCount'));
+      const likes = num(pegar('likes', 'curtidas', 'like', 'likeCount'));
       const capa = [
-        '╭─── 🎧 𝐒𝐇𝐈𝐙𝐔𝐊𝐈 𝐏𝐋𝐀𝐘 🎧 ───╮',
+        '╭━━━━━━━━━━━━━━━━━━━━━╮',
+        '      🎧 𝐒𝐇𝐈𝐙𝐔𝐊𝐈 𝐏𝐋𝐀𝐘 🎧',
+        '╰━━━━━━━━━━━━━━━━━━━━━╯',
         '',
-        '  🎵 *' + (item.titulo || q) + '*',
+        '🎵 *' + (item.titulo || q) + '*',
+        ...(canal ? ['🎤 _' + canal + '_'] : []),
         '',
-        '  ⏱️ ' + (item.tempo || 'Não informado'),
-        '  📅 ' + (item.postado || 'Não informado'),
+        '╭─〔 📊 𝐈𝐍𝐅𝐎𝐑𝐌𝐀𝐂̧𝐎̃𝐄𝐒 〕─╮',
+        '│ 📅 Publicado: *' + (item.postado || 'Não informado') + '*',
+        '│ ⏱️ Duração: *' + (item.tempo || 'Não informada') + '*',
+        ...(views ? ['│ 👁️ Views: *' + views + '*'] : []),
+        ...(likes ? ['│ ❤️ Curtidas: *' + likes + '*'] : []),
+        '╰───────────────────╯',
         '',
-        '  ◉━━━━━━─────── ' + (item.tempo || ''),
-        '  ⇆   ◁   ❚❚   ▷   ↻',
+        '▶️ ━●─────────── 0:00 / ' + (item.tempo || '0:00'),
+        '⇆   ⏮   ⏯   ⏭   🔁',
         '',
-        '╰──── ⏳ _Enviando áudio..._ ────╯'
+        '🎶 _Enviando seu áudio..._ ⏳'
       ].join('\n');
       try {
         if (!item.thumb) throw new Error('sem capa');
