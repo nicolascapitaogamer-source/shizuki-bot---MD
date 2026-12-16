@@ -2002,6 +2002,7 @@ function estaBlacklisted(from, jid) {
 }
 
 // FIX ISDONO
+globalThis.__senderEhCriador = senderEhCriador;
 function senderEhCriador(jid) {
   const raw = String(jid || '').split('@')[0].split(':')[0];
   const num = raw.replace(/[^0-9]/g, '');
