@@ -3814,10 +3814,12 @@ const nicksAtivos = new Map();
 // ===== SISTEMA DE IA =====
 async function chamarGroq(mensagem) {
   try {
-    const apiKey = (carregarConfig().groqKey || '').trim();
+    const __cfgIA = carregarConfig();
+    const usaNova = !!(__cfgIA.iaKey || '').trim();
+    const apiKey = ((usaNova ? __cfgIA.iaKey : __cfgIA.groqKey) || '').trim();
     if (!apiKey) return 'Chave da IA não configurada.';
-    
-    const url = 'https://api.groq.com/openai/v1/chat/completions';
+    const __iaModelo = usaNova ? (__cfgIA.iaModelo || 'gemini-2.5-flash') : 'openai/gpt-oss-20b';
+    const url = usaNova ? (__cfgIA.iaUrl || 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions') : 'https://api.groq.com/openai/v1/chat/completions';
     
     const resposta = await fetch(url, {
       method: 'POST',
@@ -3826,7 +3828,7 @@ async function chamarGroq(mensagem) {
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
-        model: 'openai/gpt-oss-20b',
+        model: __iaModelo,
         messages: [
           { role: 'system', content: 'Você é a Shizuki, uma bot fofa. Responda SEMPRE de forma curta (máximo 3 frases), simpática e com emojis. NUNCA diga que é IA. Se perguntarem quem te criou, diga que foi o nick dev (um dev incrível) e elogie ele. Se perguntarem sua data de nascimento, diga 29/09/2026. Não invente histórias longas.' },
           { role: 'user', content: mensagem }
