@@ -568,13 +568,31 @@ function montarFrase(modelo, a, b) {
 }
 
 function montarAcao(emoji, titulo, frase, rodape) {
+  const RODS = {
+    '👅': '😏 Que ousadia!\n🌸 Ninguém esperava...',
+    '🦷': '😬 Deixou marca!\n🌸 Cuidado com os dentes...',
+    '👋': '🌸 Que gesto fofo!\n💜 Simpatia nunca é demais.',
+    '😉': '😳 Será que rolou algo?\n🌸 O clima mudou...',
+    '💦': '🤢 Que nojo!\n🌸 Falta de educação total.',
+    '🐱': '😾 Miau, que garra!\n🌸 Vai ficar a marca...',
+    '🤜': '💨 Foi longe!\n🌸 Sem dó nem piedade.',
+    '👟': '😖 Isso doeu...\n🌸 Pisão digno de novela.',
+    '😤': '😮‍💨 Faltou ar!\n🌸 Respira, gente...',
+    '💀': '🩸 Sem chances de defesa.\n🪦 Foi uma despedida e tanto...',
+    '🔥': '🚒 Chamem os bombeiros!\n🌸 Tá pegando fogo!',
+    '🧊': '🥶 Ficou gelado!\n🌸 Alguém traz um cobertor...',
+    '⚡': '⚡ Que faísca!\n🌸 Cabelo em pé garantido.',
+    '☠️': '🧪 Cuidado com o que bebe...\n🌸 A dose foi certeira.',
+    '💥': '💣 Kabum!\n🌸 Sobrou só a poeira...'
+  };
+  let rod = String(rodape);
+  if (rod.includes('🌸') && RODS[emoji]) rod = RODS[emoji];
   const m = String(frase).match(/^(?!@)(\S+)\s+(@\d+)\s+([\s\S]+)$/);
   const pre = l => '┃ ' + l;
   let corpo;
   if (m) corpo = pre(m[1] + ' ' + m[2]) + '\n┃ ┗━ ' + m[3].charAt(0).toUpperCase() + m[3].slice(1);
   else corpo = String(frase).split('\n').map(pre).join('\n');
-  const rod = String(rodape).split('\n').map(pre).join('\n');
-  return '╭━━━〔 ' + emoji + ' ' + titulo + ' ' + emoji + ' 〕━━━╮\n┃\n' + corpo + '\n┃\n' + rod + '\n┃\n╰━━━━━━━━━━━━━━━━━━━━╯';
+  return '╭━━━〔 ' + emoji + ' ' + titulo + ' ' + emoji + ' 〕━━━╮\n┃\n' + corpo + '\n┃\n' + rod.split('\n').map(pre).join('\n') + '\n┃\n╰━━━━━━━━━━━━━━━━━━━━╯';
 }
 
 const FONTES_GIF = {
@@ -2360,7 +2378,14 @@ async function baixarGifPorcentagem(tipo) {
 async function enviarPorcentagem(sock, from, msg, tipo, alvo, sender) {
   const dados = COMANDOS_PORCENTAGEM[tipo];
   if (!dados) return;
-  const porcentagem = Math.floor(Math.random() * 101);
+  let porcentagem = Math.floor(Math.random() * 101);
+  let __cmPau = null;
+  if (tipo === 'pau') {
+    let h = 0;
+    for (const ch of String(alvo).split('@')[0].split(':')[0]) h = (h * 31 + ch.charCodeAt(0)) % 100003;
+    __cmPau = 3 + (h % 28);
+    porcentagem = Math.round((__cmPau - 3) / 27 * 100);
+  }
   const cheios = Math.round(porcentagem / 10);
   const barra = '█'.repeat(cheios) + '░'.repeat(10 - cheios);
   const frase = dados.frases[Math.floor(Math.random() * dados.frases.length)];
@@ -2371,7 +2396,9 @@ async function enviarPorcentagem(sock, from, msg, tipo, alvo, sender) {
   const texto =
     '╭━━━〔 ' + dados.emoji + ' 𝐏𝐎𝐑𝐂𝐄𝐍𝐓𝐀𝐆𝐄𝐌: ' + dados.nome.toUpperCase() + ' ' + dados.emoji + ' 〕━━━╮\n' +
     '┃\n' + linha + '\n┃\n' +
-    '┃  〔' + barra + '〕 *' + porcentagem + '%*\n' +
+    (__cmPau !== null
+      ? '┃  📏 〔' + barra + '〕 *' + __cmPau + ' cm*\n┃\n┃  ' + (__cmPau < 8 ? '🔬 Precisa de lupa' : __cmPau < 14 ? '👌 Tamanho padrão' : __cmPau < 20 ? '😳 Tá bem servido(a)' : __cmPau < 26 ? '🚀 Impressionante' : '👑 Lendário') + '\n'
+      : '┃  〔' + barra + '〕 *' + porcentagem + '%*\n') +
     '┃\n┃  💬 ' + frase + '\n┃\n' +
     '╰━━━━━━━━━━━━━━━━━━━━━━━╯';
   try {

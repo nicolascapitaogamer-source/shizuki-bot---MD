@@ -2,7 +2,7 @@
 export default {
   nomes: ["cafune","mordida_off","colinho","socar","chutar","esfaquear","bater","dancar","cantar"],
   async executar(__x) {
-    const { enviarAcao, msg, sock, from, command, sender } = Object.assign({}, __x.utils, __x);
+    const { montarAcao, enviarAcao, msg, sock, from, command, sender } = Object.assign({}, __x.utils, __x);
     {
 {
             const ctxAc = msg.message.extendedTextMessage?.contextInfo;
@@ -43,14 +43,7 @@ export default {
             const titulo = acTitulos[command] || command.toUpperCase();
             const frase = acFrases[command][Math.floor(Math.random() * acFrases[command].length)];
             const rodape = acRodapes[command] || '💜';
-            const textoFinal = '╭━━━〔 ' + emoji + ' 𝐀𝐂̧𝐀̃𝐎 ' + titulo + ' ' + emoji + ' 〕━━━╮\n' +
-              '┃\n' +
-              '┃ @' + sender.split('@')[0] + ' ' + frase + '\n' +
-              '┃    @' + alvoAc.split('@')[0] + '!\n' +
-              '┃\n' +
-              '┃ ' + rodape + '\n' +
-              '┃\n' +
-              '╰━━━━━━━━━━━━━━━━━━╯';
+            const textoFinal = montarAcao(emoji, titulo, emoji + ' @' + sender.split('@')[0] + ' ' + frase + ' @' + alvoAc.split('@')[0] + '!', rodape);
             await enviarAcao(sock, from, msg, command, textoFinal, [alvoAc, sender]);
           }
           return
