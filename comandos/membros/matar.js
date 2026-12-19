@@ -15,7 +15,7 @@ export default {
               await sock.sendMessage(from, { text: '☠️ Calma! Você não pode eliminar a si mesmo(a). A vida vale a pena!' }, { quoted: msg });
               return
             }
-            const textoMt = montarAcao('💀', '𝐌𝐀𝐓𝐀𝐑', montarFrase(FRASE_MATAR, sender, quemRecebeu), '🪦 Descanse em paz...');
+            const textoMt = montarAcao('☠️', '𝐌𝐀𝐓𝐀𝐑', montarFrase(FRASE_MATAR, sender, quemRecebeu), '🩸 O destino foi selado.\n🪦 Que descanse em paz...');
             await enviarAcao(sock, from, msg, 'matar', textoMt, [quemRecebeu, sender]);
           }
           return

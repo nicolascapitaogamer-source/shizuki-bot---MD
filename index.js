@@ -568,7 +568,13 @@ function montarFrase(modelo, a, b) {
 }
 
 function montarAcao(emoji, titulo, frase, rodape) {
-  return `╭━━━〔 ${emoji} ${titulo} ${emoji} 〕━━━╮\n┃\n┃ ${frase}\n┃\n┃ ${rodape}\n┃\n╰━━━━━━━━━━━━━━━━━━╯`;
+  const m = String(frase).match(/^(?!@)(\S+)\s+(@\d+)\s+([\s\S]+)$/);
+  const pre = l => '┃ ' + l;
+  let corpo;
+  if (m) corpo = pre(m[1] + ' ' + m[2]) + '\n┃ ┗━ ' + m[3].charAt(0).toUpperCase() + m[3].slice(1);
+  else corpo = String(frase).split('\n').map(pre).join('\n');
+  const rod = String(rodape).split('\n').map(pre).join('\n');
+  return '╭━━━〔 ' + emoji + ' ' + titulo + ' ' + emoji + ' 〕━━━╮\n┃\n' + corpo + '\n┃\n' + rod + '\n┃\n╰━━━━━━━━━━━━━━━━━━━━╯';
 }
 
 const FONTES_GIF = {
