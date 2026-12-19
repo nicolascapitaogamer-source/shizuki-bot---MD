@@ -2381,10 +2381,8 @@ async function enviarPorcentagem(sock, from, msg, tipo, alvo, sender) {
   let porcentagem = Math.floor(Math.random() * 101);
   let __cmPau = null;
   if (tipo === 'pau') {
-    let h = 0;
-    for (const ch of String(alvo).split('@')[0].split(':')[0]) h = (h * 31 + ch.charCodeAt(0)) % 100003;
-    __cmPau = 3 + (h % 28);
-    porcentagem = Math.round((__cmPau - 3) / 27 * 100);
+    __cmPau = 1 + Math.floor(Math.random() * 30);
+    porcentagem = Math.round((__cmPau - 1) / 29 * 100);
   }
   const cheios = Math.round(porcentagem / 10);
   const barra = '█'.repeat(cheios) + '░'.repeat(10 - cheios);
