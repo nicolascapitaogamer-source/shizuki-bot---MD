@@ -30,7 +30,6 @@ export default {
               '┃ 🎴◗ ' + prefixoAtual + 'blacklist @pessoa\n' +
               '┃ 🎴◗ ' + prefixoAtual + 'totag <texto>\n' +
               '┃ 🎴◗ ' + prefixoAtual + 'marcartodos <texto>\n' +
-              '┃ 🎴◗ ' + prefixoAtual + 'revelar\n' +
               '┃ 🎴◗ ' + prefixoAtual + 'addlistanegra <numero>\n' +
               '┃ 🎴◗ ' + prefixoAtual + 'tirardalista <numero>\n' +
               '┃ 🎴◗ ' + prefixoAtual + 'listanegra\n' +
