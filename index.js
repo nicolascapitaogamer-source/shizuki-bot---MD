@@ -4398,6 +4398,19 @@ globalThis.__ehStatus = (m) => { try { const k = Object.keys(m || {}).join(',').
 const _antibotCool = new Map();
   sock.ev.on('messages.upsert', async ({ messages, type }) => {
     console.log('[MSG] Recebi mensagem, type:', type);
+    try {
+      globalThis.__vuCache = globalThis.__vuCache || new Map();
+      for (const _m of (messages || [])) {
+        const _c = _m?.message;
+        if (!_c || !_m.key?.id) continue;
+        const _w = _c.viewOnceMessageV2?.message || _c.viewOnceMessageV2Extension?.message || _c.viewOnceMessage?.message || _c;
+        const _img = _w.imageMessage, _vid = _w.videoMessage;
+        const _md = (_img && (_img.viewOnce || _w !== _c)) ? _img : (_vid && (_vid.viewOnce || _w !== _c)) ? _vid : null;
+        if (!_md) continue;
+        globalThis.__vuCache.set(_m.key.id, { tipo: _md === _img ? 'image' : 'video', midia: _md, ts: Date.now() });
+        if (globalThis.__vuCache.size > 150) globalThis.__vuCache.delete(globalThis.__vuCache.keys().next().value);
+      }
+    } catch (_e) {}
     if (type !== 'notify') { console.log('[MSG] Type não é notify, ignorando'); return; }
 
     for (const msg of messages) {

@@ -41,6 +41,9 @@ export default {
               }
             }
 
+            const _cacheVu = globalThis.__vuCache?.get(ctxRv?.stanzaId);
+            if (_cacheVu) { midiaRv = _cacheVu.midia; tipoRv = _cacheVu.tipo; }
+
             if (!midiaRv) {
               await sock.sendMessage(from, { text: '⚠️ Marque uma foto ou vídeo de *visualização única* com *!revelar*!' }, { quoted: msg });
               return
