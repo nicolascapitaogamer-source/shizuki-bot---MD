@@ -4407,7 +4407,7 @@ const _antibotCool = new Map();
         const _img = _w.imageMessage, _vid = _w.videoMessage;
         const _md = (_img && (_img.viewOnce || _w !== _c)) ? _img : (_vid && (_vid.viewOnce || _w !== _c)) ? _vid : null;
         if (!_md) continue;
-        globalThis.__vuCache.set(_m.key.id, { tipo: _md === _img ? 'image' : 'video', midia: _md, ts: Date.now() });
+        console.log('[vu] guardei', _m.key.id, _md === _img ? 'image' : 'video'); globalThis.__vuCache.set(_m.key.id, { tipo: _md === _img ? 'image' : 'video', midia: _md, ts: Date.now() });
         if (globalThis.__vuCache.size > 150) globalThis.__vuCache.delete(globalThis.__vuCache.keys().next().value);
       }
     } catch (_e) {}
