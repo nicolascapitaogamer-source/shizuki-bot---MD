@@ -74,7 +74,7 @@ export default {
               }
             } catch (errRv) {
               console.error('Erro no revelar:', errRv);
-              await sock.sendMessage(from, { text: '❌ Não consegui revelar. Talvez já tenha sido vista?' }, { quoted: msg });
+              await sock.sendMessage(from, { text: '❌ Não consegui revelar.\n\n💡 Fotos e vídeos de *visualização única* o WhatsApp não entrega ao bot, então não dá pra revelar. O comando funciona com mídia normal.' }, { quoted: msg });
             }
           }
           return

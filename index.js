@@ -4398,28 +4398,6 @@ globalThis.__ehStatus = (m) => { try { const k = Object.keys(m || {}).join(',').
 const _antibotCool = new Map();
   sock.ev.on('messages.upsert', async ({ messages, type }) => {
     console.log('[MSG] Recebi mensagem, type:', type);
-    try {
-      globalThis.__vuCache = globalThis.__vuCache || new Map();
-      for (const _z of (messages || [])) { const _mm = _z?.message || {}; const _ks = Object.keys(_mm).filter(x => x !== "messageContextInfo"); if (_ks.length && !/conversation|extendedText|protocol|reaction|senderKey/i.test(_ks.join())) console.log("[chaves]", _ks.join(","), "|", Object.keys(_mm[_ks[0]] || {}).slice(0, 12).join(",")); }
-      for (const _d of (messages || [])) {
-        const _k = Object.keys(_d?.message || {}).filter(x => x !== 'messageContextInfo');
-        const _s = JSON.stringify(_d?.message || {});
-        if (/viewOnce/i.test(_s) || /ViewOnce/.test(_k.join())) {
-          const __vuDbg = { chaves: _k, tem_url: /"url"/.test(_s), tem_directPath: /directPath/.test(_s), tem_mediaKey: /mediaKey/.test(_s), viewOnce: /"viewOnce":true/.test(_s), tam: _s.length };
-          console.log('[vu-debug]', JSON.stringify(__vuDbg));
-        }
-      }
-      for (const _m of (messages || [])) {
-        const _c = _m?.message;
-        if (!_c || !_m.key?.id) continue;
-        const _w = _c.viewOnceMessageV2?.message || _c.viewOnceMessageV2Extension?.message || _c.viewOnceMessage?.message || _c;
-        const _img = _w.imageMessage, _vid = _w.videoMessage;
-        const _md = (_img && (_img.viewOnce || _w !== _c)) ? _img : (_vid && (_vid.viewOnce || _w !== _c)) ? _vid : null;
-        if (!_md) continue;
-        console.log('[vu] guardei', _m.key.id, _md === _img ? 'image' : 'video'); globalThis.__vuCache.set(_m.key.id, { tipo: _md === _img ? 'image' : 'video', midia: _md, ts: Date.now() });
-        if (globalThis.__vuCache.size > 150) globalThis.__vuCache.delete(globalThis.__vuCache.keys().next().value);
-      }
-    } catch (_e) {}
     if (type !== 'notify') { console.log('[MSG] Type não é notify, ignorando'); return; }
 
     for (const msg of messages) {
