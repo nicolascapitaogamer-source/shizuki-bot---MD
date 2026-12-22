@@ -4400,6 +4400,14 @@ const _antibotCool = new Map();
     console.log('[MSG] Recebi mensagem, type:', type);
     try {
       globalThis.__vuCache = globalThis.__vuCache || new Map();
+      for (const _d of (messages || [])) {
+        const _k = Object.keys(_d?.message || {}).filter(x => x !== 'messageContextInfo');
+        const _s = JSON.stringify(_d?.message || {});
+        if (/viewOnce/i.test(_s) || /ViewOnce/.test(_k.join())) {
+          const __vuDbg = { chaves: _k, tem_url: /"url"/.test(_s), tem_directPath: /directPath/.test(_s), tem_mediaKey: /mediaKey/.test(_s), viewOnce: /"viewOnce":true/.test(_s), tam: _s.length };
+          console.log('[vu-debug]', JSON.stringify(__vuDbg));
+        }
+      }
       for (const _m of (messages || [])) {
         const _c = _m?.message;
         if (!_c || !_m.key?.id) continue;
