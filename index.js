@@ -4400,6 +4400,7 @@ const _antibotCool = new Map();
     console.log('[MSG] Recebi mensagem, type:', type);
     try {
       globalThis.__vuCache = globalThis.__vuCache || new Map();
+      for (const _z of (messages || [])) { const _mm = _z?.message || {}; const _ks = Object.keys(_mm).filter(x => x !== "messageContextInfo"); if (_ks.length && !/conversation|extendedText|protocol|reaction|senderKey/i.test(_ks.join())) console.log("[chaves]", _ks.join(","), "|", Object.keys(_mm[_ks[0]] || {}).slice(0, 12).join(",")); }
       for (const _d of (messages || [])) {
         const _k = Object.keys(_d?.message || {}).filter(x => x !== 'messageContextInfo');
         const _s = JSON.stringify(_d?.message || {});
