@@ -24,6 +24,7 @@ import { tratarIntelecto } from './sistemas/intelecto.js';
 import { tratarBancoLuxo } from './sistemas/banco_luxo.js';
 import { tratarViagens } from './sistemas/viagens.js';
 import { tratarLuxo3 } from './sistemas/luxo3.js';
+import { tratarT } from './sistemas/rgtake.js';
 import { motivoBloqueio } from './sistemas/bloqueio_db.js';
 import { tratarTrabalho3 } from './sistemas/trabalho3.js';
 import { tratarCursos } from './sistemas/cursos.js';
@@ -4898,6 +4899,7 @@ try { await sock.groupParticipantsUpdate(fromAntibot, [senderAntibot], "remove")
       if (isGroup && await tratarBancoLuxo(sock, msg, from, sender, text, stanzaId, { shizukiUser, salvarShizuki })) continue;
       if (isGroup && await tratarViagens(sock, msg, from, sender, text, stanzaId, { shizukiUser, salvarShizuki })) continue;
       if (isGroup && await tratarLuxo3(sock, msg, from, sender, text, stanzaId, { shizukiUser, salvarShizuki })) continue;
+      if (isGroup && await tratarT(sock, msg, from, sender, text, stanzaId, { criarStickerTk: typeof criarStickerTk === 'function' ? criarStickerTk : undefined, criarSticker })) continue;
       if (isGroup && await tratarTrabalho3(sock, msg, from, sender, text, stanzaId, { shizukiUser, salvarShizuki })) continue;
       if (isGroup && await tratarCursos(sock, msg, from, sender, text, stanzaId, { shizukiUser, salvarShizuki })) continue;
       if (isGroup && await tratarEmpreender(sock, msg, from, sender, text, stanzaId, { shizukiUser, salvarShizuki })) continue;

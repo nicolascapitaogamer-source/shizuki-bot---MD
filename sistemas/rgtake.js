@@ -1,3 +1,4 @@
+import * as BQ from '@whiskeysockets/baileys';
 import fs from 'fs';
 const F = './shizuki_rgtake.json';
 const key = j => String(j || '').split('@')[0].split(':')[0];
@@ -37,4 +38,13 @@ export async function tCmd(X) {
     console.error('Erro no !t:', e.message);
     await dizer('❌ Não consegui processar a figurinha.');
   }
+}
+
+export async function tratarT(sock, msg, from, sender, text, stanzaId, deps) {
+  if (!/^[Tt]$/.test(String(text || '').trim())) return false;
+  const c = msg.message?.extendedTextMessage?.contextInfo;
+  if (!c?.quotedMessage?.stickerMessage) return false;
+  const dl = BQ.downloadContentFromMessage || BQ.default?.downloadContentFromMessage;
+  await tCmd({ sock, from, msg, sender, downloadContentFromMessage: dl, criarStickerTk: deps.criarStickerTk, criarSticker: deps.criarSticker });
+  return true;
 }
