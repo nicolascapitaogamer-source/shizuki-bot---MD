@@ -10,11 +10,11 @@ export async function rgtakeCmd(X) {
   const db = ler(), k = key(sender);
   const nome = args.join(' ').replace(/\s+/g, ' ').trim().slice(0, 30);
   if (!nome) {
-    return dizer('╭━━━〔 🏷️ 𝐑𝐆𝐓𝐀𝐊𝐄 〕━━━╮\n┃\n┃ 🏷️ Sua marca: *' + (db[k] || 'nenhuma ainda') + '*\n┃\n┃ ✍️ Registrar: *!rgtake seu nome*\n┃ 🎨 Usar: responda uma figurinha com *!t*\n┃\n╰━━━━━━━━━━━━━━━━━━╯');
+    return dizer('╭━━━〔 🏷️ 𝐑𝐆𝐓𝐀𝐊𝐄 🏷️ 〕━━━╮\n┃\n┃ 🏷️ Sua marca\n┃ ┗━ *' + (db[k] || 'nenhuma ainda') + '*\n┃\n┃ ✍️ Registrar\n┃ ┗━ *!rgtake seu nome*\n┃\n┃ 🎨 Usar\n┃ ┗━ responda uma figurinha com *T* ou *t*\n┃\n╰━━━━━━━━━━━━━━━━━━━━╯');
   }
   db[k] = nome;
   fs.writeFileSync(F, JSON.stringify(db));
-  return dizer('╭━━━〔 🏷️ 𝐌𝐀𝐑𝐂𝐀 𝐒𝐀𝐋𝐕𝐀 〕━━━╮\n┃\n┃ ✅ Sua marca: *' + nome + '*\n┃\n┃ 🎨 Agora responda uma figurinha\n┃    com *!t* pra marcar!\n┃\n╰━━━━━━━━━━━━━━━━━━╯');
+  return dizer('╭━━━〔 🏷️ 𝐌𝐀𝐑𝐂𝐀 𝐒𝐀𝐋𝐕𝐀 🏷️ 〕━━━╮\n┃\n┃ ✨ *' + nome + '*\n┃ ┗━ Sua nova marca\n┃\n┃ 🎨 Responda uma figurinha com\n┃ ┗━ *T* ou *t* pra marcar!\n┃\n╰━━━━━━━━━━━━━━━━━━━━╯');
 }
 
 export async function tCmd(X) {
