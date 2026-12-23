@@ -42,6 +42,7 @@ export default {
               '┃ 🎴◗ ' + prefixoAtual + 'modoaluguel\n' +
               '┃ 🎴◗ ' + prefixoAtual + 'rgaluguel [dias]\n' +
               '┃ 🎴◗ ' + prefixoAtual + 'rmaluguel\n' +
+              '┃ 🎴◗ ' + prefixoAtual + 'vencimento\n' +
               '┃ 🎴◗ ' + prefixoAtual + 'alugueis\n' +
               '┃\n' +
               '┃ 💎 *VIP*\n' +
