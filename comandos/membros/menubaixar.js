@@ -26,6 +26,8 @@ export default {
               '┃ 🍭◗ ' + prefixoAtual + 'brat <texto>\n' +
               '┃ 🍭◗ ' + prefixoAtual + 'toimg\n' +
               '┃ 🍭◗ ' + prefixoAtual + 'take\n' +
+              '┃ 🍭◗ ' + prefixoAtual + 'rgtake nome\n' +
+              '┃ 🍭◗ ' + prefixoAtual + 't (responda a figurinha)\n' +
               '┃ 🍭◗ ' + prefixoAtual + 'figsom (marque um vídeo)\n' +
               '┃\n' +
               '╰━━━━━━━━━━━━━━━━━━⬣\n' +
