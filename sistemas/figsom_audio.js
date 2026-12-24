@@ -219,7 +219,9 @@ async function marcar(buffer, ctx, idChat) {
     if (idChat.endsWith('@g.us')) grupo = (await globalThis.__getGroupMetadata(idChat))?.subject || 'Grupo';
     const img = new webpmux.Image();
     await img.load(buffer);
-    img.exif = exifDe('🌸 ' + (ctx.nomeBot || 'Shizuki Bot - MD'), '👥 ' + grupo + ' • ✨ Feito por ' + (ctx.msg.pushName || 'alguém'));
+    img.exif = exifDe(
+      '❄️ ᴄʀɪᴀᴅᴀ ᴘᴏʀ 🌸\n╰➤ ' + (ctx.nomeBot || 'Shizuki Bot - MD') + '\n\n👑 ᴅᴏɴᴏ\n╰➤ ' + (ctx.nomeDono || 'nick dev') + '\n✦•┈┈┈┈┈┈┈┈•✦',
+      '💜 ғᴇɪᴛᴀ ᴘᴏʀ\n╰➤ ' + (ctx.msg.pushName || 'alguém') + '\n\n🌌 ɢʀᴜᴘᴏ\n╰➤ ' + grupo);
     return await img.save(null);
   } catch (e) {
     console.log('figsom: não consegui pôr a marca:', e.message);
