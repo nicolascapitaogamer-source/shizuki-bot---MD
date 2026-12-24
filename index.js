@@ -4147,6 +4147,7 @@ ui.desconectado(shouldReconnect ? '' : 'sessão encerrada', shouldReconnect);
 
         // === LISTENER ANTIBOTS EXTRA ===
         function iniciarListenerAntibots() {
+          return; // LISTENER-OFF: bania qualquer não-admin
           try {
             // Se o seu bot exporta o 'sock' globalmente, use ele.
             // Se não, a gente vai tentar pegar do evento principal.
@@ -4406,32 +4407,7 @@ const _antibotCool = new Map();
 
     for (const msg of messages) {
       if (!msg.message || msg.key.fromMe) { console.log('[MSG] Ignorando (fromMe ou sem msg):', msg.key.fromMe); continue; }
-      // === ANTIBOTS NO HANDLER PRINCIPAL ===
-      if (msg.key.remoteJid && msg.key.remoteJid.endsWith('@g.us') && !msg.key.fromMe) {
-        const fromAntibot = msg.key.remoteJid;
-        const senderAntibot = msg.key.participant || msg.key.remoteJid;
-        const nossoNumero = (sock.user?.id || '').split('@')[0].split(':')[0];
-        const senderNumero = (senderAntibot || '').split('@')[0].split(':')[0];
-        if (senderNumero !== nossoNumero) {
-          try {
-            const dbAnt = carregarJSON('./antibots.json') || {};
-            if (dbAnt[fromAntibot] === true && !globalThis.__bangpOn(fromAntibot)) {
-              const metadata = await globalThis.__getGroupMetadata(fromAntibot);
-              const part = metadata.participants.find(p => p.id === senderAntibot || p.id.split('@')[0] === senderNumero);
-              if (_ehBot(msg) && !(part?.admin === 'admin' || part?.admin === 'superadmin')) {
-const _k = fromAntibot + ":" + senderNumero;
-try { await sock.sendMessage(fromAntibot, { delete: msg.key }); } catch (e) {}
-if (!_antibotCool.has(_k)) {
-_antibotCool.set(_k, 1); setTimeout(() => _antibotCool.delete(_k), 60000);
-try { await sock.groupParticipantsUpdate(fromAntibot, [senderAntibot], "remove"); await sock.sendMessage(fromAntibot, { text: "╭─────────────────────╮\n   🤖 𝐀𝐍𝐓𝐈-𝐁𝐎𝐓𝐒 🤖\n╰─────────────────────╯\n\n🚨 *BOT DETECTADO E BANIDO!*\n\n👤 @" + senderNumero + ", aqui só tem espaço pra mim! 😎\n📉 Motivo: *Mensagem de outro bot*\n\n⚠️ _O grupo está protegido!_\n\n╰━━━━━━━━━━━━━━━━━━⬣", mentions: [senderAntibot] }); } catch (e) { console.log("Erro ao banir:", e.message); }
-}
-                continue;
-              }
-            }
-          } catch (e) { console.error('Erro antibots:', e.message); }
-        }
-      }
-      // === FIM ANTIBOTS ===
+      // antibots movido para ANTIBOT-V2
       console.log('[MSG] Processando:', msg.key.remoteJid, '| de:', msg.key.participant || msg.key.remoteJid);
 
       // ESPIAO GLOBAL — SALVA
@@ -5220,66 +5196,41 @@ const emojiCmd = emojiDoComando(command);
       }
 
 
-      // === DETECCAO ANTIBOTS ===
-      if (isGroup) {
-        try {
-          const dbAntibots = carregarJSON('./antibots.json') || {};
-          if (dbAntibots[from] === true && !globalThis.__bangpOn(from)) {
-            const senderBot = (sender || '').split('@')[0];
-            const nossoBot = (sock.user?.id || '').split('@')[0];
-            const textoMsg = (msg.message?.conversation || msg.message?.extendedTextMessage?.text || '').trim();
-            const isComando = /^[!\/.\-]/.test(textoMsg);
-            const naoEhDono = !isDono;
-            const naoEhNossoBot = senderBot !== nossoBot;
-            if (isComando && naoEhDono && naoEhNossoBot) {
-              const metadata = await globalThis.__getGroupMetadata(from);
-              const part = metadata.participants.find(p => p.id === sender || p.id.split('@')[0] === senderBot);
-              const isAdm = part?.admin === 'admin' || part?.admin === 'superadmin';
-              if (_ehBot(msg) && !isAdm) {
-                // Verifica se é um bot (nome contém bot, ou ID é de bot conhecido)
-                const push = (msg.pushName || '').toLowerCase();
-                const pareceBot = push.includes('bot') || push.includes('shizuki') || senderBot.length > 12;
-                if (pareceBot) {
-                  await sock.groupParticipantsUpdate(from, [sender], 'remove');
-                  await sock.sendMessage(from, { text: '╭─────────────────────╮\n   🤖 𝐀𝐍𝐓𝐈-𝐁𝐎𝐓𝐒 🤖\n╰─────────────────────╯\n\n🚨 *BOT DETECTADO E BANIDO!*\n\n👤 Número: +' + senderBot + '\n📉 Motivo: *Fez um comando*\n🛡️ Proteção: *Ativada*\n\n⚠️ _O grupo está protegido!_\n\n╰━━━━━━━━━━━━━━━━━━⬣' });
-                  return;
-                }
-              }
-            }
-          }
-        } catch (e) { console.error('Erro antibots:', e.message); }
-      }
-      // === FIM DETECCAO ANTIBOTS ===
-
-
-      
-      
-      // === VERIFICACAO ANTIBOTS ===
+      // === ANTIBOT-V2 ===
       if (isGroup && !isDono) {
         try {
-          const dbAntibots = carregarJSON('./antibots.json') || {};
-          if (dbAntibots[from] === true && !globalThis.__bangpOn(from)) {
-            const nossoNumero = (sock.user?.id || '').split('@')[0].split(':')[0];
-            const senderNumero = (sender || '').split('@')[0].split(':')[0];
-      
-            // Se a mensagem NÃO for do seu bot, tenta banir
-            if (senderNumero !== nossoNumero) {
-              const metadata = await globalThis.__getGroupMetadata(from);
-              const part = metadata.participants.find(p => p.id === sender || p.id.split('@')[0] === senderNumero);
-              const isAdm = part?.admin === 'admin' || part?.admin === 'superadmin';
-        
-              // Se NÃO for admin do grupo, bane!
-              if (_ehBot(msg) && !isAdm) {
+          const dbAnt = carregarJSON('./antibots.json') || {};
+          const nosso = (sock.user?.id || '').split('@')[0].split(':')[0];
+          const num = (sender || '').split('@')[0].split(':')[0];
+          if (dbAnt[from] === true && !globalThis.__bangpOn(from) && num !== nosso) {
+            const id = msg.key.id || '';
+            const c = msg.message.extendedTextMessage || msg.message.imageMessage || msg.message.videoMessage || {};
+            const texto = msg.message.conversation || c.text || c.caption || '';
+            const moldura = /[╭╔┏]/.test(texto) && /[╰╚┗]/.test(texto) && !c.contextInfo?.isForwarded;
+            let motivo = '';
+            if (id.startsWith('BAE5')) motivo = 'ID de bot';
+            else if (id.startsWith('3EB0') && id.length > 20) {
+              if (contemBotNoNome(msg.pushName)) motivo = 'nome de bot';
+              else if (moldura) motivo = 'menu de bot';
+            }
+            if (motivo) {
+              const meta = await globalThis.__getGroupMetadata(from);
+              if (!getAdminFlag(meta.participants, sender)) {
+                console.log('[ANTIBOT]', num, motivo, id);
                 try { await sock.sendMessage(from, { delete: msg.key }); } catch (e) {}
-                await sock.sendMessage(from, { text: '╭─────────────────────╮\n   🤖 𝐀𝐍𝐓𝐈-𝐁𝐎𝐓𝐒 🤖\n╰─────────────────────╯\n\n🚨 *BOT DETECTADO E BANIDO!*\n\n👤 @' + senderNumero + ', aqui só tem espaço pra mim! 😎\n📉 Motivo: *Mensagem de outro bot*\n\n⚠️ _O grupo está protegido!_\n\n╰━━━━━━━━━━━━━━━━━━⬣', mentions: [sender] }, { quoted: msg });
-                try { await sock.groupParticipantsUpdate(from, [sender], 'remove'); } catch (e) { console.log('Erro ao banir:', e.message); }
+                const k = from + ':' + num;
+                if (!_antibotCool.has(k)) {
+                  _antibotCool.set(k, 1); setTimeout(() => _antibotCool.delete(k), 60000);
+                  await sock.groupParticipantsUpdate(from, [sender], 'remove');
+                  await sock.sendMessage(from, { text: '╭─────────────────────╮\n   🤖 𝐀𝐍𝐓𝐈-𝐁𝐎𝐓𝐒 🤖\n╰─────────────────────╯\n\n🚨 *BOT BANIDO!*\n\n👤 @' + num + '\n📉 Motivo: *' + motivo + '*', mentions: [sender] });
+                }
                 return;
               }
             }
           }
         } catch (e) { console.error('Erro antibots:', e.message); }
       }
-      // === FIM VERIFICACAO ANTIBOTS ===
+      // === FIM ANTIBOT-V2 ===
 
 
 
