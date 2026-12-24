@@ -4403,6 +4403,7 @@ globalThis.__ehStatus = (m) => { try { const k = Object.keys(m || {}).join(',').
 const _antibotCool = new Map();
   sock.ev.on('messages.upsert', async ({ messages, type }) => {
     console.log('[MSG] Recebi mensagem, type:', type);
+    for (const x of messages) { if (!x.key.fromMe && x.key.remoteJid?.endsWith('@g.us')) console.log('[AB-TODAS]', type, x.key.participant, x.key.id, x.key.id?.length, Object.keys(x.message || {}).join(','), JSON.stringify(x.pushName)); }
     if (type !== 'notify') { console.log('[MSG] Type não é notify, ignorando'); return; }
 
     for (const msg of messages) {
