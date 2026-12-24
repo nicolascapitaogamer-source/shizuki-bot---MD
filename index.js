@@ -4403,7 +4403,6 @@ globalThis.__ehStatus = (m) => { try { const k = Object.keys(m || {}).join(',').
 const _antibotCool = new Map();
   sock.ev.on('messages.upsert', async ({ messages, type }) => {
     console.log('[MSG] Recebi mensagem, type:', type);
-    for (const x of messages) { if (!x.key.fromMe && x.key.remoteJid?.endsWith('@g.us')) console.log('[AB-TODAS]', type, x.key.participant, x.key.id, x.key.id?.length, Object.keys(x.message || {}).join(','), JSON.stringify(x.pushName)); }
     if (type !== 'notify') { console.log('[MSG] Type não é notify, ignorando'); return; }
 
     for (const msg of messages) {
@@ -5208,7 +5207,6 @@ const emojiCmd = emojiDoComando(command);
             const c = msg.message.extendedTextMessage || msg.message.imageMessage || msg.message.videoMessage || {};
             const texto = msg.message.conversation || c.text || c.caption || '';
             const moldura = /[╭╔┏]/.test(texto) && /[╰╚┗]/.test(texto) && !c.contextInfo?.isForwarded;
-            console.log('[AB-DIAG]', id, id.length, Object.keys(msg.message).join(','), moldura, JSON.stringify(msg.pushName), JSON.stringify(texto.slice(0, 40)));
             let motivo = '';
             if (id.startsWith('BAE5')) motivo = 'ID de bot';
             else if (id.startsWith('3EB0') && id.length > 20) {
