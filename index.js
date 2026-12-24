@@ -5207,6 +5207,7 @@ const emojiCmd = emojiDoComando(command);
             const c = msg.message.extendedTextMessage || msg.message.imageMessage || msg.message.videoMessage || {};
             const texto = msg.message.conversation || c.text || c.caption || '';
             const moldura = /[╭╔┏]/.test(texto) && /[╰╚┗]/.test(texto) && !c.contextInfo?.isForwarded;
+            console.log('[AB-DIAG]', id, id.length, Object.keys(msg.message).join(','), moldura, JSON.stringify(msg.pushName), JSON.stringify(texto.slice(0, 40)));
             let motivo = '';
             if (id.startsWith('BAE5')) motivo = 'ID de bot';
             else if (id.startsWith('3EB0') && id.length > 20) {
