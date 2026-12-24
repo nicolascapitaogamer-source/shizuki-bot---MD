@@ -193,6 +193,24 @@ async function enviarFigComAudio(sock, idChat, webp, audioMsg, animado) {
   await sock.relayMessage(idChat, { proto: midia, audioStickerMessage: { message: midia }, messageContextInfo: { messageSecret: crypto.randomBytes(32) } }, {});
 }
 
+async function notaDeVoz(sock, buffer, segundos) {
+  const dir = pastaTemp('figsom-voz-');
+  try {
+    const ent = path.join(dir, 'entrada'), sai = path.join(dir, 'voz.ogg');
+    fs.writeFileSync(ent, buffer);
+    await rodarFFmpeg(['-y', '-i', ent, '-vn', '-map', '0:a:0', '-t', '25', '-af', 'aresample=48000:async=1:first_pts=0', '-c:a', 'libopus', '-b:a', '48k', '-ac', '1', '-ar', '48000', '-avoid_negative_ts', 'make_zero', '-f', 'ogg', sai]);
+    const ogg = fs.readFileSync(sai);
+    const seconds = Math.min(25, Math.max(1, Math.round(segundos || 5)));
+    const m = await prepareWAMessageMedia({ audio: ogg, mimetype: 'audio/ogg; codecs=opus', ptt: true, seconds }, { upload: sock.waUploadToServer });
+    const audio = m?.audioMessage;
+    if (!audio) throw new Error('não consegui preparar o áudio.');
+    audio.ptt = true;
+    audio.seconds = seconds;
+    if (!audio.waveform?.length) audio.waveform = Buffer.from(Array.from({ length: 64 }, (_, i) => 20 + (ogg[i * Math.floor(ogg.length / 64)] % 70)));
+    return audio;
+  } finally { limparPasta(dir); }
+}
+
 function criarComando(modo) {
   return async function executar(ctx) {
     const { sock, msg } = ctx;
@@ -239,12 +257,7 @@ function criarComando(modo) {
 
         if (modo === 'nativo') {
           try {
-            let audioMsg = audioCitado;
-            if (!audioMsg) {
-              const preparado = await prepareWAMessageMedia({ audio: audioBuffer, mimetype: 'audio/ogg; codecs=opus' }, { upload: sock.waUploadToServer });
-              audioMsg = preparado?.audioMessage;
-              if (!audioMsg) throw new Error('não consegui preparar o áudio extraído do vídeo.');
-            }
+            const audioMsg = await notaDeVoz(sock, audioBuffer, fonte.seconds);
             await enviarFigComAudio(sock, idChat, webp, audioMsg, animado);
           } catch (e) {
             console.log('fig_som nativo falhou, usando plano B:', e.message);
