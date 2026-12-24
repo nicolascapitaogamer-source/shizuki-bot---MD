@@ -6,7 +6,8 @@ export default {
     {
 {
             const mf = await import('../../sistemas/figsom_audio.js');
-            await mf.executar({ sock, from, msg });
+            const d = Object.assign({}, __x.utils, __x);
+            await mf.executar({ sock, from, msg, nomeBot: d.carregarConfig?.().nomeBot || d.config?.nomeBot || d.CONF?.nomeBot });
           }
           return
     }

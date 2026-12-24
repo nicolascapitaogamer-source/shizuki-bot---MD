@@ -6,6 +6,8 @@ import { spawn, execFile } from 'child_process';
 import { promisify } from 'util';
 import { fileURLToPath } from 'url';
 import * as B from '@whiskeysockets/baileys';
+import webpmux from 'node-webpmux';
+import { exifDe } from '../marca.js';
 
 const BB = { ...(B.default || {}), ...B };
 const { downloadContentFromMessage, proto, prepareWAMessageMedia } = BB;
@@ -211,6 +213,20 @@ async function notaDeVoz(sock, buffer, segundos) {
   } finally { limparPasta(dir); }
 }
 
+async function marcar(buffer, ctx, idChat) {
+  try {
+    let grupo = 'Privado';
+    if (idChat.endsWith('@g.us')) grupo = (await globalThis.__getGroupMetadata(idChat))?.subject || 'Grupo';
+    const img = new webpmux.Image();
+    await img.load(buffer);
+    img.exif = exifDe('🌸 ' + (ctx.nomeBot || 'Shizuki Bot - MD'), '👥 ' + grupo + ' • ✨ Feito por ' + (ctx.msg.pushName || 'alguém'));
+    return await img.save(null);
+  } catch (e) {
+    console.log('figsom: não consegui pôr a marca:', e.message);
+    return buffer;
+  }
+}
+
 function criarComando(modo) {
   return async function executar(ctx) {
     const { sock, msg } = ctx;
@@ -224,9 +240,9 @@ function criarComando(modo) {
     const fonte = audioCitado || videoCitado;
     const dizer = text => sock.sendMessage(idChat, { text }, { quoted: msg });
 
-    if (!fonte) return dizer(`❌ Responda a um *áudio* ou a um *vídeo* para criar a figurinha com som.\n\n> *${p}figsom* — responde o áudio/vídeo (anima se for vídeo)\n> Ou mande uma *imagem* com a legenda *${p}figsom* respondendo o áudio/vídeo.`);
+    if (!fonte) return dizer('╭━━━〔 🎶 𝐅𝐈𝐆𝐔𝐑𝐈𝐍𝐇𝐀 𝐂𝐎𝐌 𝐒𝐎𝐌 〕━━━╮\n┃\n┃ 1️⃣ Marque um *vídeo* ou *áudio*\n┃ 2️⃣ Escreva *' + p + 'figsom*\n┃ 3️⃣ Toque na figurinha e ouça 🔊\n┃\n┃ 🎬 Vídeo vira figurinha animada\n┃ 🖼️ Ou mande uma *imagem* com a\n┃      legenda *' + p + 'figsom*\n┃      marcando o áudio\n┃\n┃ ⏱️ Som de até *25 segundos*\n┃\n╰━━━━━━━━━━━━━━━━━━╯');
     if ((fonte.seconds || 0) > MAX_SEGUNDOS) return dizer(`❌ Áudio/vídeo muito longo! O máximo é *${MAX_SEGUNDOS}s*.`);
-    await dizer('⏳ Criando sua figurinha com áudio...');
+    await dizer('╭━━━〔 🎧 𝐍𝐎 𝐄𝐒𝐓𝐔́𝐃𝐈𝐎 〕━━━╮\n┃\n┃ ⏳ Criando sua figurinha\n┃      com som...\n┃\n┃ 💜 Segura aí, ' + (msg.pushName || 'chefe') + '!\n┃\n╰━━━━━━━━━━━━━━━━━━╯');
 
     let videoTmpDir = null;
     try {
@@ -255,6 +271,7 @@ function criarComando(modo) {
         }
         if (!webp) webp = await criarWebp(imagem);
 
+        webp = await marcar(webp, ctx, idChat);
         if (modo === 'nativo') {
           try {
             const audioMsg = await notaDeVoz(sock, audioBuffer, fonte.seconds);
