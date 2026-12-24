@@ -33,7 +33,7 @@ export default {
               mencsIn.push(inativos[i].jid);
             }
             if (inativos.length > 10) txtIn += '┃ ... +' + (inativos.length - 10) + ' inativos\n';
-            txtIn += '┃\n┃ 💜 Bora acordar essa galera!\n┃\n╰━━━━━━━━━━━━━━━━━━╯';
+            txtIn += '┃\n┃ 💜 Bora acordar essa galera!\n┃\n┃ 💡 _!membrosinativos hoje | mes | total_\n╰━━━━━━━━━━━━━━━━━━╯';
             await sock.sendMessage(from, { text: txtIn, mentions: mencsIn }, { quoted: msg });
           }
           return
