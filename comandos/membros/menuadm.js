@@ -26,6 +26,7 @@ export default {
               '┃ 🎴◗ ' + prefixoAtual + 'rebaixar @pessoa\n' +
               '┃ 🎴◗ ' + prefixoAtual + 'promoverall\n' +
               '┃ 🎴◗ ' + prefixoAtual + 'rebaixarall\n' +
+              '┃ 🎴◗ ' + prefixoAtual + 'aceitar <qtd>\n' +
               '┃ 🎴◗ ' + prefixoAtual + 'apagar <qtd>\n' +
               '┃ 🎴◗ ' + prefixoAtual + 'blacklist @pessoa\n' +
               '┃ 🎴◗ ' + prefixoAtual + 'totag <texto>\n' +
