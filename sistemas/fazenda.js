@@ -1,3 +1,4 @@
+import { tratarRural } from './rural.js';
 // Seção 5: pesca, mineração e corrida
 const estados = new Map();
 const correndo = new Set();
@@ -195,6 +196,7 @@ function agir(nome, n, d, u) {
 }
 
 export async function tratarFazenda(sock, msg, from, sender, text, stanzaId, deps) {
+  if (await tratarRural(sock, msg, from, sender, text, stanzaId, deps)) return true;
   const st = stanzaId && estados.get(stanzaId);
   if (!st || st.dono !== key(sender) || st.exp < Date.now()) return false;
   const t = String(text || '').trim();
