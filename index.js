@@ -205,11 +205,14 @@ function carregarJSON(caminho) {
   if (!fs.existsSync(caminho)) {
     fs.writeFileSync(caminho, JSON.stringify({}));
   }
-  return JSON.parse(fs.readFileSync(caminho, 'utf-8'));
+  const t = fs.readFileSync(caminho, 'utf-8');
+  if (!t.trim()) { console.log('[JSON] arquivo vazio:', caminho); return {}; }
+  return JSON.parse(t);
 }
 
 function salvarJSON(caminho, data) {
-  fs.writeFileSync(caminho, JSON.stringify(data, null, 2));
+  fs.writeFileSync(caminho + '.tmp', JSON.stringify(data, null, 2)); // JSON-SEGURO
+  fs.renameSync(caminho + '.tmp', caminho);
 }
 
 function guardarNome(jid, nome) {
