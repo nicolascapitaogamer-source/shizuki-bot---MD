@@ -1,3 +1,4 @@
+import { tratarFazenda } from './fazenda.js';
 const estados = new Map();
 const DIA = 86400000;
 const TAXA = 0.03, LIMITE_INV = 10000000;
@@ -221,6 +222,7 @@ function agir(nome, n, d, u, G) {
 }
 
 export async function tratarBancoLuxo(sock, msg, from, sender, text, stanzaId, deps) {
+  if (await tratarFazenda(sock, msg, from, sender, text, stanzaId, deps)) return true;
   const st = stanzaId && estados.get(stanzaId);
   if (!st || st.dono !== key(sender) || st.exp < Date.now()) return false;
   const t = String(text || '').trim();
