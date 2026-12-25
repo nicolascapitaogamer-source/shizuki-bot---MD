@@ -128,7 +128,15 @@ function valorCeleiro(f) {
 }
 const aluguel = f => Math.floor(IMOVEIS.reduce((s, m) => s + (f.imoveis[m.id] ? m.dia * Math.min(3, (Date.now() - f.imoveis[m.id]) / DIA) : 0), 0));
 
-const caixa = (titulo, linhas) => ['🌾🌿『 ' + titulo + ' 』🌿🌾', '┃', ...linhas.map(l => '┃ ' + l), '┃', '🚜🌱🌱🌱🌱🌱🌱🌱🌱🌱🚜'];
+// DESIGN-V2
+const TEMAS = { '𝐅𝐀𝐙𝐄𝐍𝐃𝐀': ['🚜', '🌻'], '𝐏𝐋𝐀𝐍𝐓𝐀𝐂̧𝐀̃𝐎': ['🌱', '🥕'], '𝐒𝐄𝐌𝐄𝐍𝐓𝐄𝐒': ['🌰', '🌽'], '𝐀𝐍𝐈𝐌𝐀𝐈𝐒': ['🐄', '🐔'], '𝐌𝐄𝐑𝐂𝐀𝐃𝐎': ['🛒', '🏪'], '𝐂𝐄𝐑𝐂𝐀𝐃𝐎𝐒': ['🚧', '🪵'], '𝐂𝐑𝐈𝐀𝐃𝐎𝐔𝐑𝐎': ['🐣', '🐑'], '𝐀𝐐𝐔𝐄𝐂𝐄𝐃𝐎𝐑𝐄𝐒': ['🔥', '❄️'], '𝐏𝐑𝐎𝐏𝐑𝐈𝐄𝐃𝐀𝐃𝐄': ['🏡', '🔨'], '𝐈𝐌𝐎́𝐕𝐄𝐈𝐒': ['🏢', '🔑'], '𝐂𝐄𝐋𝐄𝐈𝐑𝐎': ['📦', '🌾'] };
+const caixa = (titulo, linhas) => {
+  const [a, b] = TEMAS[titulo] || ['🌾', '🌿'];
+  const corte = linhas.findIndex(x => x.includes('\uFE0F\u20E3'));
+  const info = linhas.slice(0, corte), opcoes = linhas.slice(corte);
+  while (info.length && !info[info.length - 1]) info.pop();
+  return ['✿ ━━━━━━━━━━━━ ✿', '    ' + a + ' *' + titulo + '* ' + b, '✿ ━━━━━━━━━━━━ ✿', '', ...info, '', '╭───── ' + a + ' ─────╮', ...opcoes.filter(Boolean).map(x => x.split('\n┃').join('\n')), '╰───── ' + b + ' ─────╯'];
+};
 const voltar = E(0) + ' 🔙 Voltar';
 
 function tela(nome, u) {
@@ -147,12 +155,15 @@ function tela(nome, u) {
     return caixa('𝐒𝐄𝐌𝐄𝐍𝐓𝐄𝐒', [saldo, '_Planta em todos os canteiros livres_', '', ...PLANTAS.map((p, i) => E(i + 1) + ' ' + p.emoji + ' ' + p.nome + ' · ' + R(p.custo) + ' ➜ ' + R(p.venda)), voltar]);
   }
   if (nome === 'animais') {
-    const linhas = BICHOS.filter(b => f.cercados[b.id]).map(b => {
+    const linhas = [];
+    for (const b of BICHOS) {
+      if (!f.cercados[b.id]) { linhas.push('🔒 _' + b.cercado + ' · ' + R(b.precoCerca) + '_'); continue; }
       const meus = f.bichos.filter(x => x.id === b.id);
       const ok = meus.filter(x => x.pronto && x.pronto <= agora).length, fome = meus.filter(x => !x.pronto).length;
-      return b.emoji + ' ' + b.cercado + ': *' + meus.length + '/' + LOTACAO + '*' + (f.aquecedor[b.id] ? ' 🔥' : '') + (fome ? ' · ' + fome + ' com fome' : '') + (ok ? ' · ' + ok + ' ✅' : '');
-    });
-    return caixa('𝐀𝐍𝐈𝐌𝐀𝐈𝐒', ['🌾 Ração: *' + f.racao + '*', ...(linhas.length ? linhas : ['📭 Você não tem cercado ainda.']), '', E(1) + ' 🌾 Alimentar todos', E(2) + ' 🧺 Coletar', E(3) + ' 🏪 Ir ao mercado', voltar]);
+      const status = !meus.length ? '💤 vazio' : [fome && '😋 ' + fome + ' com fome', ok && '✅ ' + ok + ' pra coletar'].filter(Boolean).join(' · ') || '⏳ produzindo';
+      linhas.push(b.emoji + ' *' + b.cercado + '*' + (f.aquecedor[b.id] ? ' 🔥' : ''), '   ' + '▰'.repeat(meus.length) + '▱'.repeat(LOTACAO - meus.length) + '  ' + meus.length + '/' + LOTACAO, '   ' + status, '');
+    }
+    return caixa('𝐀𝐍𝐈𝐌𝐀𝐈𝐒', ['🌾 Ração no estoque: *' + f.racao + '*', '', ...linhas, E(1) + ' 🌾 Alimentar todos', E(2) + ' 🧺 Coletar', E(3) + ' 🏪 Ir ao mercado', voltar]);
   }
   if (nome === 'mercado') {
     return caixa('𝐌𝐄𝐑𝐂𝐀𝐃𝐎', [saldo, '', E(1) + ' 🌱 Sementes', E(2) + ' 🌾 20 rações · R$ 600', E(3) + ' 🚧 Cercados', E(4) + ' 🐔 Comprar animais', E(5) + ' 🔥 Aquecedores', voltar]);
@@ -240,8 +251,8 @@ async function enviar(G, nome, u, aviso) {
   const mortos = frio(dados(u));
   G.salvarShizuki(G.sender, u);
   const l = tela(nome, u);
-  if (mortos.length) l.splice(1, 0, '\n🥶💀 *Morreram de frio:* ' + mortos.map(id => BICHOS.find(b => b.id === id).emoji).join(' ') + '\n');
-  if (aviso) l.splice(1, 0, '\n' + aviso + '\n');
+  if (mortos.length) l.splice(3, 0, '\n🥶💀 *Morreram de frio:* ' + mortos.map(id => BICHOS.find(b => b.id === id).emoji).join(' ') + '\n');
+  if (aviso) l.splice(3, 0, '\n' + aviso + '\n');
   const env = await G.sock.sendMessage(G.from, { text: l.join('\n') }, { quoted: G.msg });
   for (const [k, s] of estados) if (s.exp < Date.now()) estados.delete(k);
   estados.set(env.key.id, { nome, dono: key(G.sender), exp: Date.now() + 180000 });
