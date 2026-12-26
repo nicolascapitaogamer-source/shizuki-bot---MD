@@ -4351,6 +4351,34 @@ ui.conectado({ numero: (sock.user?.id || '').split(':')[0].split('@')[0], dono: 
         } catch (e) { console.error('Erro auto-ban geral:', e.message); }
         // ═══ FIM AUTO-BAN ═══
 
+        // ANTI-FAKE (só +55)
+        try {
+          if (antiFakeAtivo(id)) {
+            const so = (j) => String(j || '').split('@')[0].split(':')[0];
+            const gmAF = await globalThis.__getGroupMetadata(id);
+            const botAF = [so(sock.user?.id), so(sock.user?.lid)].filter(Boolean);
+            for (const p of [...participants]) {
+              const jid = typeof p === 'string' ? p : (p.id || p.phoneNumber);
+              if (!jid) continue;
+              const part = gmAF.participants.find(x => so(x.id) === so(jid) || so(x.lid) === so(jid));
+              if (part?.admin || botAF.includes(so(jid))) continue;
+              let pn = (typeof p === 'object' && p.phoneNumber) || part?.phoneNumber || (jid.endsWith('@s.whatsapp.net') ? jid : '');
+              if (!pn && jid.endsWith('@lid')) {
+                try { pn = await sock.signalRepository.lidMapping.getPNForLID(jid); } catch (e) {}
+              }
+              const numero = so(pn);
+              if (!numero) { console.log('[ANTIFAKE] sem número:', jid); continue; }
+              if (numero.startsWith('55')) continue;
+              try {
+                const r = await sock.groupParticipantsUpdate(id, [jid], 'remove');
+                if (r?.[0]?.status && String(r[0].status) !== '200') continue;
+                participants.splice(participants.indexOf(p), 1);
+                await sock.sendMessage(id, { text: '🚫 *ANTI-FAKE*\n\n@' + so(jid) + ' removido: número de fora do Brasil.', mentions: [jid] });
+              } catch (e) { console.log('[ANTIFAKE] erro ao remover:', e.message); }
+            }
+          }
+        } catch (e) { console.error('Erro antifake:', e.message); }
+
         // ANTI-BOT
         try {
           if (antiBotAtivo(id)) {
