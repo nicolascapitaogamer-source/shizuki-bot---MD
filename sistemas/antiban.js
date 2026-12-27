@@ -59,7 +59,6 @@ export function instalar(sock) {
     let ms = 1500 + Math.random() * 3500;
     if (!vistos.has(jid)) ms += 3000;
     if (texto) {
-      try { await sock.sendPresenceUpdate('composing', jid); } catch (e) {}
       ms = Math.max(ms, Math.min(texto.length * 20, 5000));
     }
     await espera(ms);
