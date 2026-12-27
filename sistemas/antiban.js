@@ -55,12 +55,8 @@ export function instalar(sock) {
       if (repetidas.size > 500) repetidas.delete(repetidas.keys().next().value);
     }
     let lista = (porChat.get(jid) || []).filter(t => Date.now() - t < 60000);
-    if (lista.length >= 8) await espera(60000 - (Date.now() - lista[0]));
-    let ms = 1500 + Math.random() * 3500;
-    if (!vistos.has(jid)) ms += 3000;
-    if (texto) {
-      ms = Math.max(ms, Math.min(texto.length * 20, 5000));
-    }
+    if (lista.length >= 20) await espera(60000 - (Date.now() - lista[0]));
+    const ms = 300 + Math.random() * 500;
     await espera(ms);
     lista = (porChat.get(jid) || []).filter(t => Date.now() - t < 60000);
     lista.push(Date.now());
