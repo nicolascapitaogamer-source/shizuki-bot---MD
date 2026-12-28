@@ -28,7 +28,7 @@ export default {
               const emoji = expirado ? '🔴' : '🟢';
               lista += `┃\n┃ ${emoji} *${i + 1}. ${dados.nome || 'Sem nome'}*\n`;
               lista += `┃ 📅 Alugou: ${formatarDataBR(dados.inicio)}\n`;
-              lista += `┃ ⏳ Expira: ${formatarDataBR(dados.expira)} ${expirado ? '(Expirado)' : ''}\n`;
+              lista += `┃ ⏳ Expira: ${dados.permanente ? 'Nunca ♾️' : formatarDataBR(dados.expira)} ${expirado ? '(Expirado)' : ''}\n`;
               lista += `┃ 🔗 ${dados.link || 'Indisponível'}\n`;
               if (i < entradas.length - 1) lista += `┃\n┃ ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n`;
             });

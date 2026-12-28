@@ -29,6 +29,7 @@ export async function vencimentoCmd(X) {
   if (!info || !info.expira) return sock.sendMessage(from, { text: '╭━━━〔 📅 𝐕𝐄𝐍𝐂𝐈𝐌𝐄𝐍𝐓𝐎 📅 〕━━━╮\n┃\n┃ ℹ️ Este grupo não tem aluguel\n┃ ┗━ ativo no momento.\n┃\n┃ 💜 Quer alugar? Fale com o\n┃ ┗━ *' + DONO + '*\n┃ 📲 *' + NUM + '*\n' + FIM }, { quoted: msg });
   let nome = info.nome;
   try { nome = (await globalThis.__getGroupMetadata(from)).subject || nome; } catch (e) {}
+  if (info.permanente) return sock.sendMessage(from, { text: '╭━━━〔 📅 𝐕𝐄𝐍𝐂𝐈𝐌𝐄𝐍𝐓𝐎 📅 〕━━━╮\n┃\n┃ 🏷️ *' + (nome || 'Grupo') + '*\n┃\n┃ ♾️ Aluguel *permanente*\n' + FIM }, { quoted: msg });
   return sock.sendMessage(from, { text: cardVenc(nome || 'Grupo', info) }, { quoted: msg });
 }
 

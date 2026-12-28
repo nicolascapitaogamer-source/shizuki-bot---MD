@@ -13,9 +13,10 @@ export default {
               await sock.sendMessage(from, { text: '❌ Use este comando dentro do grupo que será alugado!' }, { quoted: msg });
               return
             }
+            const perm = /^perm(anente)?$/i.test(args[0] || '');
             const diasAlug = parseInt(args[0], 10);
-            if (!diasAlug || diasAlug < 1 || diasAlug > 3650) {
-              await sock.sendMessage(from, { text: '⚠️ Informe os dias do aluguel. Ex: `!rgaluguel 30`' }, { quoted: msg });
+            if (!perm && (!diasAlug || diasAlug < 1 || diasAlug > 3650)) {
+              await sock.sendMessage(from, { text: '⚠️ Informe os dias do aluguel. Ex: `!rgaluguel 30` ou `!rgaluguel perm`' }, { quoted: msg });
               return
             }
 
@@ -34,7 +35,8 @@ export default {
             alugueisReg[from] = {
               nome: nomeGpAlug,
               inicio: dataAlug(0),
-              expira: dataAlug(diasAlug),
+              expira: perm ? '9999-12-31' : dataAlug(diasAlug),
+              permanente: perm,
               link: linkAlug
             };
             salvarJSON(FILE_ALUGUEIS, alugueisReg);
@@ -43,8 +45,8 @@ export default {
               text: `✅ *ALUGUEL REGISTRADO!*\n\n` +
                     `👥 *Grupo:* ${nomeGpAlug}\n` +
                     `📅 *Início:* ${formatarDataBR(alugueisReg[from].inicio)}\n` +
-                    `⏳ *Expira:* ${formatarDataBR(alugueisReg[from].expira)}\n` +
-                    `🕒 *Duração:* ${diasAlug} dia(s)`
+                    `⏳ *Expira:* ${perm ? 'Nunca ♾️' : formatarDataBR(alugueisReg[from].expira)}\n` +
+                    `🕒 *Duração:* ${perm ? 'Permanente ♾️' : diasAlug + ' dia(s)'}`
             }, { quoted: msg });
           }
           return
