@@ -3873,7 +3873,9 @@ async function chamarGroq(mensagem) {
       })
     });
 
-    const json = await resposta.json();
+    let json = await resposta.json();
+    if (Array.isArray(json)) json = json[0] || {};
+    if (!json.error && !json.choices) return 'Erro na API (' + resposta.status + '): resposta inesperada';
     if (json.error) return 'Erro na API: ' + json.error.message;
     return json.choices[0].message.content;
 
