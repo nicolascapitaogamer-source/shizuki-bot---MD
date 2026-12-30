@@ -40,7 +40,7 @@ export default {
             bloqGrupo.push(cmdBloq);
             blocks[from] = bloqGrupo;
             salvarJSON(FILE_BLOCK, blocks);
-            await sock.sendMessage(from, { text: 'Comando bloqueado com sucesso! Agora, apenas os líderes e dono podem usar!' }, { quoted: msg });
+            await sock.sendMessage(from, { text: 'Comando bloqueado com sucesso! Agora, apenas os adms, líderes e dono podem usar!' }, { quoted: msg });
           }
           return
     }

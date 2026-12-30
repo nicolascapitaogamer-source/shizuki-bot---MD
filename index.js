@@ -5110,8 +5110,15 @@ if (JSON.stringify(msgAny).includes('tatus')) console.log('[AS-DBG] sender:', se
           continue;
         }
         const bloqueadosG = carregarJSON(FILE_BLOCK)[from];
-        if (isGroup && Array.isArray(bloqueadosG) && bloqueadosG.includes(canonicoCmd(command))) {
-          await sock.sendMessage(from, { text: `🔒 O comando *!${command}* está bloqueado neste grupo. Só o dono e os líderes podem usar.` }, { quoted: msg });
+        let barrado = isGroup && Array.isArray(bloqueadosG) && bloqueadosG.includes(canonicoCmd(command));
+        if (barrado) { // BLOQ-ADM
+          try {
+            const gmBloq = await globalThis.__getGroupMetadata(from);
+            if (getAdminFlag(gmBloq.participants, sender)) barrado = false;
+          } catch (e) {}
+        }
+        if (barrado) {
+          await sock.sendMessage(from, { text: `🔒 O comando *!${command}* está bloqueado neste grupo. Só adms, líderes e o dono podem usar.` }, { quoted: msg });
           continue;
         }
       }
