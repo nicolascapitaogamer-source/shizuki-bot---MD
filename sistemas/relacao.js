@@ -1,64 +1,276 @@
 const estado = new Map();
 export const MINIMO = 70;
-
-const PASTAS = {
-  pedirnamoro: 'membros', terminar: 'membros', casar: 'jogos', divorciar: 'membros',
-  meusfilhos: 'membros', pensao: 'membros', minhadupla: 'membros', arvoregeneologica: 'membros',
-  carinho: 'membros', encontro: 'membros', presente: 'membros'
-};
+const LINHA = '━━━━━━━━━━━━━━';
+const NUM = ['1️⃣', '2️⃣', '3️⃣'];
 const NOMES = {
-  terminar: '💔 Terminar', casar: '💍 Casar', meusfilhos: '👶 Meus filhos', pensao: '💰 Pensão',
-  minhadupla: '👫 Minha dupla', arvoregeneologica: '🌳 Árvore', carinho: '🤗 Carinho',
-  encontro: '🌹 Encontro', presente: '🎁 Presente'
+  casar: '💍 Casar', carinho: '🤗 Carinho', encontro: '🌹 Encontro', presente: '🎁 Presente',
+  minhadupla: '👫 Minha dupla', meusfilhos: '👶 Meus filhos', pensao: '💰 Pensão', arvoregeneologica: '🌳 Árvore'
 };
 const SUG = {
-  pedirnamoro: ['carinho', 'minhadupla', 'arvoregeneologica'],
-  terminar: ['minhadupla', 'arvoregeneologica', 'meusfilhos'],
+  pedirnamoro: ['minhadupla', 'arvoregeneologica', 'meusfilhos'],
+  minhadupla: ['carinho', 'encontro', 'presente'],
   casar: ['carinho', 'encontro', 'presente'],
-  divorciar: ['arvoregeneologica', 'meusfilhos', 'minhadupla'],
+  carinho: ['encontro', 'presente', 'minhadupla'],
+  encontro: ['carinho', 'presente', 'minhadupla'],
+  presente: ['carinho', 'encontro', 'minhadupla'],
+  terminar: ['arvoregeneologica', 'meusfilhos'],
+  divorciar: ['arvoregeneologica', 'meusfilhos'],
   criarfamilia: ['arvoregeneologica', 'meusfilhos', 'minhadupla'],
   adotar: ['meusfilhos', 'arvoregeneologica', 'pensao'],
   meusfilhos: ['arvoregeneologica', 'pensao', 'minhadupla'],
-  mudarnome: ['minhadupla', 'arvoregeneologica', 'meusfilhos'],
   pensao: ['meusfilhos', 'arvoregeneologica', 'minhadupla'],
-  minhadupla: ['carinho', 'encontro', 'casar'],
-  arvoregeneologica: ['meusfilhos', 'minhadupla', 'carinho'],
-  carinho: ['encontro', 'presente', 'casar'],
-  encontro: ['carinho', 'presente', 'casar'],
-  presente: ['carinho', 'encontro', 'casar']
+  arvoregeneologica: ['meusfilhos', 'minhadupla', 'pensao'],
+  mudarnome: ['minhadupla', 'arvoregeneologica']
 };
-const NUM = ['1️⃣', '2️⃣', '3️⃣'];
+const SOLO = ['carinho', 'encontro', 'presente', 'casar', 'minhadupla'];
+const LOJA = [
+  { nome: '🌹 Flores', custo: 50, pontos: 8 },
+  { nome: '🧸 Pelúcia', custo: 200, pontos: 20 },
+  { nome: '💎 Joia', custo: 800, pontos: 35 }
+];
+const ACOES = {
+  carinho: { pontos: 5, custo: 0, espera: 1, frase: 'Você fez carinho em' },
+  encontro: { pontos: 12, custo: 50, espera: 6, frase: 'Você saiu com' },
+  presente: { espera: 12, frase: 'Você presenteou' }
+};
 
+const tag = j => '@' + String(j).split('@')[0];
+const reais = v => 'R$ ' + Number(v || 0).toLocaleString('pt-BR');
+const card = (titulo, linhas) => '*' + titulo + '*\n' + LINHA + '\n\n' + linhas.join('\n');
 export function parceiroDe(u) { return u.casado || u.namorando || null; }
 export function valorAfeto(u) { return u.afetoCom === parceiroDe(u) ? (u.afeto || 0) : 0; }
-export function barra(n) {
+function barra(n) {
   const c = Math.floor(n / 10);
-  return '█'.repeat(c) + '░'.repeat(10 - c) + ' ' + n + '/100';
+  return '🟥'.repeat(c) + '⬜'.repeat(10 - c);
+}
+function duracao(ms) {
+  const m = Math.floor(ms / 60000), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60);
+  if (d) return d + (d === 1 ? ' dia, ' : ' dias, ') + h + 'h';
+  if (h) return h + 'h ' + (m % 60) + 'min';
+  return Math.max(m, 0) + 'min';
+}
+const faltaDe = (u, t) => (u['cd_' + t] || 0) + ACOES[t].espera * 3600000 - Date.now();
+function limpar(u) {
+  u.namorando = null; u.afeto = 0; u.afetoCom = null;
+  delete u.mimos; delete u.dataNamoro; delete u.ultimoPresente;
+}
+function opcoes(nome, u) {
+  let l = SUG[nome] || [];
+  if (!parceiroDe(u)) return l.filter(c => !SOLO.includes(c));
+  if (!u.casado && valorAfeto(u) >= MINIMO && ['minhadupla', 'carinho', 'encontro', 'presente'].includes(nome)) {
+    l = ['casar'].concat(l.slice(1));
+  }
+  return l;
 }
 
-export function comSugestoes(x, nome) {
-  const base = Object.assign({}, x.utils, x);
-  const real = base.sock;
-  const sock = Object.create(real);
-  let feito = false;
-  sock.sendMessage = async (jid, conteudo, opts) => {
-    const txt = conteudo && conteudo.text;
-    if (feito || !txt || txt.includes('Responda *SIM*')) return real.sendMessage(jid, conteudo, opts);
-    feito = true;
-    let extra = '';
-    if (nome === 'minhadupla') {
-      const u = base.shizukiUser(base.sender);
-      if (parceiroDe(u)) extra += '\n\n💗 Afeto: ' + barra(valorAfeto(u));
+async function enviar(c, titulo, linhas, mentions, ops) {
+  let txt = card(titulo, linhas);
+  let lista = ops;
+  if (ops === undefined) {
+    lista = opcoes(c.nome, c.shizukiUser(c.sender));
+    if (lista.length) {
+      txt += '\n\n' + LINHA + '\n💡 Marque e responda:\n';
+      txt += lista.map((o, i) => NUM[i] + ' ' + NOMES[o]).join('\n');
     }
-    extra += '\n\n╭─〔 💡 Sugestões 〕\n';
-    SUG[nome].forEach((c, i) => { extra += '│ ' + NUM[i] + ' ' + NOMES[c] + '\n'; });
-    extra += '╰ Marque e responda o número';
-    const env = await real.sendMessage(jid, Object.assign({}, conteudo, { text: txt + extra }), opts);
-    estado.set(env.key.id, { x: x, dono: base.sender, chat: jid, ops: SUG[nome] });
+  }
+  const env = await c.sock.sendMessage(c.from, { text: txt, mentions: mentions || [] }, { quoted: c.msg });
+  if (lista && lista.length) {
+    estado.set(env.key.id, { x: c.x, dono: c.sender, chat: c.from, ops: lista });
     if (estado.size > 500) estado.delete(estado.keys().next().value);
-    return env;
-  };
-  return Object.assign({}, x, { sock: sock });
+  }
+  return env;
+}
+const erro = (c, frase, mentions) => enviar(c, '⚠️ OPS', [frase], mentions);
+
+async function pedir(c, mapa, dados, titulo, linhas) {
+  const alvo = dados.para;
+  const env = await enviar(c, titulo, linhas.concat(['', '✍️ Responda *SIM* ou *NÃO*', '    marcando esta mensagem', '⏰ 2 minutos']), [c.sender, alvo], false);
+  const id = env.key.id;
+  const pend = globalThis[mapa] || (globalThis[mapa] = new Map());
+  dados.timer = setTimeout(async () => {
+    if (!pend.has(id)) return;
+    pend.delete(id);
+    try { await c.sock.sendMessage(c.from, { text: card('⏰ PEDIDO EXPIRADO', [tag(alvo) + ' não respondeu.']), mentions: [alvo] }); } catch (e) {}
+  }, 120000);
+  pend.set(id, dados);
+}
+
+async function mimo(c, tipo, item) {
+  const u = c.shizukiUser(c.sender);
+  const par = parceiroDe(u);
+  if (!par) return erro(c, 'Você não está namorando.\nUse *!pedirnamoro @pessoa*');
+  const a = ACOES[tipo];
+  const custo = item ? item.custo : a.custo;
+  const pontos = item ? item.pontos : a.pontos;
+  const falta = faltaDe(u, tipo);
+  if (falta > 0) return erro(c, '⏳ Espere ' + duracao(falta));
+  if ((u.reais || 0) < custo) return erro(c, '💸 Você precisa de ' + reais(custo));
+  const p = c.shizukiUser(par);
+  const novo = Math.min(100, valorAfeto(u) + pontos);
+  const mimos = Object.assign({ carinho: 0, encontro: 0, presente: 0 }, u.afetoCom === par ? u.mimos : null);
+  mimos[tipo]++;
+  u.reais -= custo;
+  u['cd_' + tipo] = Date.now();
+  u.afeto = novo; u.afetoCom = par; u.mimos = mimos;
+  p.afeto = novo; p.afetoCom = c.sender; p.mimos = mimos;
+  if (item) { u.ultimoPresente = item.nome; p.ultimoPresente = item.nome; }
+  c.salvarShizuki(c.sender, u);
+  c.salvarShizuki(par, p);
+  const linhas = [a.frase, '💜 ' + tag(par)];
+  if (item) linhas.push('', item.nome);
+  linhas.push('', '💗 *AFETO  ' + novo + '/100*  (+' + pontos + ')', barra(novo));
+  if (custo) linhas.push('', '💰 -' + reais(custo));
+  return enviar(c, NOMES[tipo].toUpperCase(), linhas, [par]);
+}
+
+const CMD = {
+  async pedirnamoro(c) {
+    const alvo = c.msg.message.extendedTextMessage?.contextInfo?.mentionedJid?.[0];
+    if (!alvo) return erro(c, 'Marque alguém:\n*!pedirnamoro @pessoa*');
+    if (alvo === c.sender) return erro(c, 'Não dá pra namorar consigo.');
+    const eu = c.shizukiUser(c.sender), al = c.shizukiUser(alvo);
+    if (eu.casado || al.casado) return erro(c, 'Alguém já é casado(a).');
+    if (eu.namorando) return erro(c, 'Você já namora ' + tag(eu.namorando) + '.', [eu.namorando]);
+    if (al.namorando) return erro(c, tag(alvo) + ' já está namorando.', [alvo]);
+    return pedir(c, '__pedidosNamoro', { de: c.sender, para: alvo }, '💘 PEDIDO DE NAMORO',
+      ['💜 De: ' + tag(c.sender), '💌 Para: ' + tag(alvo)]);
+  },
+  async casar(c) {
+    if (!c.isGroup) return;
+    const eu = c.shizukiUser(c.sender);
+    const alvo = c.msg.message.extendedTextMessage?.contextInfo?.mentionedJid?.[0] || eu.namorando;
+    if (eu.casado) return erro(c, 'Você já é casado(a) com ' + tag(eu.casado) + '.', [eu.casado]);
+    if (!alvo) return erro(c, 'Você precisa estar namorando.\nUse *!pedirnamoro @pessoa*');
+    const al = c.shizukiUser(alvo);
+    if (al.casado) return erro(c, tag(alvo) + ' já é casado(a).', [alvo]);
+    if (eu.namorando !== alvo || al.namorando !== c.sender) return erro(c, 'Só dá pra casar com quem você namora.');
+    const af = valorAfeto(eu);
+    if (af < MINIMO) return erro(c, '💗 *AFETO  ' + af + '/100*\n' + barra(af) + '\n💍 Faltam ' + (MINIMO - af) + ' pra casar');
+    return pedir(c, '__pedidosCasar', { de: c.sender, para: alvo, tipo: 'casar' }, '💍 PEDIDO DE CASAMENTO',
+      ['💜 De: ' + tag(c.sender), '💌 Para: ' + tag(alvo), '💗 Afeto: ' + af + '/100']);
+  },
+  async terminar(c) {
+    const u = c.shizukiUser(c.sender);
+    if (u.casado) return erro(c, 'Você é casado(a).\nUse *!divorciar*');
+    if (!u.namorando) return erro(c, 'Você não está namorando.');
+    const ex = u.namorando, e = c.shizukiUser(ex);
+    limpar(u); limpar(e);
+    c.salvarShizuki(c.sender, u); c.salvarShizuki(ex, e);
+    return enviar(c, '💔 FIM DE NAMORO', ['Você e ' + tag(ex) + ' terminaram.', '', '💗 O afeto zerou.'], [ex]);
+  },
+  async divorciar(c) {
+    const u = c.shizukiUser(c.sender);
+    if (!u.casado) return erro(c, 'Você não é casado(a).');
+    const ex = u.casado, e = c.shizukiUser(ex);
+    const metade = Math.floor(((u.reais || 0) + (e.reais || 0)) / 2);
+    u.reais = metade; e.reais = metade;
+    u.casado = null; e.casado = null;
+    limpar(u); limpar(e);
+    c.salvarShizuki(c.sender, u); c.salvarShizuki(ex, e);
+    return enviar(c, '⚖️ DIVÓRCIO', ['💔 Ex: ' + tag(ex), '💰 Cada um ficou com:', '    ' + reais(metade)], [ex]);
+  },
+  async minhadupla(c) {
+    const u = c.shizukiUser(c.sender);
+    const par = parceiroDe(u);
+    if (!par) return erro(c, 'Você ainda não tem dupla.\nUse *!pedirnamoro @pessoa*');
+    const p = c.shizukiUser(par);
+    const inicio = u.casado ? u.dataCasamento : u.dataNamoro;
+    const af = valorAfeto(u);
+    const linhas = ['💑 ' + tag(c.sender) + ' + ' + tag(par), u.casado ? '💍 Casados' : '💘 Namorando'];
+    if (inicio) linhas.push('📅 Desde ' + new Date(inicio).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' }), '⏳ ' + duracao(Date.now() - inicio));
+    linhas.push('', '💗 *AFETO  ' + af + '/100*', barra(af));
+    if (!u.casado) linhas.push(af >= MINIMO ? '💍 Já podem casar!' : '💍 Faltam ' + (MINIMO - af) + ' pra casar');
+    const m = (u.afetoCom === par && u.mimos) || {};
+    linhas.push('', '📊 *HISTÓRICO*', '🤗 Carinhos: ' + (m.carinho || 0), '🌹 Encontros: ' + (m.encontro || 0), '🎁 Presentes: ' + (m.presente || 0));
+    if (u.afetoCom === par && u.ultimoPresente) linhas.push('🛍️ Último: ' + u.ultimoPresente);
+    linhas.push('', '⏰ *DISPONÍVEL*');
+    for (const t of ['carinho', 'encontro', 'presente']) {
+      const f = faltaDe(u, t);
+      linhas.push(NOMES[t] + ': ' + (f > 0 ? 'em ' + duracao(f) : '✅'));
+    }
+    linhas.push('', '👨‍👩‍👧 Filhos: ' + (u.filhos || []).length, '💰 Saldo da dupla: ' + reais(p.reais));
+    return enviar(c, '👫 MINHA DUPLA', linhas, [c.sender, par]);
+  },
+  async carinho(c) { return mimo(c, 'carinho'); },
+  async encontro(c) { return mimo(c, 'encontro'); },
+  async presente(c) {
+    const item = LOJA[Number(c.args?.[0]) - 1];
+    if (item) return mimo(c, 'presente', item);
+    const u = c.shizukiUser(c.sender);
+    if (!parceiroDe(u)) return erro(c, 'Você não está namorando.\nUse *!pedirnamoro @pessoa*');
+    const linhas = [];
+    LOJA.forEach((i, n) => linhas.push(NUM[n] + ' ' + i.nome, '     ' + reais(i.custo) + ' • +' + i.pontos + ' afeto', ''));
+    const f = faltaDe(u, 'presente');
+    linhas.push(f > 0 ? '⏳ Próximo presente em ' + duracao(f) : '💡 Marque e responda 1, 2 ou 3');
+    return enviar(c, '🎁 PRESENTES', linhas, [], ['presente:1', 'presente:2', 'presente:3']);
+  },
+  async criarfamilia(c) {
+    const alvo = c.msg.message.extendedTextMessage?.contextInfo?.mentionedJid?.[0];
+    const sobrenome = (c.args || []).filter(a => !a.startsWith('@'))[0];
+    if (!alvo || !sobrenome) return erro(c, 'Marque e diga o sobrenome:\n*!criarfamilia @pessoa Silva*');
+    const eu = c.shizukiUser(c.sender), al = c.shizukiUser(alvo);
+    if (eu.familia) return erro(c, 'Você já tem a família ' + eu.familia.sobrenome + '.');
+    if (al.familia) return erro(c, tag(alvo) + ' já tem família.', [alvo]);
+    const fam = { sobrenome: sobrenome, membros: [c.sender, alvo] };
+    eu.familia = fam; al.familia = fam;
+    c.salvarShizuki(c.sender, eu); c.salvarShizuki(alvo, al);
+    return enviar(c, '👨‍👩‍👧 FAMÍLIA CRIADA', ['🏠 Família *' + sobrenome + '*', '', '💜 ' + tag(c.sender), '💜 ' + tag(alvo)], [c.sender, alvo]);
+  },
+  async adotar(c) {
+    if (!c.isGroup) return;
+    const ctx = c.msg.message.extendedTextMessage?.contextInfo;
+    const alvo = ctx?.mentionedJid?.[0] || ctx?.participant;
+    if (!alvo) return erro(c, 'Marque a pessoa:\n*!adotar @pessoa*');
+    if (alvo === c.sender) return erro(c, 'Você não pode se adotar.');
+    const eu = c.shizukiUser(c.sender), al = c.shizukiUser(alvo);
+    if ((eu.filhos || []).length >= 5) return erro(c, 'Você já tem 5 filhos (máximo).');
+    if (al.pai || al.mae) return erro(c, tag(alvo) + ' já tem família.', [alvo]);
+    return pedir(c, '__pedidosCasar', { de: c.sender, para: alvo, tipo: 'adotar' }, '🍼 PEDIDO DE ADOÇÃO',
+      ['💜 De: ' + tag(c.sender), '👶 Para: ' + tag(alvo)]);
+  },
+  async meusfilhos(c) {
+    const filhos = c.shizukiUser(c.sender).filhos || [];
+    if (!filhos.length) return erro(c, 'Você não tem filhos ainda.');
+    return enviar(c, '👶 MEUS FILHOS', ['Total: ' + filhos.length + '/5', ''].concat(filhos.map(f => '👶 ' + tag(f))), filhos);
+  },
+  async pensao(c) {
+    const u = c.shizukiUser(c.sender);
+    if (!u.casado) return erro(c, 'Só casados pagam pensão.');
+    if (!u.filhos || !u.filhos.length) return erro(c, 'Você não tem filhos.');
+    const alvo = u.casado, p = c.shizukiUser(alvo);
+    const valor = Math.floor(u.reais * 0.20);
+    if (valor < 1) return erro(c, 'Saldo baixo demais pra pensão.\nUse *!trabalhar*');
+    u.reais -= valor; p.reais += valor;
+    c.salvarShizuki(c.sender, u); c.salvarShizuki(alvo, p);
+    return enviar(c, '💰 PENSÃO PAGA', ['💜 De: ' + tag(c.sender), '💜 Para: ' + tag(alvo), '💰 ' + reais(valor) + ' (20%)'], [c.sender, alvo]);
+  },
+  async arvoregeneologica(c) {
+    const u = c.shizukiUser(c.sender);
+    const par = parceiroDe(u);
+    const avo = u.pai ? c.shizukiUser(u.pai).pai : null;
+    const filhos = u.filhos || [];
+    const linhas = ['👑 ' + tag(c.sender), '', '👴 Avô: ' + (avo ? tag(avo) : '—'), '👨 Pai: ' + (u.pai ? tag(u.pai) : '—'),
+      (u.casado ? '💍 Cônjuge: ' : '💘 Namoro: ') + (par ? tag(par) : '—'), '', '🌱 *FILHOS: ' + filhos.length + '*'];
+    filhos.forEach(f => linhas.push('👶 ' + tag(f)));
+    return enviar(c, '🌳 ÁRVORE', linhas, [c.sender, par, u.pai, avo, ...filhos].filter(Boolean));
+  },
+  async mudarnome(c) {
+    if (!c.eVIP(c.sender) && !c.isDono) return erro(c, 'Apenas VIPs podem usar.');
+    const novo = (c.args || []).join(' ').trim();
+    if (!novo) return erro(c, 'Use: *!mudarnome novo nome*');
+    if (novo.length > 50) return erro(c, 'Máximo de 50 caracteres.');
+    const db = c.vipDB();
+    db.vips = db.vips || {};
+    db.vips[c.sender] = db.vips[c.sender] || { desde: Date.now(), expira: null };
+    db.vips[c.sender].apelido = novo;
+    c.salvarVipDB(db);
+    return enviar(c, '✏️ NOME MUDADO', ['👑 『 ' + novo + ' 』'], [c.sender]);
+  }
+};
+
+export async function rodar(x, nome) {
+  const c = Object.assign({}, x.utils, x, { x: x, nome: nome });
+  await CMD[nome](c);
 }
 
 export async function tratarRelacao(sock, msg, from, sender, text, stanzaId) {
@@ -66,40 +278,39 @@ export async function tratarRelacao(sock, msg, from, sender, text, stanzaId) {
   if (!e || e.dono !== sender || e.chat !== from) return false;
   const t = String(text || '').trim();
   if (!/^[1-3]$/.test(t)) return false;
-  const cmd = e.ops[Number(t) - 1];
-  const mod = await import('../comandos/' + PASTAS[cmd] + '/' + cmd + '.js');
-  await mod.default.executar(Object.assign({}, e.x, { sock: sock, msg: msg, from: from, sender: sender, args: [] }));
+  const op = e.ops[Number(t) - 1];
+  if (!op) return false;
+  const [cmd, arg] = op.split(':');
+  await rodar(Object.assign({}, e.x, { sock: sock, msg: msg, from: from, sender: sender, args: arg ? [arg] : [] }), cmd);
   return true;
 }
 
-const ACOES = {
-  carinho: { pontos: 5, custo: 0, espera: 1, frase: '🤗 Você fez um carinho em' },
-  encontro: { pontos: 12, custo: 50, espera: 6, frase: '🌹 Você teve um encontro com' },
-  presente: { pontos: 20, custo: 200, espera: 24, frase: '🎁 Você deu um presente para' }
-};
-
-export async function afeto(x, tipo) {
-  const c = comSugestoes(x, tipo);
-  const { shizukiUser, salvarShizuki, sender, sock, from, msg } = Object.assign({}, c.utils, c);
-  const a = ACOES[tipo];
-  const u = shizukiUser(sender);
-  const par = parceiroDe(u);
-  const dizer = (t, m) => sock.sendMessage(from, { text: '╭━━━〔 💗 𝐀𝐅𝐄𝐓𝐎 〕━━━╮\n┃\n' + t + '\n┃\n╰━━━━━━━━━━━━━━━━━━╯', mentions: m || [] }, { quoted: msg });
-  if (!par) return dizer('┃ ❌ Você não está namorando!\n┃ 💡 Use !pedirnamoro @pessoa');
-  const chaveEspera = 'cd_' + tipo;
-  const falta = (u[chaveEspera] || 0) + a.espera * 3600000 - Date.now();
-  if (falta > 0) {
-    const min = Math.ceil(falta / 60000);
-    return dizer('┃ ⏳ Espere ' + Math.floor(min / 60) + 'h ' + (min % 60) + 'min');
+export async function concluirPedido(sock, from, msg, pedido, isCasar, sim, db) {
+  const de = pedido.de, para = pedido.para;
+  const diz = (titulo, linhas) => sock.sendMessage(from, { text: card(titulo, linhas), mentions: [de, para] }, { quoted: msg });
+  if (!sim) { await diz('💔 PEDIDO RECUSADO', [tag(para) + ' disse não para ' + tag(de) + '.']); return true; }
+  const a = db.shizukiUser(de), b = db.shizukiUser(para);
+  if (isCasar && pedido.tipo === 'adotar') {
+    a.filhos = a.filhos || [];
+    a.filhos.push(para);
+    b.pai = de;
+    db.salvarShizuki(de, a); db.salvarShizuki(para, b);
+    await diz('🍼 ADOÇÃO FEITA', ['👨 ' + tag(de), '👶 ' + tag(para), '', '💡 Veja em *!meusfilhos*']);
+    return true;
   }
-  if ((u.reais || 0) < a.custo) return dizer('┃ 💸 Você precisa de R$ ' + a.custo);
-  const p = shizukiUser(par);
-  const novo = Math.min(100, valorAfeto(u) + a.pontos);
-  u.reais -= a.custo;
-  u[chaveEspera] = Date.now();
-  u.afeto = novo; u.afetoCom = par;
-  p.afeto = novo; p.afetoCom = sender;
-  salvarShizuki(sender, u);
-  salvarShizuki(par, p);
-  return dizer('┃ ' + a.frase + '\n┃ 💜 @' + par.split('@')[0] + '\n┃\n┃ ' + barra(novo) + (a.custo ? '\n┃ 💰 -R$ ' + a.custo : ''), [par]);
+  if (isCasar) {
+    if (a.namorando !== para || b.namorando !== de) { await diz('⚠️ OPS', ['O namoro já terminou.']); return true; }
+    a.casado = para; b.casado = de;
+    a.dataCasamento = b.dataCasamento = Date.now();
+    db.salvarShizuki(de, a); db.salvarShizuki(para, b);
+    await diz('💒 CASAMENTO', ['💍 ' + tag(de), '💍 ' + tag(para), '', '🥂 Viva os noivos!', '💡 Veja em *!minhadupla*']);
+    return true;
+  }
+  if (a.casado || b.casado || a.namorando || b.namorando) { await diz('⚠️ OPS', ['Alguém já está em um relacionamento.']); return true; }
+  limpar(a); limpar(b);
+  a.namorando = para; b.namorando = de;
+  a.dataNamoro = b.dataNamoro = Date.now();
+  db.salvarShizuki(de, a); db.salvarShizuki(para, b);
+  await diz('💘 NOVO CASAL', ['💜 ' + tag(de), '💜 ' + tag(para), '', '💗 Afeto: 0/100', '💡 Comecem em *!minhadupla*']);
+  return true;
 }

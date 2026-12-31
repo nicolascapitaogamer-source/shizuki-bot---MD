@@ -1,8 +1,8 @@
-import { afeto } from '../../sistemas/relacao.js';
+import { rodar } from '../../sistemas/relacao.js';
 
 export default {
   nomes: ["encontro"],
   async executar(__x) {
-    await afeto(__x, 'encontro');
+    await rodar(__x, 'encontro');
   }
 };

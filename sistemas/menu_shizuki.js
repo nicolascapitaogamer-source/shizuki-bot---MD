@@ -128,17 +128,7 @@ function secoes(p) {
       `┃ 👩‍🍳 *!cozinhar*`,
       `┃ 🎪 *!feira*`
     ].map(l => l.replace(/!/g, p))),
-    '6': secao('💞 𝐑𝐄𝐋𝐀𝐂𝐈𝐎𝐍𝐀𝐌𝐄𝐍𝐓𝐎', [
-      `┃ 💘 *!pedirnamoro* | *!terminar*`,
-      `┃ 💍 *!casar* | *!divorciar*`,
-      `┃ 👨‍👩‍👧 *!criarfamilia*`,
-      `┃ 🍼 *!adotar* | *!meusfilhos*`,
-      `┃ ✏️ *!mudarnome*`,
-      `┃ 💰 *!pensao* | 👫 *!minhadupla*`,
-      `┃ 🌳 *!arvoregeneologica*`,
-      `┃`,
-      `┃ 🤗 *!carinho* | *!encontro* | *!presente*`
-    ].map(l => l.replace(/!/g, p))),
+    '6': ["💞 *RELACIONAMENTO*","━━━━━━━━━━━━━━","","💘 *!pedirnamoro*","👫 *!minhadupla*","💔 *!terminar*","⚖️ *!divorciar*","👨‍👩‍👧 *!criarfamilia*","🍼 *!adotar*","✏️ *!mudarnome*","","🔙 *0* • Voltar"].join('\n').replace(/!/g, p),
     '7': secao('🎰 𝐂𝐀𝐒𝐒𝐈𝐍𝐎 & 𝐉𝐎𝐆𝐎𝐒', [
       `┃ 🎲 *!loteria*`,
       `┃ 🏁 *!corrida*`
@@ -176,6 +166,7 @@ function principal(sender, u) {
 
 export function comandosDaSecao(n) {
   const t = secoes('!')[String(n)];
+  if (String(n) === '6') return ["pedirnamoro","terminar","casar","divorciar","divorcio","criarfamilia","adotar","meusfilhos","filhos","mudarnome","pensao","pensão","minhadupla","dupla","arvoregeneologica","arvore","familia","carinho","encontro","presente"];
   return t ? [...new Set([...t.matchAll(/!([a-z0-9]+)/gi)].map(m => m[1].toLowerCase()))] : null;
 }
 
@@ -204,6 +195,7 @@ export async function tratarMenuShizuki(sock, msg, from, sender, text, stanzaId)
   if (!txt) return false;
   const bs = lerBloq().secoes[t];
   if (bs) txt = txt.replace('┃\n', () => '┃\n┃ 🚫 *SEÇÃO BLOQUEADA*\n┃ 📝 ' + bs.motivo + '\n┃\n');
+  if (bs && !txt.includes('SEÇÃO BLOQUEADA')) txt = '🚫 *SEÇÃO BLOQUEADA*\n📝 ' + bs.motivo + '\n\n' + txt;
   const env = await sock.sendMessage(from, { text: txt }, { quoted: msg });
   estado.set(chave(sender), { secao: t, msgId: env.key.id, u: e.u });
   return true;

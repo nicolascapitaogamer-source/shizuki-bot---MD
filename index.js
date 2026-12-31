@@ -9,7 +9,7 @@ globalThis.__NUM_DONO = String(CONF.numeroDono || '').replace(/[^0-9]/g, '') || 
 const __NUM_DONO = globalThis.__NUM_DONO;
 import { abrirMenuPokemon, tratarMenuPokemon } from './sistemas/menu_pokemon.js';
 import { tratarMenuShizuki } from './sistemas/menu_shizuki.js';
-import { tratarRelacao } from './sistemas/relacao.js';
+import { tratarRelacao, concluirPedido } from './sistemas/relacao.js';
 import { tratarOcorrencia, sortearRua } from './sistemas/crime_policia.js';
 import { tratarGangue } from './sistemas/gangue_menu.js';
 import { tratarTribunal } from './sistemas/tribunal.js';
@@ -1867,6 +1867,7 @@ let isCasar = false;      if (pendentes && pendentes.has(stanza)) {
       if (pedido.para !== sender) return false;
       clearTimeout(pedido.timer);
       pendentes.delete(stanza);
+      return await concluirPedido(sock, from, msg, pedido, isCasar, éSim, { shizukiUser, salvarShizuki });
       if (isCasar) {
         if (éSim) {
           if (pedido.tipo === 'casar') {
