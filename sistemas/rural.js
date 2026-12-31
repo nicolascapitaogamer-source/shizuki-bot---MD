@@ -134,7 +134,7 @@ function coletar(f) {
   const linhas = Object.entries(soma).map(([id, q]) => { const t = BICHOS.find(x => x.id === id); return t.pEmoji + ' ' + t.pNome + ' ×' + q; });
   return linhas.length ? '🧺 Coletou:\n' + linhas.join('\n') : '⏳ Nada pra coletar ainda.';
 }
-const itens = () => [...PLANTAS.map(p => [p.id, p.emoji, p.nome, p.venda]), ...BICHOS.map(b => [b.produto, b.pEmoji, b.pNome, b.venda]), ['farinha', '🍞', 'Farinha', 500], ['mel', '🍯', 'Mel', 400]];
+const itens = () => [...PLANTAS.map(p => [p.id, p.emoji, p.nome, p.venda]), ...BICHOS.map(b => [b.produto, b.pEmoji, b.pNome, b.venda]), ['farinha', '🍞', 'Farinha', 500], ['mel', '🍯', 'Mel', 400], ...RECEITAS.map(r => [r.id, r.emoji, r.nome, r.venda])];
 function valorCeleiro(f) {
   const base = itens().reduce((s, [id, , , v]) => s + (f.celeiro[id] || 0) * v, 0);
   return Math.floor(base * (1 + f.casa * 0.05) * (estacao(Date.now()).nome === 'Outono' ? 1.3 : 1));
@@ -187,8 +187,24 @@ function raposa(f) {
   return '🦊 Uma raposa levou ' + item[1] + ' ×' + levou + '! Veja o *!cao*';
 }
 
+const RECEITAS = [
+  { id: 'omelete', emoji: '🍳', nome: 'Omelete', nivel: 1, usa: { ovo: 2 }, venda: 600 },
+  { id: 'pao', emoji: '🥖', nome: 'Pão', nivel: 1, usa: { farinha: 2 }, venda: 1400 },
+  { id: 'queijo', emoji: '🧀', nome: 'Queijo', nivel: 2, usa: { leite: 2 }, venda: 6000 },
+  { id: 'bolo', emoji: '🍰', nome: 'Bolo', nivel: 3, usa: { ovo: 2, farinha: 1, leite: 1 }, venda: 4500 },
+  { id: 'torta', emoji: '🥧', nome: 'Torta de Mel', nivel: 4, usa: { mel: 2, farinha: 1, leite: 1 }, venda: 5500 }
+];
+const chef = f => Math.min(5, 1 + Math.floor((f.cozinhou || 0) / 5));
+const feiraAberta = () => [0, 6].includes(new Date(Date.now() - 3 * HORA).getUTCDay());
+const DELIVERY = [['🍔 Lanche', 30, 30], ['🍕 Pizza', 70, 60], ['🍱 Banquete', 150, 100]];
+export function fome(u) {
+  u.comida = u.comida || { nivel: 100, t: Date.now(), despensa: 0 };
+  return Math.max(0, Math.round(u.comida.nivel - (Date.now() - u.comida.t) / HORA * 2));
+}
+const comer = (u, n) => { u.comida.nivel = Math.min(100, fome(u) + n); u.comida.t = Date.now(); };
+
 // DESIGN-V2
-const TEMAS = { '𝐅𝐀𝐙𝐄𝐍𝐃𝐀': ['🚜', '🌻'], '𝐏𝐋𝐀𝐍𝐓𝐀𝐂̧𝐀̃𝐎': ['🌱', '🥕'], '𝐒𝐄𝐌𝐄𝐍𝐓𝐄𝐒': ['🌰', '🌽'], '𝐀𝐍𝐈𝐌𝐀𝐈𝐒': ['🐄', '🐔'], '𝐌𝐄𝐑𝐂𝐀𝐃𝐎': ['🛒', '🏪'], '𝐂𝐄𝐑𝐂𝐀𝐃𝐎𝐒': ['🚧', '🪵'], '𝐂𝐑𝐈𝐀𝐃𝐎𝐔𝐑𝐎': ['🐣', '🐑'], '𝐀𝐐𝐔𝐄𝐂𝐄𝐃𝐎𝐑𝐄𝐒': ['🔥', '❄️'], '𝐏𝐑𝐎𝐏𝐑𝐈𝐄𝐃𝐀𝐃𝐄': ['🏡', '🔨'], '𝐈𝐌𝐎́𝐕𝐄𝐈𝐒': ['🏢', '🔑'], '𝐂𝐄𝐋𝐄𝐈𝐑𝐎': ['📦', '🌾'], '𝐌𝐈𝐒𝐒𝐎̃𝐄𝐒': ['📜', '🎁'], '𝐋𝐄𝐈𝐋𝐀̃𝐎': ['🔨', '💰'], '𝐀𝐏𝐈𝐀́𝐑𝐈𝐎': ['🐝', '🍯'], '𝐋𝐀𝐆𝐎': ['🎣', '🐟'], '𝐂𝐀̃𝐎 𝐃𝐄 𝐆𝐔𝐀𝐑𝐃𝐀': ['🐕', '🦴'], '𝐌𝐎𝐈𝐍𝐇𝐎': ['⚙️', '🌾'], '𝐕𝐄𝐓𝐄𝐑𝐈𝐍𝐀́𝐑𝐈𝐎': ['🩺', '💊'] };
+const TEMAS = { '𝐅𝐀𝐙𝐄𝐍𝐃𝐀': ['🚜', '🌻'], '𝐏𝐋𝐀𝐍𝐓𝐀𝐂̧𝐀̃𝐎': ['🌱', '🥕'], '𝐒𝐄𝐌𝐄𝐍𝐓𝐄𝐒': ['🌰', '🌽'], '𝐀𝐍𝐈𝐌𝐀𝐈𝐒': ['🐄', '🐔'], '𝐌𝐄𝐑𝐂𝐀𝐃𝐎': ['🛒', '🏪'], '𝐂𝐄𝐑𝐂𝐀𝐃𝐎𝐒': ['🚧', '🪵'], '𝐂𝐑𝐈𝐀𝐃𝐎𝐔𝐑𝐎': ['🐣', '🐑'], '𝐀𝐐𝐔𝐄𝐂𝐄𝐃𝐎𝐑𝐄𝐒': ['🔥', '❄️'], '𝐏𝐑𝐎𝐏𝐑𝐈𝐄𝐃𝐀𝐃𝐄': ['🏡', '🔨'], '𝐈𝐌𝐎́𝐕𝐄𝐈𝐒': ['🏢', '🔑'], '𝐂𝐄𝐋𝐄𝐈𝐑𝐎': ['📦', '🌾'], '𝐌𝐈𝐒𝐒𝐎̃𝐄𝐒': ['📜', '🎁'], '𝐋𝐄𝐈𝐋𝐀̃𝐎': ['🔨', '💰'], '𝐀𝐏𝐈𝐀́𝐑𝐈𝐎': ['🐝', '🍯'], '𝐂𝐎𝐙𝐈𝐍𝐇𝐀': ['👩‍🍳', '🍰'], '𝐅𝐄𝐈𝐑𝐀': ['🎪', '🧺'], '𝐂𝐎𝐌𝐈𝐃𝐀': ['🍽️', '🍕'], '𝐋𝐀𝐆𝐎': ['🎣', '🐟'], '𝐂𝐀̃𝐎 𝐃𝐄 𝐆𝐔𝐀𝐑𝐃𝐀': ['🐕', '🦴'], '𝐌𝐎𝐈𝐍𝐇𝐎': ['⚙️', '🌾'], '𝐕𝐄𝐓𝐄𝐑𝐈𝐍𝐀́𝐑𝐈𝐎': ['🩺', '💊'] };
 const caixa = (titulo, linhas) => {
   const [a, b] = TEMAS[titulo] || ['🌾', '🌿'];
   const corte = linhas.findIndex(x => x.includes('\uFE0F\u20E3'));
@@ -270,6 +286,19 @@ function tela(nome, u) {
   }
   if (nome === 'cao') {
     return caixa('𝐂𝐀̃𝐎 𝐃𝐄 𝐆𝐔𝐀𝐑𝐃𝐀', [saldo, !f.cao ? '🏚️ Fazenda sem proteção' : guarda(f) ? '🐕 De guarda por mais ' + tempo(f.cao + 2 * DIA - agora) : '😴 Com fome, não está vigiando', '🌾 Ração: *' + f.racao + '*', '_Sem ele, a raposa pode roubar o celeiro_', '', E(1) + (f.cao ? ' 🦴 Alimentar · 2 rações' : ' 🐕 Adotar cachorro · ' + R(CACHORRO)), voltar]);
+  }
+  if (nome === 'cozinhar') {
+    const nv = chef(f), ing = Object.fromEntries(itens().map(x => [x[0], x[1]]));
+    return caixa('𝐂𝐎𝐙𝐈𝐍𝐇𝐀', ['👩‍🍳 Nível *' + nv + '* · ' + (f.cozinhou || 0) + ' pratos', '_Venda os pratos no !celeiro_', '', ...RECEITAS.map((r, i) => E(i + 1) + ' ' + r.emoji + ' ' + r.nome + (nv < r.nivel ? ' 🔒 nv ' + r.nivel : ' ➜ ' + R(r.venda)) + '\n┃      ' + Object.entries(r.usa).map(([k, q]) => ing[k] + ' ' + (f.celeiro[k] || 0) + '/' + q).join(' · ')), voltar]);
+  }
+  if (nome === 'feira') {
+    const trab = f.feiraTrab > agora ? '⏳ ' + tempo(f.feiraTrab - agora) : 'ganhe R$ 800';
+    if (!feiraAberta()) return caixa('𝐅𝐄𝐈𝐑𝐀', [saldo, '🔒 Ofertas só sábado e domingo', '', E(4) + ' 💼 Trabalhar · ' + trab, voltar]);
+    return caixa('𝐅𝐄𝐈𝐑𝐀', [saldo, '🎉 *Feira aberta!*', '', E(1) + ' 🌾 20 rações · R$ 420', E(2) + ' 🧪 Adubo (metade do tempo) · R$ 1.000', E(3) + ' 🐔 Galinha · R$ 1.400', E(4) + ' 💼 Trabalhar · ' + trab, voltar]);
+  }
+  if (nome === 'comida') {
+    const n = fome(u);
+    return caixa('𝐂𝐎𝐌𝐈𝐃𝐀', [saldo, '🍽️ ' + '▰'.repeat(Math.round(n / 10)) + '▱'.repeat(10 - Math.round(n / 10)) + ' ' + n + '%', '🧺 Despensa: *' + u.comida.despensa + '* refeições', n ? '' : '🥴 Com fome: energia máxima 50', '', ...DELIVERY.map(([t, p, g], i) => E(i + 1) + ' ' + t + ' · ' + R(p) + ' (+' + g + '%)'), E(4) + ' 🛒 Compras (5 refeições) · R$ 200', E(5) + ' 🏠 Comer em casa (+50%)', E(6) + ' 🍰 Comer um prato seu (+80%)', voltar]);
   }
   const linhas = itens().filter(([id]) => f.celeiro[id]).map(([id, e, n]) => e + ' ' + n + ' ×' + f.celeiro[id]);
   return caixa('𝐂𝐄𝐋𝐄𝐈𝐑𝐎', [saldo, '🏚️ Tamanho *' + SILOS[f.silo || 0][0] + '*', '🌾 Ração: *' + f.racao + '/' + cap(f) + '*', '', ...(linhas.length ? linhas : ['📭 Sem produtos.']), '💰 Vale *' + R(valorCeleiro(f)) + '*', '', E(1) + ' 💰 Vender tudo', E(2) + ' 🔨 ' + (SILOS[(f.silo || 0) + 1] ? SILOS[(f.silo || 0) + 1][0] + ' (' + SILOS[(f.silo || 0) + 1][1] + ') · ' + R(SILOS[(f.silo || 0) + 1][2]) : 'Tamanho máximo'), voltar]);
@@ -395,6 +424,50 @@ function agir(nome, n, u) {
     if (f.racao < 2) return [nome, '🌾 Faltam rações. Use o *!moinho*'];
     f.racao -= 2; f.cao = Date.now();
     return [nome, '🦴 Alimentado! Vigia por 2 dias.'];
+  }
+  if (nome === 'cozinhar') {
+    const r = RECEITAS[n - 1];
+    if (!r) return null;
+    if (chef(f) < r.nivel) return [nome, '🔒 Precisa de nível ' + r.nivel];
+    if (Object.entries(r.usa).some(([k, q]) => (f.celeiro[k] || 0) < q)) return [nome, '📭 Faltam ingredientes.'];
+    for (const [k, q] of Object.entries(r.usa)) f.celeiro[k] -= q;
+    f.celeiro[r.id] = (f.celeiro[r.id] || 0) + 1; f.cozinhou = (f.cozinhou || 0) + 1;
+    return [nome, r.emoji + ' *' + r.nome + '* pronto!'];
+  }
+  if (nome === 'feira') {
+    if (n === 4) {
+      if (f.feiraTrab > Date.now()) return [nome, '⏳ Descanse um pouco.'];
+      f.feiraTrab = Date.now() + 4 * HORA; u.reais = (u.reais || 0) + 800;
+      return [nome, '💼 Trabalhou na feira: *+R$ 800*'];
+    }
+    if (n > 3) return null;
+    if (!feiraAberta()) return [nome, '🔒 A feira está fechada.'];
+    if (n === 1) return [nome, f.racao + 20 > cap(f) ? '📦 Ração no limite.' : pagar(u, 420, () => { f.racao += 20; }, '✅ +20 rações')];
+    if (n === 2) {
+      if (f.adubo === diaBR()) return [nome, '🧪 Só um adubo por dia.'];
+      if (!f.canteiros.some(c => c.pronto > Date.now())) return [nome, '🌱 Nada crescendo.'];
+      return [nome, pagar(u, 1000, () => { f.adubo = diaBR(); for (const c of f.canteiros) if (c.pronto > Date.now()) c.pronto = Date.now() + (c.pronto - Date.now()) / 2; }, '🧪 Plantas adubadas!')];
+    }
+    if (!f.cercados.galinha) return [nome, '🔒 Construa o Galinheiro primeiro.'];
+    if (f.bichos.filter(x => x.id === 'galinha').length >= LOTACAO) return [nome, '🚧 Galinheiro lotado.'];
+    return [nome, pagar(u, 1400, () => { f.bichos.push({ id: 'galinha', desde: Date.now() }); }, '🐔 Galinha comprada!')];
+  }
+  if (nome === 'comida') {
+    if (n > 6) return null;
+    fome(u);
+    const d = DELIVERY[n - 1];
+    if (d) return [nome, fome(u) >= 95 ? '😋 Você está cheio.' : pagar(u, d[1], () => comer(u, d[2]), d[0] + ' chegou!')];
+    if (n === 4) return [nome, pagar(u, 200, () => { u.comida.despensa += 5; }, '🛒 Despensa cheia: +5 refeições')];
+    if (fome(u) >= 95) return [nome, '😋 Você está cheio.'];
+    if (n === 5) {
+      if (!u.comida.despensa) return [nome, '📭 Despensa vazia.'];
+      u.comida.despensa--; comer(u, 50);
+      return [nome, '🏠 Comeu em casa!'];
+    }
+    const r = RECEITAS.find(x => f.celeiro[x.id]);
+    if (!r) return [nome, '📭 Faça um prato no *!cozinhar*'];
+    f.celeiro[r.id]--; comer(u, 80);
+    return [nome, r.emoji + ' Que delícia!'];
   }
   if (nome === 'celeiro' && n === 2) {
     const s = SILOS[(f.silo || 0) + 1];

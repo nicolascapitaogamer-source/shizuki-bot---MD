@@ -37,6 +37,7 @@ function secoes(p) {
       `┃ 🧹 *!faxina*`,
       `┃ 🔐 *!cofre*`,
       `┃ 🎊 *!festaemcasa*`,
+      `┃ 🍽️ *!comida*`,
       `┃`,
       `┃ 🐾 *Pets:*`,
       `┃ 🏪 *!petshop*`,
@@ -123,7 +124,9 @@ function secoes(p) {
       `┃ 🔨 *!leilao*`,
       `┃ 🐝 *!apiario*`,
       `┃ 🐟 *!lago*`,
-      `┃ 🐕 *!cao*`
+      `┃ 🐕 *!cao*`,
+      `┃ 👩‍🍳 *!cozinhar*`,
+      `┃ 🎪 *!feira*`
     ].map(l => l.replace(/!/g, p))),
     '6': secao('💞 𝐑𝐄𝐋𝐀𝐂𝐈𝐎𝐍𝐀𝐌𝐄𝐍𝐓𝐎', [
       `┃ 💘 *!pedirnamoro* | *!terminar*`,
