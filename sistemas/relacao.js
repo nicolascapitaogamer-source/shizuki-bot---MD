@@ -123,6 +123,18 @@ async function mimo(c, tipo, item) {
   return enviar(c, NOMES[tipo].toUpperCase(), linhas, [par]);
 }
 
+async function exigirCasado(c) {
+  const u = c.shizukiUser(c.sender);
+  if (u.casado) return false;
+  const par = parceiroDe(u);
+  const af = valorAfeto(u);
+  const linhas = ['Você ainda não é casado(a).', '', '💗 *AFETO  ' + af + '/100*', barra(af)];
+  if (!par) linhas.push('', '💘 Comece com *!pedirnamoro @pessoa*');
+  else linhas.push(af >= MINIMO ? '💍 Já pode casar!' : '💍 Faltam ' + (MINIMO - af) + ' pra casar');
+  await enviar(Object.assign({}, c, { nome: 'minhadupla' }), '🔒 SÓ PARA CASADOS', linhas, par ? [par] : []);
+  return true;
+}
+
 const CMD = {
   async pedirnamoro(c) {
     const alvo = c.msg.message.extendedTextMessage?.contextInfo?.mentionedJid?.[0];
@@ -205,6 +217,7 @@ const CMD = {
     return enviar(c, '🎁 PRESENTES', linhas, [], ['presente:1', 'presente:2', 'presente:3']);
   },
   async criarfamilia(c) {
+    if (await exigirCasado(c)) return;
     const alvo = c.msg.message.extendedTextMessage?.contextInfo?.mentionedJid?.[0];
     const sobrenome = (c.args || []).filter(a => !a.startsWith('@'))[0];
     if (!alvo || !sobrenome) return erro(c, 'Marque e diga o sobrenome:\n*!criarfamilia @pessoa Silva*');
@@ -217,6 +230,7 @@ const CMD = {
     return enviar(c, '👨‍👩‍👧 FAMÍLIA CRIADA', ['🏠 Família *' + sobrenome + '*', '', '💜 ' + tag(c.sender), '💜 ' + tag(alvo)], [c.sender, alvo]);
   },
   async adotar(c) {
+    if (await exigirCasado(c)) return;
     if (!c.isGroup) return;
     const ctx = c.msg.message.extendedTextMessage?.contextInfo;
     const alvo = ctx?.mentionedJid?.[0] || ctx?.participant;
