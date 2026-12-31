@@ -226,7 +226,7 @@ function tela(nome, u) {
   const f = dados(u), agora = Date.now(), est = estacao(agora);
   const saldo = '💵 *' + R(u.reais) + '*';
   if (nome === 'sede') {
-    return caixa('𝐅𝐀𝐙𝐄𝐍𝐃𝐀', ['🏡 *' + f.nome + '*', '🏠 ' + CASAS[f.casa][0], saldo, est.emoji + ' *' + est.nome + '* (muda em ' + tempo((idx(agora) + 1) * ESTACAO - agora) + ')', '_' + est.aviso + '_', '', E(1) + ' 🌱 Plantação', E(2) + ' 🐄 Animais', E(3) + ' 🏪 Mercado', E(4) + ' 🏡 Casa, terra e imóveis', E(5) + ' 📦 Celeiro', E(6) + ' ⚙️ Moinho', E(7) + ' 🩺 Veterinário', E(8) + ' 📜 Missões', E(9) + ' 🔨 Leilão', '', '_Mais: !apiario · !lago · !cao_', '_!cozinhar · !feira_', '_Nome: !fazenda nome Sítio Feliz_']);
+    return caixa('𝐅𝐀𝐙𝐄𝐍𝐃𝐀', ['🏡 *' + f.nome + '*', '🏠 ' + CASAS[f.casa][0], saldo, est.emoji + ' *' + est.nome + '* (muda em ' + tempo((idx(agora) + 1) * ESTACAO - agora) + ')', '_' + est.aviso + '_', '', E(1) + ' 🌱 Plantação', E(2) + ' 🐄 Animais', E(3) + ' 🏪 Mercado', E(4) + ' 🏡 Casa, terra e imóveis', E(5) + ' 📦 Celeiro', E(6) + ' ⚙️ Moinho', E(7) + ' 🩺 Veterinário', E(8) + ' 📜 Missões', E(9) + ' 🔨 Leilão', '', '_Nome: !fazenda nome Sítio Feliz_']);
   }
   if (nome === 'plantacao') {
     const soma = {};
