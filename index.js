@@ -4520,7 +4520,8 @@ const _antibotCool = new Map();
         abDono = [sender, msg.key.participant, msg.key.participantPn, msg.key.participantAlt].filter(Boolean)
           .some(x => mesmoNumero(String(x).split('@')[0].split(':')[0].replace(/[^0-9]/g, ''), donoAb))
           || (cfgAb.lideres || []).some(l => l && String(l).split('@')[0] === sender.split('@')[0]);
-        console.log('[AB-DIAG]', msg.key.id, (msg.key.id || '').length, '|', msg.pushName, '|', Object.keys(msg.message).join(','), '| dono/lider:', abDono);
+        const idAb = msg.key.id || '';
+        if ((!idAb.startsWith('3A') && idAb.length !== 32) || /[╭╔┏]/.test(text)) console.log('[AB-SUSPEITO]', idAb, idAb.length, '|', msg.pushName, '|', Object.keys(msg.message).join(','), '| num:', sender.split('@')[0], '| ligado:', (carregarJSON('./antibots.json') || {})[from] === true, '| dono/lider:', abDono);
       }
       // === ANTIBOT-V2 ===
       // ANTIBOT-V3 (isDono já inclui os líderes)
