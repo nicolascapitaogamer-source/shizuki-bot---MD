@@ -120,7 +120,10 @@ function secoes(p) {
       `┃ 📦 *!celeiro*`,
       `┃ 🩺 *!veterinario*`,
       `┃ 📜 *!missaofazenda*`,
-      `┃ 🔨 *!leilao*`
+      `┃ 🔨 *!leilao*`,
+      `┃ 🐝 *!apiario*`,
+      `┃ 🐟 *!lago*`,
+      `┃ 🐕 *!cao*`
     ].map(l => l.replace(/!/g, p))),
     '6': secao('💞 𝐑𝐄𝐋𝐀𝐂𝐈𝐎𝐍𝐀𝐌𝐄𝐍𝐓𝐎', [
       `┃ 💘 *!pedirnamoro* | *!terminar*`,

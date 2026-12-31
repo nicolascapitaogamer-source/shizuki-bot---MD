@@ -134,7 +134,7 @@ function coletar(f) {
   const linhas = Object.entries(soma).map(([id, q]) => { const t = BICHOS.find(x => x.id === id); return t.pEmoji + ' ' + t.pNome + ' ×' + q; });
   return linhas.length ? '🧺 Coletou:\n' + linhas.join('\n') : '⏳ Nada pra coletar ainda.';
 }
-const itens = () => [...PLANTAS.map(p => [p.id, p.emoji, p.nome, p.venda]), ...BICHOS.map(b => [b.produto, b.pEmoji, b.pNome, b.venda]), ['farinha', '🍞', 'Farinha', 500]];
+const itens = () => [...PLANTAS.map(p => [p.id, p.emoji, p.nome, p.venda]), ...BICHOS.map(b => [b.produto, b.pEmoji, b.pNome, b.venda]), ['farinha', '🍞', 'Farinha', 500], ['mel', '🍯', 'Mel', 400]];
 function valorCeleiro(f) {
   const base = itens().reduce((s, [id, , , v]) => s + (f.celeiro[id] || 0) * v, 0);
   return Math.floor(base * (1 + f.casa * 0.05) * (estacao(Date.now()).nome === 'Outono' ? 1.3 : 1));
@@ -173,8 +173,22 @@ function lancar(u, f, alta) {
   return '🔨 *Vendido!* Você levou ' + l.nome + ' por *' + R(meu) + '*';
 }
 
+const COLMEIA = 5000, MAX_COLMEIAS = 5, LAGO = 20000, MAX_PEIXES = 10, CACHORRO = 12000;
+const PEIXES = [{ emoji: '🐟', nome: 'Tilápia', preco: 300, venda: 800, horas: 3 }, { emoji: '🐠', nome: 'Carpa', preco: 1000, venda: 2800, horas: 8 }, { emoji: '🎏', nome: 'Koi', preco: 5000, venda: 9000, horas: 24 }];
+const guarda = f => f.cao && Date.now() - f.cao < 2 * DIA;
+function raposa(f) {
+  if (f.raposaDia === diaBR()) return;
+  f.raposaDia = diaBR();
+  const [id, q] = Object.entries(f.celeiro).sort((a, b) => b[1] - a[1])[0] || [];
+  if (!q || Math.random() >= 0.2) return;
+  if (guarda(f)) return '🐕 Seu cachorro espantou uma raposa!';
+  const levou = Math.ceil(q / 2), item = itens().find(x => x[0] === id);
+  f.celeiro[id] -= levou;
+  return '🦊 Uma raposa levou ' + item[1] + ' ×' + levou + '! Veja o *!cao*';
+}
+
 // DESIGN-V2
-const TEMAS = { '𝐅𝐀𝐙𝐄𝐍𝐃𝐀': ['🚜', '🌻'], '𝐏𝐋𝐀𝐍𝐓𝐀𝐂̧𝐀̃𝐎': ['🌱', '🥕'], '𝐒𝐄𝐌𝐄𝐍𝐓𝐄𝐒': ['🌰', '🌽'], '𝐀𝐍𝐈𝐌𝐀𝐈𝐒': ['🐄', '🐔'], '𝐌𝐄𝐑𝐂𝐀𝐃𝐎': ['🛒', '🏪'], '𝐂𝐄𝐑𝐂𝐀𝐃𝐎𝐒': ['🚧', '🪵'], '𝐂𝐑𝐈𝐀𝐃𝐎𝐔𝐑𝐎': ['🐣', '🐑'], '𝐀𝐐𝐔𝐄𝐂𝐄𝐃𝐎𝐑𝐄𝐒': ['🔥', '❄️'], '𝐏𝐑𝐎𝐏𝐑𝐈𝐄𝐃𝐀𝐃𝐄': ['🏡', '🔨'], '𝐈𝐌𝐎́𝐕𝐄𝐈𝐒': ['🏢', '🔑'], '𝐂𝐄𝐋𝐄𝐈𝐑𝐎': ['📦', '🌾'], '𝐌𝐈𝐒𝐒𝐎̃𝐄𝐒': ['📜', '🎁'], '𝐋𝐄𝐈𝐋𝐀̃𝐎': ['🔨', '💰'], '𝐌𝐎𝐈𝐍𝐇𝐎': ['⚙️', '🌾'], '𝐕𝐄𝐓𝐄𝐑𝐈𝐍𝐀́𝐑𝐈𝐎': ['🩺', '💊'] };
+const TEMAS = { '𝐅𝐀𝐙𝐄𝐍𝐃𝐀': ['🚜', '🌻'], '𝐏𝐋𝐀𝐍𝐓𝐀𝐂̧𝐀̃𝐎': ['🌱', '🥕'], '𝐒𝐄𝐌𝐄𝐍𝐓𝐄𝐒': ['🌰', '🌽'], '𝐀𝐍𝐈𝐌𝐀𝐈𝐒': ['🐄', '🐔'], '𝐌𝐄𝐑𝐂𝐀𝐃𝐎': ['🛒', '🏪'], '𝐂𝐄𝐑𝐂𝐀𝐃𝐎𝐒': ['🚧', '🪵'], '𝐂𝐑𝐈𝐀𝐃𝐎𝐔𝐑𝐎': ['🐣', '🐑'], '𝐀𝐐𝐔𝐄𝐂𝐄𝐃𝐎𝐑𝐄𝐒': ['🔥', '❄️'], '𝐏𝐑𝐎𝐏𝐑𝐈𝐄𝐃𝐀𝐃𝐄': ['🏡', '🔨'], '𝐈𝐌𝐎́𝐕𝐄𝐈𝐒': ['🏢', '🔑'], '𝐂𝐄𝐋𝐄𝐈𝐑𝐎': ['📦', '🌾'], '𝐌𝐈𝐒𝐒𝐎̃𝐄𝐒': ['📜', '🎁'], '𝐋𝐄𝐈𝐋𝐀̃𝐎': ['🔨', '💰'], '𝐀𝐏𝐈𝐀́𝐑𝐈𝐎': ['🐝', '🍯'], '𝐋𝐀𝐆𝐎': ['🎣', '🐟'], '𝐂𝐀̃𝐎 𝐃𝐄 𝐆𝐔𝐀𝐑𝐃𝐀': ['🐕', '🦴'], '𝐌𝐎𝐈𝐍𝐇𝐎': ['⚙️', '🌾'], '𝐕𝐄𝐓𝐄𝐑𝐈𝐍𝐀́𝐑𝐈𝐎': ['🩺', '💊'] };
 const caixa = (titulo, linhas) => {
   const [a, b] = TEMAS[titulo] || ['🌾', '🌿'];
   const corte = linhas.findIndex(x => x.includes('\uFE0F\u20E3'));
@@ -244,6 +258,18 @@ function tela(nome, u) {
     if (f.leilaoCd > agora) return caixa('𝐋𝐄𝐈𝐋𝐀̃𝐎', ['⏳ Próximo leilão em ' + tempo(f.leilaoCd - agora), '', voltar]);
     const l = lote(f);
     return caixa('𝐋𝐄𝐈𝐋𝐀̃𝐎', [saldo, '🎁 *' + l.nome + '*', '🏷️ Vale ' + R(l.base), '🙋 Disputando: ' + l.npc, '🔨 Lance atual: *' + R(l.lance) + '*', '', E(1) + ' ✋ Lance +10% · ' + R(l.lance * 1.1), E(2) + ' 🚀 Lance +30% · ' + R(l.lance * 1.3), E(3) + ' 🏳️ Desistir', voltar]);
+  }
+  if (nome === 'apiario') {
+    const c = f.colmeias || [], ok = c.filter(t => t <= agora).length, falta = c.filter(t => t > agora);
+    return caixa('𝐀𝐏𝐈𝐀́𝐑𝐈𝐎', [saldo, '🐝 Colmeias: *' + c.length + '/' + MAX_COLMEIAS + '*', '🍯 Prontas: *' + ok + '*', ...(falta.length ? ['⏳ Próxima em ' + tempo(Math.min(...falta) - agora)] : []), '', E(1) + ' 🐝 Nova colmeia · ' + R(COLMEIA), E(2) + ' 🍯 Colher mel', voltar]);
+  }
+  if (nome === 'lago') {
+    if (!f.lago) return caixa('𝐋𝐀𝐆𝐎', [saldo, '🕳️ Você ainda não tem um lago', '', E(1) + ' ⛏️ Cavar lago · ' + R(LAGO), voltar]);
+    const meus = f.peixes || [];
+    return caixa('𝐋𝐀𝐆𝐎', [saldo, '🌊 Peixes: *' + meus.length + '/' + MAX_PEIXES + '*', ...PEIXES.map((p, i) => { const q = meus.filter(x => x.id === i); return q.length ? p.emoji + ' ' + p.nome + ' ×' + q.length + ' · ✅ ' + q.filter(x => x.pronto <= agora).length : ''; }).filter(Boolean), '', ...PEIXES.map((p, i) => E(i + 1) + ' ' + p.emoji + ' ' + p.nome + ' · ' + R(p.preco) + ' ➜ ' + R(p.venda)), E(4) + ' 💰 Vender tilápias e carpas', E(5) + ' 🎏 Vender kois adultos', voltar]);
+  }
+  if (nome === 'cao') {
+    return caixa('𝐂𝐀̃𝐎 𝐃𝐄 𝐆𝐔𝐀𝐑𝐃𝐀', [saldo, !f.cao ? '🏚️ Fazenda sem proteção' : guarda(f) ? '🐕 De guarda por mais ' + tempo(f.cao + 2 * DIA - agora) : '😴 Com fome, não está vigiando', '🌾 Ração: *' + f.racao + '*', '_Sem ele, a raposa pode roubar o celeiro_', '', E(1) + (f.cao ? ' 🦴 Alimentar · 2 rações' : ' 🐕 Adotar cachorro · ' + R(CACHORRO)), voltar]);
   }
   const linhas = itens().filter(([id]) => f.celeiro[id]).map(([id, e, n]) => e + ' ' + n + ' ×' + f.celeiro[id]);
   return caixa('𝐂𝐄𝐋𝐄𝐈𝐑𝐎', [saldo, '🏚️ Tamanho *' + SILOS[f.silo || 0][0] + '*', '🌾 Ração: *' + f.racao + '/' + cap(f) + '*', '', ...(linhas.length ? linhas : ['📭 Sem produtos.']), '💰 Vale *' + R(valorCeleiro(f)) + '*', '', E(1) + ' 💰 Vender tudo', E(2) + ' 🔨 ' + (SILOS[(f.silo || 0) + 1] ? SILOS[(f.silo || 0) + 1][0] + ' (' + SILOS[(f.silo || 0) + 1][1] + ') · ' + R(SILOS[(f.silo || 0) + 1][2]) : 'Tamanho máximo'), voltar]);
@@ -339,6 +365,37 @@ function agir(nome, n, u) {
     if (n === 3) { f.leilao = null; f.leilaoCd = Date.now() + HORA; return [nome, '🏳️ Você saiu do leilão.']; }
     return [nome, lancar(u, f, n === 1 ? 0.1 : 0.3)];
   }
+  if (nome === 'apiario') {
+    f.colmeias = f.colmeias || [];
+    const novo = () => Date.now() + 4 * HORA * estacao(Date.now()).cresce;
+    if (n === 1) return [nome, f.colmeias.length >= MAX_COLMEIAS ? '🐝 Apiário cheio.' : pagar(u, COLMEIA, () => { f.colmeias.push(novo()); }, '🐝 Colmeia instalada!')];
+    if (n === 2) {
+      let q = 0;
+      f.colmeias = f.colmeias.map(t => t <= Date.now() ? (q++, novo()) : t);
+      if (!q) return [nome, '⏳ O mel ainda não está pronto.'];
+      f.celeiro.mel = (f.celeiro.mel || 0) + q;
+      return [nome, '🍯 Colheu *' + q + '* mel. Venda no *!celeiro*'];
+    }
+  }
+  if (nome === 'lago') {
+    if (!f.lago) return n === 1 ? [nome, pagar(u, LAGO, () => { f.lago = 1; }, '🌊 Lago pronto!')] : null;
+    f.peixes = f.peixes || [];
+    const p = PEIXES[n - 1];
+    if (p) return [nome, f.peixes.length >= MAX_PEIXES ? '🌊 Lago cheio.' : pagar(u, p.preco, () => { f.peixes.push({ id: n - 1, pronto: Date.now() + p.horas * HORA }); }, p.emoji + ' ' + p.nome + ' no lago!')];
+    if (n === 4 || n === 5) {
+      const sai = x => x.pronto <= Date.now() && (n === 5) === (x.id === 2);
+      const v = f.peixes.filter(sai).reduce((s, x) => s + PEIXES[x.id].venda, 0);
+      if (!v) return [nome, '⏳ Nenhum peixe adulto pra vender.'];
+      f.peixes = f.peixes.filter(x => !sai(x)); u.reais = (u.reais || 0) + v; conta(f, 'vendeu', v);
+      return [nome, '💰 Vendeu por *' + R(v) + '*'];
+    }
+  }
+  if (nome === 'cao' && n === 1) {
+    if (!f.cao) return [nome, pagar(u, CACHORRO, () => { f.cao = Date.now(); }, '🐕 Seu cachorro chegou!')];
+    if (f.racao < 2) return [nome, '🌾 Faltam rações. Use o *!moinho*'];
+    f.racao -= 2; f.cao = Date.now();
+    return [nome, '🦴 Alimentado! Vigia por 2 dias.'];
+  }
   if (nome === 'celeiro' && n === 2) {
     const s = SILOS[(f.silo || 0) + 1];
     return [nome, s ? pagar(u, s[2], () => { f.silo = (f.silo || 0) + 1; }, '🔨 Celeiro *' + s[0] + '* pronto!') : '📦 Já é o maior.'];
@@ -381,7 +438,8 @@ export async function tratarRural(sock, msg, from, sender, text, stanzaId, deps)
 }
 
 export async function ruralTela(G, nome) {
-  return enviar(G, nome, G.shizukiUser(G.sender));
+  const u = G.shizukiUser(G.sender);
+  return enviar(G, nome, u, raposa(dados(u)));
 }
 
 export async function ruralCmd(G) {
@@ -392,5 +450,5 @@ export async function ruralCmd(G) {
     dados(u).nome = nome;
     return enviar(G, 'sede', u, '✅ Sua fazenda agora se chama *' + nome + '*');
   }
-  return enviar(G, 'sede', u);
+  return enviar(G, 'sede', u, raposa(dados(u)));
 }
