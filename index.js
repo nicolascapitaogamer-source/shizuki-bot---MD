@@ -4512,6 +4512,59 @@ const _antibotCool = new Map();
         }
       }
 
+      // ANTIBOT-MOVIDO: roda antes do filtro de prefixo
+      let abDono = false;
+      if (isGroup) {
+        const cfgAb = carregarConfig();
+        const donoAb = String(cfgAb.numeroDono).replace(/[^0-9]/g, '');
+        abDono = [sender, msg.key.participant, msg.key.participantPn, msg.key.participantAlt].filter(Boolean)
+          .some(x => mesmoNumero(String(x).split('@')[0].split(':')[0].replace(/[^0-9]/g, ''), donoAb))
+          || (cfgAb.lideres || []).some(l => l && String(l).split('@')[0] === sender.split('@')[0]);
+        console.log('[AB-DIAG]', msg.key.id, (msg.key.id || '').length, '|', msg.pushName, '|', Object.keys(msg.message).join(','), '| dono/lider:', abDono);
+      }
+      // === ANTIBOT-V2 ===
+      // ANTIBOT-V3 (isDono já inclui os líderes)
+      if (isGroup && !abDono && !msg.key.fromMe) {
+        try {
+          const dbAnt = carregarJSON('./antibots.json') || {};
+          const nosso = (sock.user?.id || '').split('@')[0].split(':')[0];
+          const num = (sender || '').split('@')[0].split(':')[0];
+          if (dbAnt[from] === true && !globalThis.__bangpOn(from) && num !== nosso) {
+            const id = msg.key.id || '';
+            const m = msg.message;
+            const botoes = m.buttonsMessage || m.templateMessage || m.listMessage || m.interactiveMessage;
+            const c = m.extendedTextMessage || m.imageMessage || m.videoMessage || botoes || {};
+            const texto = m.conversation || c.text || c.caption || '';
+            const encaminhada = !!c.contextInfo?.isForwarded;
+            const moldura = /[╭╔┏]/.test(texto) && /[╰╚┗]/.test(texto);
+            let motivo = '';
+            if (id.startsWith('BAE5')) motivo = 'ID de bot Baileys';
+            else if (/^(NJX-|FELZ|MEGA-|B24E)/.test(id)) motivo = 'ID de fork do Baileys';
+            else if (id.startsWith('3EB0') && id.length >= 36) motivo = 'ID de aparelho não oficial';
+            else if (botoes && !encaminhada) motivo = 'mensagem com botões';
+            else if (id.startsWith('3EB0') && id.length > 20) {
+              if (contemBotNoNome(msg.pushName)) motivo = 'nome de bot';
+              else if (moldura && !encaminhada) motivo = 'menu de bot';
+            }
+            if (motivo) {
+              const meta = await globalThis.__getGroupMetadata(from);
+              if (!getAdminFlag(meta.participants, sender)) {
+                console.log('[ANTIBOT]', num, motivo, id);
+                try { await sock.sendMessage(from, { delete: msg.key }); } catch (e) {}
+                const k = from + ':' + num;
+                if (!_antibotCool.has(k)) {
+                  _antibotCool.set(k, 1); setTimeout(() => _antibotCool.delete(k), 60000);
+                  await sock.sendMessage(from, { text: '🤖 *OUTRO BOT DETECTADO!*\n\n> @' + num + ', aqui só tem espaço pra mim! 😎\n> Motivo: _' + motivo + '_\n\n> Tchau, tchau! 👋', mentions: [sender] });
+                  try { await sock.groupParticipantsUpdate(from, [sender], 'remove'); }
+                  catch (e) { console.log('Erro ao banir bot:', e.message); }
+                }
+                continue;
+              }
+            }
+          }
+        } catch (e) { console.error('Erro antibots:', e.message); }
+      }
+      // === FIM ANTIBOT-V2 ===
       if (!text.startsWith(PREFIXO)) {
         computarEstatisticas(sender, false, isSticker); if (isGroup) registrarMsgGrupo(from, sender);
       }
@@ -5201,50 +5254,6 @@ const emojiCmd = emojiDoComando(command);
       }
 
 
-      // === ANTIBOT-V2 ===
-      // ANTIBOT-V3 (isDono já inclui os líderes)
-      if (isGroup) console.log('[AB-DIAG]', msg.key.id, (msg.key.id || '').length, '|', msg.pushName, '|', Object.keys(msg.message).join(','), '| dono/lider:', isDono, '| ligado:', (carregarJSON('./antibots.json') || {})[from] === true, '|', JSON.stringify(text.slice(0, 40)));
-      if (isGroup && !isDono && !msg.key.fromMe) {
-        try {
-          const dbAnt = carregarJSON('./antibots.json') || {};
-          const nosso = (sock.user?.id || '').split('@')[0].split(':')[0];
-          const num = (sender || '').split('@')[0].split(':')[0];
-          if (dbAnt[from] === true && !globalThis.__bangpOn(from) && num !== nosso) {
-            const id = msg.key.id || '';
-            const m = msg.message;
-            const botoes = m.buttonsMessage || m.templateMessage || m.listMessage || m.interactiveMessage;
-            const c = m.extendedTextMessage || m.imageMessage || m.videoMessage || botoes || {};
-            const texto = m.conversation || c.text || c.caption || '';
-            const encaminhada = !!c.contextInfo?.isForwarded;
-            const moldura = /[╭╔┏]/.test(texto) && /[╰╚┗]/.test(texto);
-            let motivo = '';
-            if (id.startsWith('BAE5')) motivo = 'ID de bot Baileys';
-            else if (/^(NJX-|FELZ|MEGA-|B24E)/.test(id)) motivo = 'ID de fork do Baileys';
-            else if (id.startsWith('3EB0') && id.length >= 36) motivo = 'ID de aparelho não oficial';
-            else if (botoes && !encaminhada) motivo = 'mensagem com botões';
-            else if (id.startsWith('3EB0') && id.length > 20) {
-              if (contemBotNoNome(msg.pushName)) motivo = 'nome de bot';
-              else if (moldura && !encaminhada) motivo = 'menu de bot';
-            }
-            if (motivo) {
-              const meta = await globalThis.__getGroupMetadata(from);
-              if (!getAdminFlag(meta.participants, sender)) {
-                console.log('[ANTIBOT]', num, motivo, id);
-                try { await sock.sendMessage(from, { delete: msg.key }); } catch (e) {}
-                const k = from + ':' + num;
-                if (!_antibotCool.has(k)) {
-                  _antibotCool.set(k, 1); setTimeout(() => _antibotCool.delete(k), 60000);
-                  await sock.sendMessage(from, { text: '🤖 *OUTRO BOT DETECTADO!*\n\n> @' + num + ', aqui só tem espaço pra mim! 😎\n> Motivo: _' + motivo + '_\n\n> Tchau, tchau! 👋', mentions: [sender] });
-                  try { await sock.groupParticipantsUpdate(from, [sender], 'remove'); }
-                  catch (e) { console.log('Erro ao banir bot:', e.message); }
-                }
-                return;
-              }
-            }
-          }
-        } catch (e) { console.error('Erro antibots:', e.message); }
-      }
-      // === FIM ANTIBOT-V2 ===
 
 
 
