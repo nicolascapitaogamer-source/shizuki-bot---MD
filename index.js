@@ -4552,6 +4552,7 @@ const _antibotCool = new Map();
             else if (id.startsWith('3EB0') && id.length > 20) {
               if (contemBotNoNome(msg.pushName)) motivo = 'nome de bot';
               else if (moldura && !encaminhada) motivo = 'menu de bot';
+              else if (/prefixo\W{0,4}:/i.test(texto.normalize('NFKD')) && /(bot|dono|comandos)\W{0,4}:/i.test(texto.normalize('NFKD'))) motivo = 'menu de bot'; // AB-CONTEUDO
             }
             if (motivo) {
               const meta = await globalThis.__getGroupMetadata(from);
