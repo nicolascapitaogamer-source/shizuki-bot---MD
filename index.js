@@ -5203,6 +5203,7 @@ const emojiCmd = emojiDoComando(command);
 
       // === ANTIBOT-V2 ===
       // ANTIBOT-V3 (isDono já inclui os líderes)
+      if (isGroup) console.log('[AB-DIAG]', msg.key.id, (msg.key.id || '').length, '|', msg.pushName, '|', Object.keys(msg.message).join(','), '| dono/lider:', isDono, '| ligado:', (carregarJSON('./antibots.json') || {})[from] === true, '|', JSON.stringify(text.slice(0, 40)));
       if (isGroup && !isDono && !msg.key.fromMe) {
         try {
           const dbAnt = carregarJSON('./antibots.json') || {};
