@@ -115,7 +115,10 @@ function secoes(p) {
       `┃ ⛏️ *!minerar*`,
       `┃ 🏁 *!corrida*`,
       `┃`,
-      `┃ 🚜 *!fazenda*`
+      `┃ 🚜 *!fazenda*`,
+      `┃ ⚙️ *!moinho*`,
+      `┃ 📦 *!celeiro*`,
+      `┃ 🩺 *!veterinario*`
     ].map(l => l.replace(/!/g, p))),
     '6': secao('💞 𝐑𝐄𝐋𝐀𝐂𝐈𝐎𝐍𝐀𝐌𝐄𝐍𝐓𝐎', [
       `┃ 💘 *!pedirnamoro* | *!terminar*`,
