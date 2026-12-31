@@ -4522,6 +4522,12 @@ const _antibotCool = new Map();
           || (cfgAb.lideres || []).some(l => l && String(l).split('@')[0] === sender.split('@')[0]);
         const idAb = msg.key.id || '';
         if ((!idAb.startsWith('3A') && idAb.length !== 32) || /[╭╔┏]/.test(text)) console.log('[AB-SUSPEITO]', idAb, idAb.length, '|', msg.pushName, '|', Object.keys(msg.message).join(','), '| num:', sender.split('@')[0], '| ligado:', (carregarJSON('./antibots.json') || {})[from] === true, '| dono/lider:', abDono);
+        if (idAb.startsWith('3EB0') && !msg.message.reactionMessage) {
+          const cAb = msg.message.extendedTextMessage || msg.message.imageMessage || msg.message.videoMessage || {};
+          let admAb = '?';
+          try { admAb = !!getAdminFlag((await globalThis.__getGroupMetadata(from)).participants, sender); } catch (e) {}
+          console.log('[AB-ATLAS] adm:', admAb, '| encaminhada:', !!cAb.contextInfo?.isForwarded, '| bangp:', !!globalThis.__bangpOn(from), '| texto:', JSON.stringify(text.slice(0, 200)));
+        }
       }
       // === ANTIBOT-V2 ===
       // ANTIBOT-V3 (isDono já inclui os líderes)
