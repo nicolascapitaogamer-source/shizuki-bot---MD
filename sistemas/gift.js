@@ -2,20 +2,61 @@ import fs from 'fs';
 export const PASTA = './gifs_cmd';
 export const arquivo = c => PASTA + '/' + String(c || '').toLowerCase() + '.mp4';
 
+const origem = new Map();
+const usados = new WeakSet();
+const RESPOSTA = /^(\d{1,2}|s|n|sim|nao|não)$/i;
+const temGif = c => /^[^./\\]+$/.test(String(c || '')) && fs.existsSync(arquivo(c));
+export function esquecer(id) { origem.delete(id); }
+
+function lembrar(env, cmd) {
+  const id = env?.key?.id;
+  if (!id) return;
+  origem.set(id, cmd);
+  if (origem.size > 1000) origem.delete(origem.keys().next().value);
+}
+
+async function mandar(envio, cmd, jid, c, o) {
+  const gif = { video: fs.readFileSync(arquivo(cmd)), gifPlayback: true };
+  let env;
+  if (c.text.length > 1000) {
+    await envio(jid, gif, o);
+    env = await envio(jid, c, o);
+  } else {
+    env = await envio(jid, { ...gif, caption: c.text, mentions: c.mentions, contextInfo: c.contextInfo }, o);
+  }
+  lembrar(env, cmd);
+  return env;
+}
+
+// respostas por número ou SIM/NÃO herdam o GIF do comando de origem
+function instalar(sock) {
+  if (sock.__gift) return;
+  sock.__gift = true;
+  const original = sock.sendMessage.bind(sock);
+  sock.sendMessage = async (jid, c, o) => {
+    const q = o?.quoted?.message;
+    const r = (q?.ephemeralMessage?.message || q)?.extendedTextMessage;
+    const cmd = origem.get(r?.contextInfo?.stanzaId);
+    if (!cmd || !c || typeof c.text !== 'string' || c.edit || usados.has(o.quoted) ||
+        !RESPOSTA.test(String(r.text || '').trim()) || !temGif(cmd)) return original(jid, c, o);
+    usados.add(o.quoted);
+    return mandar(original, cmd, jid, c, o);
+  };
+}
+
 // coloca o GIF na primeira resposta de texto do comando
 export function comGift(sock, cmd) {
-  const f = arquivo(cmd);
-  if (!/^[^./\\]+$/.test(String(cmd || '')) || !fs.existsSync(f)) return sock;
+  instalar(sock);
+  if (!temGif(cmd)) return sock;
   let usado = false;
   const enviar = async (jid, c, o) => {
-    if (usado || !c || typeof c.text !== 'string' || c.edit) return sock.sendMessage(jid, c, o);
-    usado = true;
-    const gif = { video: fs.readFileSync(f), gifPlayback: true };
-    if (c.text.length > 1000) {
-      await sock.sendMessage(jid, gif, o);
-      return sock.sendMessage(jid, c, o);
+    if (usado || !c || typeof c.text !== 'string' || c.edit) {
+      const env = await sock.sendMessage(jid, c, o);
+      lembrar(env, cmd);
+      return env;
     }
-    return sock.sendMessage(jid, { ...gif, caption: c.text, mentions: c.mentions, contextInfo: c.contextInfo }, o);
+    usado = true;
+    return mandar((...a) => sock.sendMessage(...a), cmd, jid, c, o);
   };
   return new Proxy(sock, { get: (t, p) => p === 'sendMessage' ? enviar : (typeof t[p] === 'function' ? t[p].bind(t) : t[p]) });
 }

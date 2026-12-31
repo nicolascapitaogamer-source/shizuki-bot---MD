@@ -1,4 +1,4 @@
-import { comGift } from './gift.js';
+import { comGift, esquecer } from './gift.js';
 
 const estado = new Map();
 export const MINIMO = 70;
@@ -297,6 +297,7 @@ export async function tratarRelacao(sock, msg, from, sender, text, stanzaId) {
   const op = e.ops[Number(t) - 1];
   if (!op) return false;
   const [cmd, arg] = op.split(':');
+  esquecer(stanzaId);
   await rodar(Object.assign({}, e.x, { sock: comGift(sock, cmd), msg: msg, from: from, sender: sender, args: arg ? [arg] : [] }), cmd);
   return true;
 }
