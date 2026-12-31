@@ -30,7 +30,7 @@ const cura = b => Math.round(BICHOS.find(x => x.id === b.id).preco * 0.1);
 function moer(f, id, taxa) {
   const n = Math.min(f.celeiro[id] || 0, Math.floor(Math.max(0, cap(f) - f.racao) / taxa));
   if (!n) return f.celeiro[id] ? '📦 Ração no limite. Amplie o *!celeiro*.' : '📭 Você não tem esse grão colhido.';
-  f.celeiro[id] -= n; f.racao += n * taxa;
+  f.celeiro[id] -= n; f.racao += n * taxa; conta(f, 'moeu', n * taxa);
   return '⚙️ Moeu *' + n + '* e fez *' + (n * taxa) + '* rações';
 }
 const BICHOS = [
@@ -104,6 +104,7 @@ function colher(u) {
   for (const [id, q] of Object.entries(soma)) {
     const p = PLANTAS.find(x => x.id === id), n = mato ? Math.ceil(q / 2) : q;
     f.celeiro[id] = (f.celeiro[id] || 0) + n;
+    conta(f, 'colheu', n);
     linhas.push(p.emoji + ' ' + p.nome + ' ×' + n);
   }
   return (mato ? '🌿 O mato estragou metade da colheita!\n' : '') + '🧺 Colheita:\n' + linhas.join('\n');
@@ -115,7 +116,7 @@ function alimentar(f) {
     if (b.pronto || b.doente) continue;
     const t = BICHOS.find(x => x.id === b.id);
     if (f.racao < t.racao) { faltou++; continue; }
-    f.racao -= t.racao; b.pronto = agora + t.horas * HORA; n++;
+    f.racao -= t.racao; b.pronto = agora + t.horas * HORA; n++; conta(f, 'alimentou', 1);
   }
   if (!n && !faltou) return '😋 Ninguém está com fome.';
   return '🌾 Alimentou *' + n + '* bicho(s)' + (faltou ? '\n⚠️ Faltou ração para ' + faltou : '');
@@ -126,7 +127,7 @@ function coletar(f) {
     if (!b.pronto || b.pronto > agora) continue;
     const t = BICHOS.find(x => x.id === b.id);
     f.celeiro[t.produto] = (f.celeiro[t.produto] || 0) + 1;
-    soma[t.id] = (soma[t.id] || 0) + 1;
+    soma[t.id] = (soma[t.id] || 0) + 1; conta(f, 'coletou', 1);
     delete b.pronto;
     if (!(f.vacina > agora) && Math.random() < 0.1) b.doente = true;
   }
@@ -140,8 +141,40 @@ function valorCeleiro(f) {
 }
 const aluguel = f => Math.floor(IMOVEIS.reduce((s, m) => s + (f.imoveis[m.id] ? m.dia * Math.min(3, (Date.now() - f.imoveis[m.id]) / DIA) : 0), 0));
 
+const MISSOES = [['colheu', 6, '🧺 Colha 6 plantas', 1500], ['alimentou', 3, '🌾 Alimente 3 bichos', 1200], ['coletou', 3, '🥚 Colete 3 produtos', 1800], ['vendeu', 2000, '💰 Venda R$ 2.000', 1500], ['moeu', 20, '⚙️ Moa 20 rações', 1000]];
+const diaBR = () => Math.floor((Date.now() - 3 * HORA) / DIA);
+function hoje(f) {
+  if (f.hoje?.dia !== diaBR()) f.hoje = { dia: diaBR(), pegas: [] };
+  return f.hoje;
+}
+const conta = (f, k, n) => { const h = hoje(f); h[k] = (h[k] || 0) + n; };
+const doDia = () => [0, 1, 2].map(i => MISSOES[(diaBR() + i) % MISSOES.length]);
+const NPCS = [['👨‍🌾 Seu Zé', 0.7], ['👵 Dona Cida', 0.9], ['🤠 Tião', 1.15], ['🎩 Coronel Bento', 1.5]];
+function lote(f) {
+  if (f.leilao) return f.leilao;
+  const lotes = [...BICHOS.map(b => ({ bicho: b.id, nome: b.emoji + ' ' + b.nome, base: b.preco })), ...[['milho', 30], ['cafe', 10], ['abobora', 5]].map(([id, q]) => { const p = PLANTAS.find(x => x.id === id); return { item: id, q, nome: p.emoji + ' ' + p.nome + ' ×' + q, base: p.venda * q }; })];
+  const [npc, fator] = NPCS[Math.floor(Math.random() * NPCS.length)];
+  const l = lotes[Math.floor(Math.random() * lotes.length)];
+  return (f.leilao = { ...l, npc, limite: Math.round(l.base * fator), lance: Math.round(l.base * 0.5) });
+}
+function lancar(u, f, alta) {
+  const l = f.leilao, meu = Math.round(l.lance * (1 + alta));
+  if (l.bicho && !f.cercados[l.bicho]) return '🔒 Construa o cercado desse animal primeiro.';
+  if (l.bicho && f.bichos.filter(x => x.id === l.bicho).length >= LOTACAO) return '🚧 Cercado lotado.';
+  if ((u.reais || 0) < meu) return '💸 Seu lance seria *' + R(meu) + '* e falta dinheiro.';
+  if (meu < l.limite) {
+    l.lance = Math.min(l.limite, Math.round(meu * 1.08));
+    return l.npc + ' cobriu: *' + R(l.lance) + '*';
+  }
+  u.reais -= meu;
+  if (l.bicho) f.bichos.push({ id: l.bicho, desde: Date.now() });
+  else f.celeiro[l.item] = (f.celeiro[l.item] || 0) + l.q;
+  f.leilao = null; f.leilaoCd = Date.now() + HORA;
+  return '🔨 *Vendido!* Você levou ' + l.nome + ' por *' + R(meu) + '*';
+}
+
 // DESIGN-V2
-const TEMAS = { '𝐅𝐀𝐙𝐄𝐍𝐃𝐀': ['🚜', '🌻'], '𝐏𝐋𝐀𝐍𝐓𝐀𝐂̧𝐀̃𝐎': ['🌱', '🥕'], '𝐒𝐄𝐌𝐄𝐍𝐓𝐄𝐒': ['🌰', '🌽'], '𝐀𝐍𝐈𝐌𝐀𝐈𝐒': ['🐄', '🐔'], '𝐌𝐄𝐑𝐂𝐀𝐃𝐎': ['🛒', '🏪'], '𝐂𝐄𝐑𝐂𝐀𝐃𝐎𝐒': ['🚧', '🪵'], '𝐂𝐑𝐈𝐀𝐃𝐎𝐔𝐑𝐎': ['🐣', '🐑'], '𝐀𝐐𝐔𝐄𝐂𝐄𝐃𝐎𝐑𝐄𝐒': ['🔥', '❄️'], '𝐏𝐑𝐎𝐏𝐑𝐈𝐄𝐃𝐀𝐃𝐄': ['🏡', '🔨'], '𝐈𝐌𝐎́𝐕𝐄𝐈𝐒': ['🏢', '🔑'], '𝐂𝐄𝐋𝐄𝐈𝐑𝐎': ['📦', '🌾'], '𝐌𝐎𝐈𝐍𝐇𝐎': ['⚙️', '🌾'], '𝐕𝐄𝐓𝐄𝐑𝐈𝐍𝐀́𝐑𝐈𝐎': ['🩺', '💊'] };
+const TEMAS = { '𝐅𝐀𝐙𝐄𝐍𝐃𝐀': ['🚜', '🌻'], '𝐏𝐋𝐀𝐍𝐓𝐀𝐂̧𝐀̃𝐎': ['🌱', '🥕'], '𝐒𝐄𝐌𝐄𝐍𝐓𝐄𝐒': ['🌰', '🌽'], '𝐀𝐍𝐈𝐌𝐀𝐈𝐒': ['🐄', '🐔'], '𝐌𝐄𝐑𝐂𝐀𝐃𝐎': ['🛒', '🏪'], '𝐂𝐄𝐑𝐂𝐀𝐃𝐎𝐒': ['🚧', '🪵'], '𝐂𝐑𝐈𝐀𝐃𝐎𝐔𝐑𝐎': ['🐣', '🐑'], '𝐀𝐐𝐔𝐄𝐂𝐄𝐃𝐎𝐑𝐄𝐒': ['🔥', '❄️'], '𝐏𝐑𝐎𝐏𝐑𝐈𝐄𝐃𝐀𝐃𝐄': ['🏡', '🔨'], '𝐈𝐌𝐎́𝐕𝐄𝐈𝐒': ['🏢', '🔑'], '𝐂𝐄𝐋𝐄𝐈𝐑𝐎': ['📦', '🌾'], '𝐌𝐈𝐒𝐒𝐎̃𝐄𝐒': ['📜', '🎁'], '𝐋𝐄𝐈𝐋𝐀̃𝐎': ['🔨', '💰'], '𝐌𝐎𝐈𝐍𝐇𝐎': ['⚙️', '🌾'], '𝐕𝐄𝐓𝐄𝐑𝐈𝐍𝐀́𝐑𝐈𝐎': ['🩺', '💊'] };
 const caixa = (titulo, linhas) => {
   const [a, b] = TEMAS[titulo] || ['🌾', '🌿'];
   const corte = linhas.findIndex(x => x.includes('\uFE0F\u20E3'));
@@ -155,7 +188,7 @@ function tela(nome, u) {
   const f = dados(u), agora = Date.now(), est = estacao(agora);
   const saldo = '💵 *' + R(u.reais) + '*';
   if (nome === 'sede') {
-    return caixa('𝐅𝐀𝐙𝐄𝐍𝐃𝐀', ['🏡 *' + f.nome + '*', '🏠 ' + CASAS[f.casa][0], saldo, est.emoji + ' *' + est.nome + '* (muda em ' + tempo((idx(agora) + 1) * ESTACAO - agora) + ')', '_' + est.aviso + '_', '', E(1) + ' 🌱 Plantação', E(2) + ' 🐄 Animais', E(3) + ' 🏪 Mercado', E(4) + ' 🏡 Casa, terra e imóveis', E(5) + ' 📦 Celeiro', E(6) + ' ⚙️ Moinho', E(7) + ' 🩺 Veterinário', '', '_Nome: !fazenda nome Sítio Feliz_']);
+    return caixa('𝐅𝐀𝐙𝐄𝐍𝐃𝐀', ['🏡 *' + f.nome + '*', '🏠 ' + CASAS[f.casa][0], saldo, est.emoji + ' *' + est.nome + '* (muda em ' + tempo((idx(agora) + 1) * ESTACAO - agora) + ')', '_' + est.aviso + '_', '', E(1) + ' 🌱 Plantação', E(2) + ' 🐄 Animais', E(3) + ' 🏪 Mercado', E(4) + ' 🏡 Casa, terra e imóveis', E(5) + ' 📦 Celeiro', E(6) + ' ⚙️ Moinho', E(7) + ' 🩺 Veterinário', E(8) + ' 📜 Missões', E(9) + ' 🔨 Leilão', '', '_Nome: !fazenda nome Sítio Feliz_']);
   }
   if (nome === 'plantacao') {
     const soma = {};
@@ -203,6 +236,15 @@ function tela(nome, u) {
     const mal = f.bichos.filter(b => b.doente);
     return caixa('𝐕𝐄𝐓𝐄𝐑𝐈𝐍𝐀́𝐑𝐈𝐎', [saldo, ...(mal.length ? mal.map(b => '🤒 ' + BICHOS.find(x => x.id === b.id).emoji + ' doente') : ['💚 Animais saudáveis']), f.vacina > agora ? '💉 Vacinados por ' + tempo(f.vacina - agora) : '💉 Sem vacina', '', E(1) + ' 💊 Tratar todos · ' + R(mal.reduce((s, b) => s + cura(b), 0)), E(2) + ' 💉 Vacinar 3 dias · ' + R(VACINA), E(3) + ' 🐾 Consulta do pet · R$ 1.000', voltar]);
   }
+  if (nome === 'missoes') {
+    const h = hoje(f), m = doDia();
+    return caixa('𝐌𝐈𝐒𝐒𝐎̃𝐄𝐒', ['_Trocam todo dia. Toque o número pra receber_', '', ...m.map(([k, meta, t, p], i) => E(i + 1) + ' ' + t + '\n┃      ' + (h.pegas.includes(k) ? '✅ recebida' : Math.min(h[k] || 0, meta) + '/' + meta + ' · ' + R(p))), voltar]);
+  }
+  if (nome === 'leilao') {
+    if (f.leilaoCd > agora) return caixa('𝐋𝐄𝐈𝐋𝐀̃𝐎', ['⏳ Próximo leilão em ' + tempo(f.leilaoCd - agora), '', voltar]);
+    const l = lote(f);
+    return caixa('𝐋𝐄𝐈𝐋𝐀̃𝐎', [saldo, '🎁 *' + l.nome + '*', '🏷️ Vale ' + R(l.base), '🙋 Disputando: ' + l.npc, '🔨 Lance atual: *' + R(l.lance) + '*', '', E(1) + ' ✋ Lance +10% · ' + R(l.lance * 1.1), E(2) + ' 🚀 Lance +30% · ' + R(l.lance * 1.3), E(3) + ' 🏳️ Desistir', voltar]);
+  }
   const linhas = itens().filter(([id]) => f.celeiro[id]).map(([id, e, n]) => e + ' ' + n + ' ×' + f.celeiro[id]);
   return caixa('𝐂𝐄𝐋𝐄𝐈𝐑𝐎', [saldo, '🏚️ Tamanho *' + SILOS[f.silo || 0][0] + '*', '🌾 Ração: *' + f.racao + '/' + cap(f) + '*', '', ...(linhas.length ? linhas : ['📭 Sem produtos.']), '💰 Vale *' + R(valorCeleiro(f)) + '*', '', E(1) + ' 💰 Vender tudo', E(2) + ' 🔨 ' + (SILOS[(f.silo || 0) + 1] ? SILOS[(f.silo || 0) + 1][0] + ' (' + SILOS[(f.silo || 0) + 1][1] + ') · ' + R(SILOS[(f.silo || 0) + 1][2]) : 'Tamanho máximo'), voltar]);
 }
@@ -211,7 +253,7 @@ function tela(nome, u) {
 function agir(nome, n, u) {
   const f = dados(u), b = BICHOS[n - 1];
   if (nome === 'sede') {
-    const t = ['plantacao', 'animais', 'mercado', 'casa', 'celeiro', 'moinho', 'veterinario'][n - 1];
+    const t = ['plantacao', 'animais', 'mercado', 'casa', 'celeiro', 'moinho', 'veterinario', 'missoes', 'leilao'][n - 1];
     return t ? [t] : null;
   }
   if (n === 0) return [{ sementes: 'plantacao', cercados: 'mercado', loja: 'mercado', aquecedores: 'mercado', imoveis: 'casa' }[nome] || 'sede'];
@@ -282,6 +324,21 @@ function agir(nome, n, u) {
       return [nome, pagar(u, 1000, () => { u.pet.perda--; }, '🩺 Seu pet recuperou 1 ano de vida!')];
     }
   }
+  if (nome === 'missoes') {
+    const m = doDia()[n - 1], h = hoje(f);
+    if (!m) return null;
+    const [k, meta, , premio] = m;
+    if (h.pegas.includes(k)) return [nome, '✅ Já recebeu.'];
+    if ((h[k] || 0) < meta) return [nome, '⏳ Ainda não completou.'];
+    h.pegas.push(k); u.reais = (u.reais || 0) + premio;
+    return [nome, '🎁 Recebeu *' + R(premio) + '*'];
+  }
+  if (nome === 'leilao') {
+    if (n > 3) return null;
+    if (f.leilaoCd > Date.now() || !f.leilao) return [nome];
+    if (n === 3) { f.leilao = null; f.leilaoCd = Date.now() + HORA; return [nome, '🏳️ Você saiu do leilão.']; }
+    return [nome, lancar(u, f, n === 1 ? 0.1 : 0.3)];
+  }
   if (nome === 'celeiro' && n === 2) {
     const s = SILOS[(f.silo || 0) + 1];
     return [nome, s ? pagar(u, s[2], () => { f.silo = (f.silo || 0) + 1; }, '🔨 Celeiro *' + s[0] + '* pronto!') : '📦 Já é o maior.'];
@@ -289,7 +346,7 @@ function agir(nome, n, u) {
   if (nome === 'celeiro' && n === 1) {
     const v = valorCeleiro(f);
     if (!v) return [nome, '📭 Nada pra vender.'];
-    u.reais = (u.reais || 0) + v; f.celeiro = {};
+    u.reais = (u.reais || 0) + v; f.celeiro = {}; conta(f, 'vendeu', v);
     return [nome, '💰 Vendeu tudo por *' + R(v) + '*'];
   }
   return null;
@@ -299,6 +356,7 @@ async function enviar(G, nome, u, aviso) {
   const mortos = frio(dados(u));
   G.salvarShizuki(G.sender, u);
   const l = tela(nome, u);
+  G.salvarShizuki(G.sender, u);
   if (mortos.length) l.splice(3, 0, '\n🥶💀 *Morreram de frio:* ' + mortos.map(id => BICHOS.find(b => b.id === id).emoji).join(' ') + '\n');
   if (aviso) l.splice(3, 0, '\n' + aviso + '\n');
   const env = await G.sock.sendMessage(G.from, { text: l.join('\n') }, { quoted: G.msg });
@@ -310,7 +368,7 @@ export async function tratarRural(sock, msg, from, sender, text, stanzaId, deps)
   const st = stanzaId && estados.get(stanzaId);
   if (!st || st.dono !== key(sender) || st.exp < Date.now()) return false;
   const t = String(text || '').trim();
-  if (!/^[0-7]$/.test(t)) return false;
+  if (!/^[0-9]$/.test(t)) return false;
   const G = { ...deps, sock, msg, from, sender };
   const u = G.shizukiUser(sender);
   const mortos = frio(dados(u));
