@@ -29,9 +29,9 @@ const LOJA = [
   { nome: '💎 Joia', custo: 800, pontos: 35 }
 ];
 const ACOES = {
-  carinho: { pontos: 5, custo: 0, espera: 1, frase: 'Você fez carinho em' },
-  encontro: { pontos: 12, custo: 50, espera: 6, frase: 'Você saiu com' },
-  presente: { espera: 12, frase: 'Você presenteou' }
+  carinho: { pontos: 5, custo: 0, espera: 10, frase: 'Você fez carinho em' },
+  encontro: { pontos: 12, custo: 50, espera: 10, frase: 'Você saiu com' },
+  presente: { espera: 10, frase: 'Você presenteou' }
 };
 
 const tag = j => '@' + String(j).split('@')[0];
@@ -49,7 +49,7 @@ function duracao(ms) {
   if (h) return h + 'h ' + (m % 60) + 'min';
   return Math.max(m, 0) + 'min';
 }
-const faltaDe = (u, t) => (u['cd_' + t] || 0) + ACOES[t].espera * 3600000 - Date.now();
+const faltaDe = (u, t) => (u['cd_' + t] || 0) + ACOES[t].espera * 60000 - Date.now();
 function limpar(u) {
   u.namorando = null; u.afeto = 0; u.afetoCom = null;
   delete u.mimos; delete u.dataNamoro; delete u.ultimoPresente;
