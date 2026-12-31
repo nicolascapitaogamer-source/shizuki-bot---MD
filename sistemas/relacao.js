@@ -2,13 +2,17 @@ import { comGift, esquecer } from './gift.js';
 
 const estado = new Map();
 export const MINIMO = 70;
-const LINHA = '━━━━━━━━━━━━━━';
-const NUM = ['1️⃣', '2️⃣', '3️⃣'];
+const LINHA = '┈┈┈┈┈┈┈┈┈┈';
+const NUM = ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣'];
 const NOMES = {
   casar: '💍 Casar', carinho: '🤗 Carinho', encontro: '🌹 Encontro', presente: '🎁 Presente',
   minhadupla: '👫 Minha dupla', meusfilhos: '👶 Meus filhos', pensao: '💰 Pensão', arvoregeneologica: '🌳 Árvore'
 };
+Object.assign(NOMES, { bebe: '🍼 Ter um bebê', prenatal: '🩺 Pré-natal', parto: '👶 Parto' });
 const SUG = {
+  bebe: ['minhadupla', 'meusfilhos'],
+  prenatal: ['parto', 'minhadupla'],
+  parto: ['meusfilhos', 'arvoregeneologica', 'minhadupla'],
   pedirnamoro: ['minhadupla', 'arvoregeneologica', 'meusfilhos'],
   minhadupla: ['carinho', 'encontro', 'presente'],
   casar: ['carinho', 'encontro', 'presente'],
@@ -17,7 +21,7 @@ const SUG = {
   presente: ['carinho', 'encontro', 'minhadupla'],
   terminar: ['arvoregeneologica', 'meusfilhos'],
   divorciar: ['arvoregeneologica', 'meusfilhos'],
-  criarfamilia: ['arvoregeneologica', 'meusfilhos', 'minhadupla'],
+  criarfamilia: ['arvoregeneologica', 'bebe', 'minhadupla'],
   adotar: ['meusfilhos', 'arvoregeneologica', 'pensao'],
   meusfilhos: ['arvoregeneologica', 'pensao', 'minhadupla'],
   pensao: ['meusfilhos', 'arvoregeneologica', 'minhadupla'],
@@ -26,9 +30,14 @@ const SUG = {
 };
 const SOLO = ['carinho', 'encontro', 'presente', 'casar', 'minhadupla'];
 const LOJA = [
+  { nome: '🍫 Chocolate', custo: 30, pontos: 5 },
   { nome: '🌹 Flores', custo: 50, pontos: 8 },
+  { nome: '💌 Carta', custo: 80, pontos: 10 },
   { nome: '🧸 Pelúcia', custo: 200, pontos: 20 },
-  { nome: '💎 Joia', custo: 800, pontos: 35 }
+  { nome: '👗 Roupa', custo: 350, pontos: 25 },
+  { nome: '⌚ Relógio', custo: 500, pontos: 30 },
+  { nome: '💎 Joia', custo: 800, pontos: 35 },
+  { nome: '✈️ Viagem', custo: 2000, pontos: 50 }
 ];
 const ACOES = {
   carinho: { pontos: 5, custo: 0, espera: 10, frase: 'Você fez carinho em' },
@@ -38,7 +47,7 @@ const ACOES = {
 
 const tag = j => '@' + String(j).split('@')[0];
 const reais = v => 'R$ ' + Number(v || 0).toLocaleString('pt-BR');
-const card = (titulo, linhas) => '*' + titulo + '*\n' + LINHA + '\n\n' + linhas.join('\n');
+const card = (titulo, linhas) => '╭── ⋆ 🌸 ⋆ ──╮\n  *' + titulo + '*\n╰── ⋆ 🌸 ⋆ ──╯\n\n' + linhas.join('\n');
 export function parceiroDe(u) { return u.casado || u.namorando || null; }
 export function valorAfeto(u) { return u.afetoCom === parceiroDe(u) ? (u.afeto || 0) : 0; }
 function barra(n) {
@@ -59,6 +68,7 @@ function limpar(u) {
 function opcoes(nome, u) {
   let l = SUG[nome] || [];
   if (!parceiroDe(u)) return l.filter(c => !SOLO.includes(c));
+  if (u.casado && nome === 'minhadupla') return ['carinho', 'presente', u.gravidez ? 'prenatal' : 'bebe'];
   if (!u.casado && valorAfeto(u) >= MINIMO && ['minhadupla', 'carinho', 'encontro', 'presente'].includes(nome)) {
     l = ['casar'].concat(l.slice(1));
   }
@@ -137,7 +147,69 @@ async function exigirCasado(c) {
   return true;
 }
 
+const totalFilhos = u => (u.filhos || []).length + (u.bebes || []).length;
+const icone = s => s === 'Menino' ? '👦' : '👧';
+const linhasBebes = u => (u.bebes || []).map(b => icone(b.sexo) + ' ' + b.nome + ' • ' + new Date(b.nasc).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' }));
+const CONSULTA_MS = 5 * 60000;
+const GESTACAO_MS = 30 * 60000;
+
 const CMD = {
+  async bebe(c) {
+    if (await exigirCasado(c)) return;
+    const u = c.shizukiUser(c.sender);
+    const par = u.casado, p = c.shizukiUser(par);
+    if (u.gravidez || p.gravidez) return erro(c, 'Já tem um bebê a caminho.\nUse *!prenatal*');
+    if (totalFilhos(u) >= 5 || totalFilhos(p) >= 5) return erro(c, 'Limite de 5 filhos.');
+    const falta = (u.cd_bebe || 0) + 10 * 60000 - Date.now();
+    if (falta > 0) return erro(c, '⏳ Tentem de novo em ' + duracao(falta));
+    const quem = String(c.args?.[0] || '').toLowerCase();
+    if (quem !== 'eu' && quem !== 'par') {
+      return enviar(c, '🍼 TER UM BEBÊ', ['Quem vai engravidar?', '', '1️⃣ Eu', '2️⃣ ' + tag(par), '', '💡 Marque e responda 1 ou 2'], [par], ['bebe:eu', 'bebe:par']);
+    }
+    const mae = quem === 'eu' ? c.sender : par;
+    return pedir(c, '__pedidosCasar', { de: c.sender, para: par, tipo: 'bebe', mae: mae }, '💞 TENTAR UM BEBÊ',
+      ['💜 De: ' + tag(c.sender), '💌 Para: ' + tag(par), '🤰 Quem engravida: ' + tag(mae)]);
+  },
+  async prenatal(c) {
+    const u = c.shizukiUser(c.sender);
+    const g = u.gravidez;
+    if (!g) return erro(c, 'Não há bebê a caminho.\nUse *!bebe*');
+    const outro = g.mae === c.sender ? g.outro : g.mae;
+    const espera = g.ultima + CONSULTA_MS - Date.now();
+    let aviso = '';
+    if (g.consultas < 3 && espera <= 0) {
+      const p = c.shizukiUser(outro);
+      g.consultas++;
+      g.ultima = Date.now();
+      p.gravidez = g;
+      c.salvarShizuki(c.sender, u); c.salvarShizuki(outro, p);
+    } else if (g.consultas < 3) aviso = '⏳ Próxima consulta em ' + duracao(espera);
+    const textos = ['Nenhuma consulta ainda.', '💓 Coração batendo forte!', '🖥️ Ultrassom feito!', '✅ Tudo pronto pro parto!'];
+    const linhas = ['🏥 Consulta ' + g.consultas + '/3', '🤰 ' + tag(g.mae), '', textos[g.consultas]];
+    if (g.consultas >= 2) linhas.push(icone(g.sexo) + ' Sexo: *' + g.sexo + '*');
+    if (aviso) linhas.push('', aviso);
+    const falta = g.inicio + GESTACAO_MS - Date.now();
+    linhas.push('', falta > 0 ? '📅 Parto em ' + duracao(falta) : '👶 Já pode: *!parto Nome*');
+    return enviar(c, '🩺 PRÉ-NATAL', linhas, [g.mae]);
+  },
+  async parto(c) {
+    const u = c.shizukiUser(c.sender);
+    const g = u.gravidez;
+    if (!g) return erro(c, 'Não há bebê a caminho.');
+    if (g.consultas < 3) return erro(c, 'Faltam consultas (' + g.consultas + '/3).\nUse *!prenatal*');
+    const falta = g.inicio + GESTACAO_MS - Date.now();
+    if (falta > 0) return erro(c, '⏳ Parto em ' + duracao(falta));
+    const nome = (c.args || []).join(' ').replace(/[@*_~\n]/g, '').trim();
+    if (!nome || nome.length > 30) return erro(c, 'Dê um nome (até 30 letras):\n*!parto Nome*');
+    const outro = g.mae === c.sender ? g.outro : g.mae;
+    const p = c.shizukiUser(outro);
+    const bebe = { nome: nome, sexo: g.sexo, nasc: Date.now(), mae: g.mae, pai: g.outro };
+    u.bebes = (u.bebes || []).concat(bebe);
+    p.bebes = (p.bebes || []).concat(bebe);
+    delete u.gravidez; delete p.gravidez;
+    c.salvarShizuki(c.sender, u); c.salvarShizuki(outro, p);
+    return enviar(c, '🎉 NASCEU!', [icone(bebe.sexo) + ' *' + nome + '*', '', '🤰 ' + tag(bebe.mae), '💜 ' + tag(bebe.pai), '', '🏥 Mãe e bebê passam bem.'], [bebe.mae, bebe.pai]);
+  },
   async pedirnamoro(c) {
     const alvo = c.msg.message.extendedTextMessage?.contextInfo?.mentionedJid?.[0];
     if (!alvo) return erro(c, 'Marque alguém:\n*!pedirnamoro @pessoa*');
@@ -202,7 +274,8 @@ const CMD = {
       const f = faltaDe(u, t);
       linhas.push(NOMES[t] + ': ' + (f > 0 ? 'em ' + duracao(f) : '✅'));
     }
-    linhas.push('', '👨‍👩‍👧 Filhos: ' + (u.filhos || []).length, '💰 Saldo da dupla: ' + reais(p.reais));
+    linhas.push('', '👨‍👩‍👧 Filhos: ' + totalFilhos(u), '💰 Saldo da dupla: ' + reais(p.reais));
+    if (u.gravidez) linhas.push('', '🤰 Bebê a caminho! *!prenatal*');
     return enviar(c, '👫 MINHA DUPLA', linhas, [c.sender, par]);
   },
   async carinho(c) { return mimo(c, 'carinho'); },
@@ -215,8 +288,8 @@ const CMD = {
     const linhas = [];
     LOJA.forEach((i, n) => linhas.push(NUM[n] + ' ' + i.nome, '     ' + reais(i.custo) + ' • +' + i.pontos + ' afeto', ''));
     const f = faltaDe(u, 'presente');
-    linhas.push(f > 0 ? '⏳ Próximo presente em ' + duracao(f) : '💡 Marque e responda 1, 2 ou 3');
-    return enviar(c, '🎁 PRESENTES', linhas, [], ['presente:1', 'presente:2', 'presente:3']);
+    linhas.push(f > 0 ? '⏳ Próximo presente em ' + duracao(f) : '💡 Marque e responda de 1 a 8');
+    return enviar(c, '🎁 PRESENTES', linhas, [], LOJA.map((i, n) => 'presente:' + (n + 1)));
   },
   async criarfamilia(c) {
     if (await exigirCasado(c)) return;
@@ -239,20 +312,22 @@ const CMD = {
     if (!alvo) return erro(c, 'Marque a pessoa:\n*!adotar @pessoa*');
     if (alvo === c.sender) return erro(c, 'Você não pode se adotar.');
     const eu = c.shizukiUser(c.sender), al = c.shizukiUser(alvo);
-    if ((eu.filhos || []).length >= 5) return erro(c, 'Você já tem 5 filhos (máximo).');
+    if (totalFilhos(eu) >= 5) return erro(c, 'Você já tem 5 filhos (máximo).');
     if (al.pai || al.mae) return erro(c, tag(alvo) + ' já tem família.', [alvo]);
     return pedir(c, '__pedidosCasar', { de: c.sender, para: alvo, tipo: 'adotar' }, '🍼 PEDIDO DE ADOÇÃO',
       ['💜 De: ' + tag(c.sender), '👶 Para: ' + tag(alvo)]);
   },
   async meusfilhos(c) {
-    const filhos = c.shizukiUser(c.sender).filhos || [];
-    if (!filhos.length) return erro(c, 'Você não tem filhos ainda.');
-    return enviar(c, '👶 MEUS FILHOS', ['Total: ' + filhos.length + '/5', ''].concat(filhos.map(f => '👶 ' + tag(f))), filhos);
+    const u = c.shizukiUser(c.sender);
+    const filhos = u.filhos || [];
+    if (!totalFilhos(u)) return erro(c, 'Você não tem filhos ainda.');
+    const linhas = ['Total: ' + totalFilhos(u) + '/5', ''].concat(filhos.map(f => '🫂 ' + tag(f) + ' (adotado)'), linhasBebes(u));
+    return enviar(c, '👶 MEUS FILHOS', linhas, filhos);
   },
   async pensao(c) {
     const u = c.shizukiUser(c.sender);
     if (!u.casado) return erro(c, 'Só casados pagam pensão.');
-    if (!u.filhos || !u.filhos.length) return erro(c, 'Você não tem filhos.');
+    if (!totalFilhos(u)) return erro(c, 'Você não tem filhos.');
     const alvo = u.casado, p = c.shizukiUser(alvo);
     const valor = Math.floor(u.reais * 0.20);
     if (valor < 1) return erro(c, 'Saldo baixo demais pra pensão.\nUse *!trabalhar*');
@@ -266,8 +341,9 @@ const CMD = {
     const avo = u.pai ? c.shizukiUser(u.pai).pai : null;
     const filhos = u.filhos || [];
     const linhas = ['👑 ' + tag(c.sender), '', '👴 Avô: ' + (avo ? tag(avo) : '—'), '👨 Pai: ' + (u.pai ? tag(u.pai) : '—'),
-      (u.casado ? '💍 Cônjuge: ' : '💘 Namoro: ') + (par ? tag(par) : '—'), '', '🌱 *FILHOS: ' + filhos.length + '*'];
+      (u.casado ? '💍 Cônjuge: ' : '💘 Namoro: ') + (par ? tag(par) : '—'), '', '🌱 *FILHOS: ' + totalFilhos(u) + '*'];
     filhos.forEach(f => linhas.push('👶 ' + tag(f)));
+    linhas.push(...linhasBebes(u));
     return enviar(c, '🌳 ÁRVORE', linhas, [c.sender, par, u.pai, avo, ...filhos].filter(Boolean));
   },
   async mudarnome(c) {
@@ -293,7 +369,7 @@ export async function tratarRelacao(sock, msg, from, sender, text, stanzaId) {
   const e = stanzaId && estado.get(stanzaId);
   if (!e || e.dono !== sender || e.chat !== from) return false;
   const t = String(text || '').trim();
-  if (!/^[1-3]$/.test(t)) return false;
+  if (!/^[1-9]$/.test(t)) return false;
   const op = e.ops[Number(t) - 1];
   if (!op) return false;
   const [cmd, arg] = op.split(':');
@@ -307,6 +383,16 @@ export async function concluirPedido(sock, from, msg, pedido, isCasar, sim, db) 
   const diz = (titulo, linhas) => sock.sendMessage(from, { text: card(titulo, linhas), mentions: [de, para] }, { quoted: msg });
   if (!sim) { await diz('💔 PEDIDO RECUSADO', [tag(para) + ' disse não para ' + tag(de) + '.']); return true; }
   const a = db.shizukiUser(de), b = db.shizukiUser(para);
+  if (isCasar && pedido.tipo === 'bebe') {
+    if (a.casado !== para || a.gravidez || b.gravidez) { await diz('⚠️ OPS', ['Não dá pra tentar agora.']); return true; }
+    a.cd_bebe = b.cd_bebe = Date.now();
+    const deu = Math.random() < 0.7;
+    if (deu) a.gravidez = b.gravidez = { inicio: Date.now(), mae: pedido.mae, outro: pedido.mae === de ? para : de, sexo: Math.random() < 0.5 ? 'Menino' : 'Menina', consultas: 0, ultima: 0 };
+    db.salvarShizuki(de, a); db.salvarShizuki(para, b);
+    if (deu) await diz('🤰 POSITIVO!', [tag(pedido.mae) + ' está grávida!', '', '💡 Acompanhem em *!prenatal*']);
+    else await diz('🧪 NEGATIVO', ['Não foi dessa vez.', '⏳ Tentem de novo em 10min.']);
+    return true;
+  }
   if (isCasar && pedido.tipo === 'adotar') {
     a.filhos = a.filhos || [];
     a.filhos.push(para);

@@ -128,7 +128,7 @@ function secoes(p) {
       `┃ 👩‍🍳 *!cozinhar*`,
       `┃ 🎪 *!feira*`
     ].map(l => l.replace(/!/g, p))),
-    '6': ["💞 *RELACIONAMENTO*","━━━━━━━━━━━━━━","","💘 *!pedirnamoro*","👫 *!minhadupla*","💔 *!terminar*","⚖️ *!divorciar*","👨‍👩‍👧 *!criarfamilia*","🍼 *!adotar*","✏️ *!mudarnome*","","🔙 *0* • Voltar"].join('\n').replace(/!/g, p),
+    '6': ["╭── ⋆ 🌸 ⋆ ──╮","  💞 *RELACIONAMENTO*","╰── ⋆ 🌸 ⋆ ──╯","","💘 *!pedirnamoro*","👫 *!minhadupla*","💔 *!terminar*","⚖️ *!divorciar*","👨‍👩‍👧 *!criarfamilia*","🍼 *!adotar*","👶 *!bebe*","✏️ *!mudarnome*","","🔙 *0* • Voltar"].join('\n').replace(/!/g, p),
     '7': secao('🎰 𝐂𝐀𝐒𝐒𝐈𝐍𝐎 & 𝐉𝐎𝐆𝐎𝐒', [
       `┃ 🎲 *!loteria*`,
       `┃ 🏁 *!corrida*`
@@ -166,7 +166,7 @@ function principal(sender, u) {
 
 export function comandosDaSecao(n) {
   const t = secoes('!')[String(n)];
-  if (String(n) === '6') return ["pedirnamoro","terminar","casar","divorciar","divorcio","criarfamilia","adotar","meusfilhos","filhos","mudarnome","pensao","pensão","minhadupla","dupla","arvoregeneologica","arvore","familia","carinho","encontro","presente"];
+  if (String(n) === '6') return ["pedirnamoro","terminar","casar","divorciar","divorcio","criarfamilia","adotar","meusfilhos","filhos","mudarnome","pensao","pensão","minhadupla","dupla","arvoregeneologica","arvore","familia","carinho","encontro","presente","bebe","prenatal","parto"];
   return t ? [...new Set([...t.matchAll(/!([a-z0-9]+)/gi)].map(m => m[1].toLowerCase()))] : null;
 }
 
