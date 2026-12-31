@@ -1,11 +1,12 @@
 import fs from 'fs';
 export const PASTA = './gifs_cmd';
 export const arquivo = c => PASTA + '/' + String(c || '').toLowerCase() + '.mp4';
+export const arquivoFoto = c => PASTA + '/' + String(c || '').toLowerCase() + '.jpg';
 
 const origem = new Map();
 const usados = new WeakSet();
 const RESPOSTA = /^(\d{1,2}|s|n|sim|nao|não)$/i;
-const temGif = c => /^[^./\\]+$/.test(String(c || '')) && fs.existsSync(arquivo(c));
+const temGif = c => /^[^./\\]+$/.test(String(c || '')) && (fs.existsSync(arquivo(c)) || fs.existsSync(arquivoFoto(c)));
 export function esquecer(id) { origem.delete(id); }
 
 function lembrar(env, cmd) {
@@ -16,7 +17,9 @@ function lembrar(env, cmd) {
 }
 
 async function mandar(envio, cmd, jid, c, o) {
-  const gif = { video: fs.readFileSync(arquivo(cmd)), gifPlayback: true };
+  const gif = fs.existsSync(arquivo(cmd))
+    ? { video: fs.readFileSync(arquivo(cmd)), gifPlayback: true }
+    : { image: fs.readFileSync(arquivoFoto(cmd)) };
   let env;
   if (c.text.length > 1000) {
     await envio(jid, gif, o);

@@ -1,6 +1,6 @@
 import fs from 'fs';
 import { downloadContentFromMessage } from '@whiskeysockets/baileys';
-import { PASTA, arquivo } from '../../sistemas/gift.js';
+import { PASTA, arquivo, arquivoFoto } from '../../sistemas/gift.js';
 
 export default {
   nomes: ['gift'],
@@ -10,23 +10,27 @@ export default {
     if (!isDono) return dizer('🚫 Só o dono.');
     const cmd = String(args[0] || '').toLowerCase().replace(/^[^\p{L}\p{N}]+/u, '');
     const mod = (globalThis.__comandos || {})[cmd];
-    if (!mod) return dizer('⚠️ Use: marque um GIF e mande *!gift minhadupla*\nPra tirar: *!gift minhadupla off*');
+    if (!mod) return dizer('⚠️ Marque uma foto ou GIF e mande *!gift minhadupla*\nPra tirar: *!gift minhadupla off*');
     const nomes = mod.nomes || [cmd];
+    const apagar = () => nomes.forEach(n => { fs.rmSync(arquivo(n), { force: true }); fs.rmSync(arquivoFoto(n), { force: true }); });
     if (String(args[1] || '').toLowerCase() === 'off') {
-      nomes.forEach(n => fs.rmSync(arquivo(n), { force: true }));
-      return dizer('🗑️ GIF removido do *!' + cmd + '*');
+      apagar();
+      return dizer('🗑️ Mídia removida do *!' + cmd + '*');
     }
     const m = msg.message?.ephemeralMessage?.message || msg.message;
     let q = m?.extendedTextMessage?.contextInfo?.quotedMessage;
     q = q?.ephemeralMessage?.message || q;
     const video = m?.videoMessage || q?.videoMessage;
-    if (!video) return dizer('⚠️ Marque um *GIF ou vídeo curto*.');
-    if (Number(video.fileLength || 0) > 8 * 1024 * 1024) return dizer('⚠️ Máximo de 8 MB.');
+    const foto = m?.imageMessage || q?.imageMessage;
+    const midia = video || foto;
+    if (!midia) return dizer('⚠️ Marque uma *foto, GIF ou vídeo curto*.');
+    if (Number(midia.fileLength || 0) > 8 * 1024 * 1024) return dizer('⚠️ Máximo de 8 MB.');
     const partes = [];
-    for await (const p of await downloadContentFromMessage(video, 'video')) partes.push(p);
+    for await (const p of await downloadContentFromMessage(midia, video ? 'video' : 'image')) partes.push(p);
     fs.mkdirSync(PASTA, { recursive: true });
     const dados = Buffer.concat(partes);
-    nomes.forEach(n => fs.writeFileSync(arquivo(n), dados));
-    return dizer('✅ GIF colocado no *!' + cmd + '*');
+    apagar();
+    nomes.forEach(n => fs.writeFileSync(video ? arquivo(n) : arquivoFoto(n), dados));
+    return dizer('✅ ' + (video ? 'GIF' : 'Foto') + ' no *!' + cmd + '*');
   }
 };
