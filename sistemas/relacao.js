@@ -1,3 +1,5 @@
+import { comGift } from './gift.js';
+
 const estado = new Map();
 export const MINIMO = 70;
 const LINHA = '━━━━━━━━━━━━━━';
@@ -295,7 +297,7 @@ export async function tratarRelacao(sock, msg, from, sender, text, stanzaId) {
   const op = e.ops[Number(t) - 1];
   if (!op) return false;
   const [cmd, arg] = op.split(':');
-  await rodar(Object.assign({}, e.x, { sock: sock, msg: msg, from: from, sender: sender, args: arg ? [arg] : [] }), cmd);
+  await rodar(Object.assign({}, e.x, { sock: comGift(sock, cmd), msg: msg, from: from, sender: sender, args: arg ? [arg] : [] }), cmd);
   return true;
 }
 
