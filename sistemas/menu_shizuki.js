@@ -137,7 +137,7 @@ function secoes(p) {
       `┃ 💰 *!pensao* | 👫 *!minhadupla*`,
       `┃ 🌳 *!arvoregeneologica*`,
       `┃`,
-      `┃ 🚧 *Em breve:* barra de afeto, presentes e mimos`
+      `┃ 🤗 *!carinho* | *!encontro* | *!presente*`
     ].map(l => l.replace(/!/g, p))),
     '7': secao('🎰 𝐂𝐀𝐒𝐒𝐈𝐍𝐎 & 𝐉𝐎𝐆𝐎𝐒', [
       `┃ 🎲 *!loteria*`,

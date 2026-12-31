@@ -1,7 +1,10 @@
 // Gerado de index.js (case 'mudarnome', linha 10033)
+import { comSugestoes, valorAfeto, barra, MINIMO } from '../../sistemas/relacao.js';
+
 export default {
   nomes: ["mudarnome"],
   async executar(__x) {
+    __x = comSugestoes(__x, 'mudarnome');
     const { eVIP, vipDB, salvarVipDB, sender, isDono, sock, from, msg, args } = Object.assign({}, __x.utils, __x);
     {
 {

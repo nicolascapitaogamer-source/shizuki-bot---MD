@@ -1,7 +1,10 @@
 // Gerado de index.js (case 'pedirnamoro', linha 7030)
+import { comSugestoes, valorAfeto, barra, MINIMO } from '../../sistemas/relacao.js';
+
 export default {
   nomes: ["pedirnamoro"],
   async executar(__x) {
+    __x = comSugestoes(__x, 'pedirnamoro');
     const { shizukiUser, msg, sock, from, sender } = Object.assign({}, __x.utils, __x);
     {
 {
@@ -17,6 +20,7 @@ export default {
             }
             const uEu = shizukiUser(sender);
             const uAlvo = shizukiUser(alvo);
+            if (uEu.casado || uAlvo.casado) { await sock.sendMessage(from, { text: '❌ Pedido negado: alguém já é casado(a)!' }, { quoted: msg }); return }
             if (uEu.namorando) {
               await sock.sendMessage(from, { text: `❌ Você já está namorando @${uEu.namorando.split('@')[0]}!\n\nUse *!terminar* primeiro.`, mentions: [uEu.namorando] }, { quoted: msg });
               return

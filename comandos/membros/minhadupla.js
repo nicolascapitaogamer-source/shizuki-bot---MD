@@ -1,7 +1,10 @@
 // Gerado de index.js (case 'minhadupla', linha 6162)
+import { comSugestoes, valorAfeto, barra, MINIMO } from '../../sistemas/relacao.js';
+
 export default {
   nomes: ["minhadupla","dupla"],
   async executar(__x) {
+    __x = comSugestoes(__x, 'minhadupla');
     const { shizukiUser, sender, sock, from, msg } = Object.assign({}, __x.utils, __x);
     {
 {

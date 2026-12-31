@@ -1,7 +1,10 @@
 // Gerado de index.js (case 'divorciar', linha 9959)
+import { comSugestoes, valorAfeto, barra, MINIMO } from '../../sistemas/relacao.js';
+
 export default {
   nomes: ["divorciar","divorcio"],
   async executar(__x) {
+    __x = comSugestoes(__x, 'divorciar');
     const { shizukiUser, salvarShizuki, formatarReais, sender, sock, from, msg } = Object.assign({}, __x.utils, __x);
     {
 {
@@ -15,8 +18,8 @@ export default {
             const metade = Math.floor(bensTotal / 2);
             u.reais = metade;
             uEx.reais = metade;
-            u.casado = null;
-            uEx.casado = null;
+            u.casado = null; u.namorando = null; u.afeto = 0;
+            uEx.casado = null; uEx.namorando = null; uEx.afeto = 0;
             salvarShizuki(sender, u);
             salvarShizuki(ex, uEx);
 

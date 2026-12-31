@@ -1,7 +1,10 @@
 // Gerado de index.js (case 'arvoregeneologica', linha 6122)
+import { comSugestoes, valorAfeto, barra, MINIMO } from '../../sistemas/relacao.js';
+
 export default {
   nomes: ["arvoregeneologica","arvore","familia"],
   async executar(__x) {
+    __x = comSugestoes(__x, 'arvoregeneologica');
     const { shizukiUser, sender, sock, from, msg } = Object.assign({}, __x.utils, __x);
     {
 {
