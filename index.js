@@ -4537,6 +4537,12 @@ const _antibotCool = new Map();
           console.log('[AB-ATLAS] adm:', admAb, '| encaminhada:', !!cAb.contextInfo?.isForwarded, '| bangp:', !!globalThis.__bangpOn(from), '| texto:', JSON.stringify(text.slice(0, 200)));
         }
       }
+      // AB-CMD: guarda a hora dos comandos
+      if (isGroup && /^[!\/.#]\S/.test(text)) {
+        const mapa = globalThis.__abCmd || (globalThis.__abCmd = new Map());
+        mapa.set(msg.key.id, Date.now());
+        if (mapa.size > 500) mapa.delete(mapa.keys().next().value);
+      }
       // === ANTIBOT-V2 ===
       // ANTIBOT-V3 (isDono já inclui os líderes)
       if (isGroup && !abDono && !msg.key.fromMe) {
@@ -4561,6 +4567,15 @@ const _antibotCool = new Map();
               if (contemBotNoNome(msg.pushName)) motivo = 'nome de bot';
               else if (moldura && !encaminhada) motivo = 'menu de bot';
               else if (/prefixo\W{0,4}:/i.test(texto.normalize('NFKD')) && /(bot|dono|comandos)\W{0,4}:/i.test(texto.normalize('NFKD'))) motivo = 'menu de bot'; // AB-CONTEUDO
+            }
+            // AB-DIVULGA
+            if (!motivo && id.startsWith('3EB0') && !encaminhada) {
+              const t = texto.normalize('NFKD');
+              const cq = (m.extendedTextMessage || m.imageMessage || m.videoMessage || m.stickerMessage || m.audioMessage || m.documentMessage)?.contextInfo;
+              const hora = globalThis.__abCmd?.get(cq?.stanzaId);
+              if (/bot\s*[.·•∙‧・]\s*(com|net|app|online|site|xyz|br)\b/i.test(t)) motivo = 'site de bot';
+              else if (/(premium|assinatura|alug)/i.test(t) && /(pix|r\$)/i.test(t) && /(bot|figurinha|download|comando)/i.test(t)) motivo = 'propaganda de bot';
+              else if (hora && Date.now() - hora < 8000) motivo = 'resposta automática a comando';
             }
             if (motivo) {
               const meta = await globalThis.__getGroupMetadata(from);
