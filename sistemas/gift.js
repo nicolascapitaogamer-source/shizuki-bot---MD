@@ -53,6 +53,11 @@ export function comGift(sock, cmd) {
   if (!temGif(cmd)) return sock;
   let usado = false;
   const enviar = async (jid, c, o) => {
+    // troca a midia original do comando pela do !gift
+    if (!usado && c && !c.edit && (c.video || c.image) && typeof c.caption === 'string') {
+      usado = true;
+      return mandar((...x) => sock.sendMessage(...x), cmd, jid, { text: c.caption, mentions: c.mentions, contextInfo: c.contextInfo }, o);
+    }
     if (usado || !c || typeof c.text !== 'string' || c.edit) {
       const env = await sock.sendMessage(jid, c, o);
       lembrar(env, cmd);
