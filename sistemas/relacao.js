@@ -31,13 +31,13 @@ const SUG = {
 const SOLO = ['carinho', 'encontro', 'presente', 'casar', 'minhadupla'];
 const LOJA = [
   { nome: '🍫 Chocolate', custo: 30, pontos: 5 },
-  { nome: '🌹 Flores', custo: 50, pontos: 8 },
-  { nome: '💌 Carta', custo: 80, pontos: 10 },
-  { nome: '🧸 Pelúcia', custo: 200, pontos: 20 },
-  { nome: '👗 Roupa', custo: 350, pontos: 25 },
-  { nome: '⌚ Relógio', custo: 500, pontos: 30 },
-  { nome: '💎 Joia', custo: 800, pontos: 35 },
-  { nome: '✈️ Viagem', custo: 2000, pontos: 50 }
+  { nome: '🌹 Flores', custo: 50, pontos: 9 },
+  { nome: '💌 Carta', custo: 80, pontos: 15 },
+  { nome: '🧸 Pelúcia', custo: 200, pontos: 30 },
+  { nome: '👗 Roupa', custo: 350, pontos: 50 },
+  { nome: '⌚ Relógio', custo: 500, pontos: 70 },
+  { nome: '💎 Joia', custo: 800, pontos: 120 },
+  { nome: '✈️ Viagem', custo: 2000, pontos: 300 }
 ];
 const ACOES = {
   carinho: { pontos: 5, custo: 0, espera: 10, frase: 'Você fez carinho em' },
@@ -45,13 +45,19 @@ const ACOES = {
   presente: { espera: 10, frase: 'Você presenteou' }
 };
 
+const TITULOS = ['🌱 Começo', '💞 Paixão', '🤝 Cumplicidade', '🔥 Amor forte', '✨ Almas gêmeas', '👑 Casal lendário'];
+const nivel = xp => Math.floor(xp / 100) + 1;
+const titulo = xp => TITULOS[Math.min(nivel(xp), TITULOS.length) - 1];
+const FRASES = ['Sempre fortalecendo o laço 💞', 'Cada momento une vocês ainda mais 🌸', 'O amor de vocês só cresce 🌷',
+  'Juntos, um passo de cada vez 🤝', 'Esse laço tá ficando inquebrável ✨', 'Que carinho lindo de ver 🥹'];
+const frase = () => '_' + FRASES[Math.floor(Math.random() * FRASES.length)] + '_';
 const tag = j => '@' + String(j).split('@')[0];
 const reais = v => 'R$ ' + Number(v || 0).toLocaleString('pt-BR');
 const card = (titulo, linhas) => '╭── ⋆ 🌸 ⋆ ──╮\n  *' + titulo + '*\n╰── ⋆ 🌸 ⋆ ──╯\n\n' + linhas.join('\n');
 export function parceiroDe(u) { return u.casado || u.namorando || null; }
 export function valorAfeto(u) { return u.afetoCom === parceiroDe(u) ? (u.afeto || 0) : 0; }
 function barra(n) {
-  const c = Math.floor(n / 10);
+  const c = Math.floor((n % 100) / 10);
   return '🟥'.repeat(c) + '⬜'.repeat(10 - c);
 }
 function duracao(ms) {
@@ -118,7 +124,8 @@ async function mimo(c, tipo, item) {
   if (falta > 0) return erro(c, '⏳ Espere ' + duracao(falta));
   if ((u.reais || 0) < custo) return erro(c, '💸 Você precisa de ' + reais(custo));
   const p = c.shizukiUser(par);
-  const novo = Math.min(100, valorAfeto(u) + pontos);
+  const antes = valorAfeto(u);
+  const novo = antes + pontos;
   const mimos = Object.assign({ carinho: 0, encontro: 0, presente: 0 }, u.afetoCom === par ? u.mimos : null);
   mimos[tipo]++;
   u.reais -= custo;
@@ -130,8 +137,10 @@ async function mimo(c, tipo, item) {
   c.salvarShizuki(par, p);
   const linhas = [a.frase, '💜 ' + tag(par)];
   if (item) linhas.push('', item.nome);
-  linhas.push('', '💗 *AFETO  ' + novo + '/100*  (+' + pontos + ')', barra(novo));
+  linhas.push('', '💗 *Nível ' + nivel(novo) + '* • ' + titulo(novo), barra(novo), '✨ +' + pontos + ' XP  (total ' + novo + ')');
+  if (nivel(novo) > nivel(antes)) linhas.push('', '🎉 *SUBIRAM PRO NÍVEL ' + nivel(novo) + '!*');
   if (custo) linhas.push('', '💰 -' + reais(custo));
+  linhas.push('', frase());
   return enviar(c, NOMES[tipo].toUpperCase(), linhas, [par]);
 }
 
@@ -140,9 +149,9 @@ async function exigirCasado(c) {
   if (u.casado) return false;
   const par = parceiroDe(u);
   const af = valorAfeto(u);
-  const linhas = ['Você ainda não é casado(a).', '', '💗 *AFETO  ' + af + '/100*', barra(af)];
+  const linhas = ['Você ainda não é casado(a).', '', '💗 *Nível ' + nivel(af) + '* • ' + af + ' XP', barra(af)];
   if (!par) linhas.push('', '💘 Comece com *!pedirnamoro @pessoa*');
-  else linhas.push(af >= MINIMO ? '💍 Já pode casar!' : '💍 Faltam ' + (MINIMO - af) + ' pra casar');
+  else linhas.push(af >= MINIMO ? '💍 Já pode casar!' : '💍 Faltam ' + (MINIMO - af) + ' XP pra casar');
   await enviar(Object.assign({}, c, { nome: 'minhadupla' }), '🔒 SÓ PARA CASADOS', linhas, par ? [par] : []);
   return true;
 }
@@ -231,9 +240,9 @@ const CMD = {
     if (al.casado) return erro(c, tag(alvo) + ' já é casado(a).', [alvo]);
     if (eu.namorando !== alvo || al.namorando !== c.sender) return erro(c, 'Só dá pra casar com quem você namora.');
     const af = valorAfeto(eu);
-    if (af < MINIMO) return erro(c, '💗 *AFETO  ' + af + '/100*\n' + barra(af) + '\n💍 Faltam ' + (MINIMO - af) + ' pra casar');
+    if (af < MINIMO) return erro(c, '💗 *Nível ' + nivel(af) + '* • ' + af + ' XP\n' + barra(af) + '\n💍 Faltam ' + (MINIMO - af) + ' XP pra casar');
     return pedir(c, '__pedidosCasar', { de: c.sender, para: alvo, tipo: 'casar' }, '💍 PEDIDO DE CASAMENTO',
-      ['💜 De: ' + tag(c.sender), '💌 Para: ' + tag(alvo), '💗 Afeto: ' + af + '/100']);
+      ['💜 De: ' + tag(c.sender), '💌 Para: ' + tag(alvo), '💗 ' + af + ' XP de laço']);
   },
   async terminar(c) {
     const u = c.shizukiUser(c.sender);
@@ -264,8 +273,8 @@ const CMD = {
     const af = valorAfeto(u);
     const linhas = ['💑 ' + tag(c.sender) + ' + ' + tag(par), u.casado ? '💍 Casados' : '💘 Namorando'];
     if (inicio) linhas.push('📅 Desde ' + new Date(inicio).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' }), '⏳ ' + duracao(Date.now() - inicio));
-    linhas.push('', '💗 *AFETO  ' + af + '/100*', barra(af));
-    if (!u.casado) linhas.push(af >= MINIMO ? '💍 Já podem casar!' : '💍 Faltam ' + (MINIMO - af) + ' pra casar');
+    linhas.push('', '💗 *Nível ' + nivel(af) + '* • ' + af + ' XP', barra(af));
+    if (!u.casado) linhas.push(af >= MINIMO ? '💍 Já podem casar!' : '💍 Faltam ' + (MINIMO - af) + ' XP pra casar');
     const m = (u.afetoCom === par && u.mimos) || {};
     linhas.push('', '📊 *HISTÓRICO*', '🤗 Carinhos: ' + (m.carinho || 0), '🌹 Encontros: ' + (m.encontro || 0), '🎁 Presentes: ' + (m.presente || 0));
     if (u.afetoCom === par && u.ultimoPresente) linhas.push('🛍️ Último: ' + u.ultimoPresente);
@@ -276,6 +285,7 @@ const CMD = {
     }
     linhas.push('', '👨‍👩‍👧 Filhos: ' + totalFilhos(u), '💰 Saldo da dupla: ' + reais(p.reais));
     if (u.gravidez) linhas.push('', '🤰 Bebê a caminho! *!prenatal*');
+    linhas.push('', titulo(af), frase());
     return enviar(c, '👫 MINHA DUPLA', linhas, [c.sender, par]);
   },
   async carinho(c) { return mimo(c, 'carinho'); },
@@ -286,7 +296,7 @@ const CMD = {
     const u = c.shizukiUser(c.sender);
     if (!parceiroDe(u)) return erro(c, 'Você não está namorando.\nUse *!pedirnamoro @pessoa*');
     const linhas = [];
-    LOJA.forEach((i, n) => linhas.push(NUM[n] + ' ' + i.nome, '     ' + reais(i.custo) + ' • +' + i.pontos + ' afeto', ''));
+    LOJA.forEach((i, n) => linhas.push(NUM[n] + ' ' + i.nome, '     ' + reais(i.custo) + ' • +' + i.pontos + ' XP', ''));
     const f = faltaDe(u, 'presente');
     linhas.push(f > 0 ? '⏳ Próximo presente em ' + duracao(f) : '💡 Marque e responda de 1 a 8');
     return enviar(c, '🎁 PRESENTES', linhas, [], LOJA.map((i, n) => 'presente:' + (n + 1)));
@@ -414,6 +424,6 @@ export async function concluirPedido(sock, from, msg, pedido, isCasar, sim, db) 
   a.namorando = para; b.namorando = de;
   a.dataNamoro = b.dataNamoro = Date.now();
   db.salvarShizuki(de, a); db.salvarShizuki(para, b);
-  await diz('💘 NOVO CASAL', ['💜 ' + tag(de), '💜 ' + tag(para), '', '💗 Afeto: 0/100', '💡 Comecem em *!minhadupla*']);
+  await diz('💘 NOVO CASAL', ['💜 ' + tag(de), '💜 ' + tag(para), '', '💗 0 XP de laço', '💡 Comecem em *!minhadupla*']);
   return true;
 }
