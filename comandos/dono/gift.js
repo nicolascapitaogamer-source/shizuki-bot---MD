@@ -12,7 +12,7 @@ export default {
     const mod = (globalThis.__comandos || {})[cmd];
     if (!mod) return dizer('⚠️ Marque uma foto ou GIF e mande *!gift minhadupla*\nPra tirar: *!gift minhadupla off*');
     const nomes = mod.nomes || [cmd];
-    const apagar = () => nomes.forEach(n => { fs.rmSync(arquivo(n), { force: true }); fs.rmSync(arquivoFoto(n), { force: true }); });
+    const apagar = () => nomes.forEach(n => { fs.rmSync(arquivo(n), { force: true }); fs.rmSync(arquivoFoto(n), { force: true }); fs.rmSync('./gifs/' + n, { recursive: true, force: true }); });
     if (String(args[1] || '').toLowerCase() === 'off') {
       apagar();
       return dizer('🗑️ Mídia removida do *!' + cmd + '*');
